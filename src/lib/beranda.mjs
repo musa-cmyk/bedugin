@@ -13,8 +13,9 @@ export function sorotan(acuan, kota, saat) {
   const dasar = { ...h, waktu, w, hariIni: hari }, tujuan = teksTanggal(acuan.mulai);
   const mundur = () => { const n = berikutnya(kota, saat); return { label: `Menuju ${n.nama}`, angka: lama(n.menit), bawah: `${jam(n.waktu, kota.zona)} ${singkatanZona(kota.zona)}` }; };
   if (h.fase === 'sebelum') {
-    if (h.sisa === 1 && malam) return { ...dasar, judul: 'Besok puasa pertama', kalimat: 'Tarawih malam ke-1. Siapkan sahurmu.', ...mundur() };
-    return { ...dasar, judul: 'Ramadan sebentar lagi', kalimat: `1 Ramadan 1448 H: ${tujuan}.`, label: 'Menuju Ramadan', angka: `${h.sisa} hari`, bawah: teksTanggal(acuan.mulai, { day: 'numeric', month: 'long' }) };
+    if (h.sisa === 1 && malam) return { ...dasar, judul: acuan.mulaiPasti ? 'Besok puasa pertama' : 'Besok diperkirakan puasa pertama', kalimat: 'Tarawih malam ke-1. Siapkan sahurmu.', ...mundur() };
+    const isbat = h.sisa === 2 && malam && !acuan.mulaiPasti;
+    return { ...dasar, judul: isbat ? 'Pantau hasil sidang isbat' : 'Ramadan sebentar lagi', kalimat: isbat ? 'Puasa bisa mulai besok atau lusa, tergantung hasilnya.' : `1 Ramadan 1448 H: ${tujuan}.`, label: 'Menuju Ramadan', angka: `${h.sisa} hari`, bawah: teksTanggal(acuan.mulai, { day: 'numeric', month: 'long' }) };
   }
   if (h.fase === 'ramadan') {
     if (malam && h.hari === 29 && !acuan.lebaranPasti) return { ...dasar, judul: 'Menunggu sidang isbat', kalimat: 'Hasilnya menentukan apakah besok masih puasa atau sudah Lebaran.', label: 'Sidang isbat', angka: 'Malam ini', bawah: 'Cek pengumuman resmi' };

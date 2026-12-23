@@ -10,7 +10,7 @@ Buka `data/tanggal.json` di GitHub, lalu tekan ikon pensil. Bisa dari HP. Yang d
 
 **Setelah isbat awal Ramadan**
 - Tanggalnya sama: ubah `mulaiPasti` menjadi `true`.
-- Tanggalnya mundur sehari: ubah `mulai` dan `lebaran` masing-masing sehari, lalu `mulaiPasti` menjadi `true`.
+- Tanggalnya bergeser, maju atau mundur: geser `mulai` dan `lebaran` sebanyak hari yang sama, lalu `mulaiPasti` menjadi `true`.
 
 **Setelah isbat Lebaran**
 - Sesuaikan `lebaran`, lalu ubah `lebaranPasti` menjadi `true`.
