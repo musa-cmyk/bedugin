@@ -1,0 +1,31 @@
+---
+import Cetakan from '../components/Cetakan.astro';
+import Ikon from '../components/Ikon.astro';
+import PanelIngat from '../components/PanelIngat.astro';
+import Dasar from '../layouts/Dasar.astro';
+---
+<Dasar judul="Planner" menu="planner" deskripsi="Catat puasa, salat, tilawah, dan agenda Ramadan serumah.">
+  <div class="wadah planner">
+    <div class="kepala-bagian"><h1>Planner</h1><button class="tombol" id="tambah-orang" type="button"><Ikon nama="user-plus" ukuran={18} />Tambah nama</button></div>
+    <div id="orang" class="orang" role="group" aria-label="Pilih nama"></div>
+    <p id="ringkasan" class="ringkasan"></p>
+    <div id="hari" class="hari" role="group" aria-label="Pilih hari"></div>
+    <section id="isian" class="isian" aria-live="off"></section>
+    <section id="agenda" class="bagian-agenda"><div class="kepala-bagian"><h2>Agenda</h2><button class="tombol" id="tambah-agenda" type="button"><Ikon nama="calendar-plus" ukuran={18} />Tambah agenda</button></div><ul id="daftar-agenda" class="agenda"></ul></section>
+  </div>
+  <dialog id="panel-orang" aria-labelledby="judul-orang"><form id="form-orang">
+    <div class="kepala-dialog"><h2 id="judul-orang">Tambah nama</h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+    <label class="isi">Nama<input name="nama" maxlength="30" required autocomplete="off" /></label>
+    <fieldset><legend>Jenis planner</legend><label class="pilih"><input type="radio" name="jenis" value="anak" checked /><Ikon nama="smile" /><span><strong>Anak</strong>Stiker puasa, boleh setengah hari</span></label><label class="pilih"><input type="radio" name="jenis" value="dewasa" /><Ikon nama="user" /><span><strong>Remaja/Dewasa</strong>Tarawih, tilawah, dan target sendiri</span></label></fieldset>
+    <button class="tombol utama lebar"><Ikon nama="check" ukuran={18} />Simpan</button></form></dialog>
+  <dialog id="panel-agenda" aria-labelledby="judul-agenda"><form id="form-agenda">
+    <div class="kepala-dialog"><h2 id="judul-agenda">Tambah agenda</h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+    <label class="isi">Acara<input name="judul" maxlength="80" required autocomplete="off" placeholder="Bukber keluarga" /></label>
+    <div class="dua"><label class="isi">Tanggal<input name="tanggal" type="date" required /></label><label class="isi"><span>Jam (<span id="zona"></span>)</span><input name="jam" type="time" value="17:30" required /></label></div>
+    <label class="isi">Tempat (boleh kosong)<input name="tempat" maxlength="80" autocomplete="off" /></label>
+    <label class="isi">Ingatkan<select name="ingat"><option value="5">5 menit sebelumnya</option><option value="15" selected>15 menit sebelumnya</option><option value="30">30 menit sebelumnya</option><option value="60">1 jam sebelumnya</option></select></label>
+    <button class="tombol utama lebar"><Ikon nama="check" ukuran={18} />Simpan agenda</button></form></dialog>
+  <PanelIngat />
+  <Cetakan ikon={['check', 'bell-plus', 'trash-2', 'calendar', 'map-pin', 'minus', 'plus', 'star', 'star-half', 'circle-off', 'smile', 'user', 'moon', 'hand-heart', 'book-open', 'heart']} />
+  <script>import '../scripts/planner.js';</script>
+</Dasar>

@@ -1,0 +1,6 @@
+---
+/** Ikon yang dipakai skrip: <template data-ikon="nama">. */
+import Ikon from './Ikon.astro';
+const { ikon } = Astro.props;
+---
+{ikon.map((n) => <template data-ikon={n}><Ikon nama={n} /></template>)}

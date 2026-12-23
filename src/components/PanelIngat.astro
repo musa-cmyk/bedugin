@@ -1,0 +1,9 @@
+---
+import Ikon from './Ikon.astro';
+---
+<dialog id="panel-ingat" aria-labelledby="ingat-judul">
+  <div class="kepala-dialog"><h2 id="ingat-judul">Ingatkan aku</h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+  <p id="ingat-isi"></p>
+  <div class="tumpuk"><button class="tombol utama lebar" id="ingat-hp" type="button"><Ikon nama="smartphone" ukuran={18} />Kalender HP</button><a class="tombol lebar" id="ingat-google" target="_blank" rel="noopener"><Ikon nama="calendar" ukuran={18} />Google Calendar</a></div>
+  <p class="kecil redup">Pengingat dibunyikan oleh aplikasi kalender. Di Google Calendar, waktu pengingat mengikuti pengaturan kalendermu. Kalau jadwalnya berubah, ubah juga di kalendermu.</p>
+</dialog>

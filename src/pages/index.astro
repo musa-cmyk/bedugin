@@ -1,0 +1,36 @@
+---
+import Cetakan from '../components/Cetakan.astro';
+import Ikon from '../components/Ikon.astro';
+import PanelIngat from '../components/PanelIngat.astro';
+import Dasar from '../layouts/Dasar.astro';
+import situs from '../situs.mjs';
+const b = situs.dasar;
+---
+<Dasar menu="">
+  <div slot="kepala" class="wadah sorot">
+    <div class="sorot-teks">
+      <h1 id="judul">Ramadan 1448 H</h1>
+      <p id="kalimat">Planner dan waktu buka untuk serumah.</p>
+      <p class="tempat"><a href={`${b}pengaturan/#kota`}><Ikon nama="map-pin" ukuran={18} /><span id="nama-kota">Pilih kotamu</span></a></p>
+      <p id="perkiraan" class="kecil" hidden>Tanggal ini perkiraan, menunggu sidang isbat.</p>
+    </div>
+    <div class="bedug" id="bedug"><svg viewBox="0 0 320 320" aria-hidden="true"><circle cx="160" cy="160" r="158" class="kayu" /><circle cx="160" cy="160" r="124" class="kulit" /><g id="pasak"></g></svg>
+      <div class="bedug-isi" role="timer" aria-live="off"><span id="label">Memuat</span><strong id="angka">…</strong><span id="bawah"></span></div>
+    </div>
+  </div>
+  <div class="wadah beranda" id="bagian">
+    <section data-bagian="persiapan" hidden><h2>Siapkan dari sekarang</h2>
+      <ul class="ajakan-awal">
+        <li><a href={`${b}pengaturan/#kota`}><Ikon nama="map-pin" /><span><strong>Pilih kota</strong>Supaya jam imsak dan buka sesuai tempatmu.</span></a></li>
+        <li><a href={`${b}planner/`}><Ikon nama="users" /><span><strong>Tulis nama serumah</strong>Setiap orang punya planner sendiri, termasuk si kecil.</span></a></li>
+        <li><a href={`${b}planner/#agenda`}><Ikon nama="calendar-plus" /><span><strong>Catat agenda</strong>Bukber, santunan, atau mudik, lengkap dengan pengingat.</span></a></li>
+      </ul></section>
+    <section data-bagian="lebaran" hidden><h2>Ramadanmu tahun ini</h2><p id="rangkum" class="rangkum"></p><a class="tombol" href={`${b}planner/`}><Ikon nama="calendar-check" ukuran={18} />Lihat planner</a></section>
+    <section data-bagian="planner" hidden><div class="kepala-bagian"><h2>Hari ini, <span id="nama-orang"></span></h2><a class="tautan-ikon" href={`${b}planner/`}><Ikon nama="arrow-right" ukuran={18} />Buka planner</a></div><div id="ringkas-hari" class="cek-cek"></div></section>
+    <section data-bagian="agenda" hidden><div class="kepala-bagian"><h2>Agenda berikutnya</h2><a class="tautan-ikon" href={`${b}planner/#agenda`}><Ikon nama="calendar-plus" ukuran={18} />Tambah</a></div><ul id="daftar-agenda" class="agenda"></ul></section>
+    <section data-bagian="salat" hidden><h2>Waktu salat hari ini</h2><ol id="jadwal" class="jadwal"></ol><p class="kecil redup">Ikuti azan atau jadwal resmi di daerahmu.</p></section>
+  </div>
+  <PanelIngat />
+  <Cetakan ikon={['check', 'bell-plus', 'trash-2', 'calendar', 'map-pin']} />
+  <script>import '../scripts/beranda.js';</script>
+</Dasar>

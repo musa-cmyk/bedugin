@@ -1,0 +1,6 @@
+---
+import Ikon from '../components/Ikon.astro';
+import Dasar from '../layouts/Dasar.astro';
+import situs from '../situs.mjs';
+---
+<Dasar judul="Halaman tidak ditemukan"><article class="wadah sempit"><h1>Halaman ini tidak ada.</h1><p class="pengantar">Alamatnya mungkin salah ketik atau sudah berubah.</p><a class="tombol utama" href={situs.dasar}><Ikon nama="house" ukuran={18} />Ke Beranda</a></article></Dasar>

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "announcements": [
+    {
+      "id": "2026-12-23-selamat-datang",
+      "type": "info",
+      "title": "Selamat datang di Bedugin",
+      "body": "Pilih kotamu, lalu siapkan planner Ramadan. Kuis, tontonan, dan game akan menyusul.",
+      "url": "https://musa-cmyk.github.io/bedugin/planner/",
+      "date": "2026-12-23",
+      "pinned": false
+    }
+  ],
+  "donation": {
+    "saweria": "https://saweria.co/pixeldev",
+    "trakteer": "",
+    "github": "",
+    "message": "Bedugin gratis, tanpa iklan, dan open source. Kalau terbantu, traktir takjil pengembangnya 🙏"
+  }
+}

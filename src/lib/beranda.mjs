@@ -1,0 +1,26 @@
+import { berikutnya, jam, lama, waktuSalat } from './salat.mjs';
+import { hariRamadan, singkatanZona, tanggalDi, teksTanggal } from './tanggal.mjs';
+
+export const waktuHari = (w, saat) => (saat < w.subuh ? 'sahur' : saat < w.asar ? 'siang' : saat < w.magrib ? 'sore' : 'malam');
+export function susunan(fase, waktu) {
+  if (fase === 'sebelum') return ['persiapan', 'agenda', 'salat'];
+  if (fase !== 'ramadan') return ['lebaran', 'planner', 'agenda', 'salat'];
+  return waktu === 'sahur' || waktu === 'sore' ? ['salat', 'planner', 'agenda'] : ['planner', 'agenda', 'salat'];
+}
+/** Isi bedug di beranda: judul, kalimat, label, angka besar, dan keterangan di bawahnya. */
+export function sorotan(acuan, kota, saat) {
+  const hari = tanggalDi(kota.zona, saat), h = hariRamadan(acuan, hari), w = waktuSalat(kota, hari), waktu = waktuHari(w, saat), malam = waktu === 'malam';
+  const dasar = { ...h, waktu, w, hariIni: hari }, tujuan = teksTanggal(acuan.mulai);
+  const mundur = () => { const n = berikutnya(kota, saat); return { label: `Menuju ${n.nama}`, angka: lama(n.menit), bawah: `${jam(n.waktu, kota.zona)} ${singkatanZona(kota.zona)}` }; };
+  if (h.fase === 'sebelum') {
+    if (h.sisa === 1 && malam) return { ...dasar, judul: 'Besok puasa pertama', kalimat: 'Tarawih malam ke-1. Siapkan sahurmu.', ...mundur() };
+    return { ...dasar, judul: 'Ramadan sebentar lagi', kalimat: `1 Ramadan 1448 H: ${tujuan}.`, label: 'Menuju Ramadan', angka: `${h.sisa} hari`, bawah: teksTanggal(acuan.mulai, { day: 'numeric', month: 'long' }) };
+  }
+  if (h.fase === 'ramadan') {
+    if (malam && h.hari === h.total) return { ...dasar, judul: 'Malam Idulfitri', kalimat: 'Ramadan sudah selesai. Semoga ibadah kita diterima.', label: 'Malam takbiran', angka: 'Besok', bawah: 'Idulfitri 1448 H' };
+    const kalimat = malam ? `Tarawih malam ke-${h.hari + 1}.` : { sahur: 'Selamat sahur. Jangan lupa niat.', siang: 'Semoga lancar puasanya.', sore: 'Sebentar lagi berbuka.' }[waktu];
+    return { ...dasar, judul: `Ramadan hari ke-${h.hari}`, kalimat, ...mundur() };
+  }
+  if (h.fase === 'lebaran') return { ...dasar, judul: 'Selamat Idulfitri', kalimat: 'Mohon maaf lahir dan batin.', label: 'Idulfitri', angka: '1448 H', bawah: teksTanggal(acuan.lebaran, { day: 'numeric', month: 'long' }) };
+  return { ...dasar, judul: 'Sampai jumpa Ramadan depan', kalimat: 'Catatan plannermu masih tersimpan di sini.', label: 'Ramadan 1448 H', angka: 'Selesai', bawah: `${h.total} hari` };
+}
