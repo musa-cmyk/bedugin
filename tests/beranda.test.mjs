@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import acuan from '../data/tanggal.json' with { type: 'json' };
 import kota from '../data/kota.json' with { type: 'json' };
-import { sorotan, susunan, waktuHari } from '../src/lib/beranda.mjs';
+import { sorotan, susunan, tanggalTarawih, waktuHari } from '../src/lib/beranda.mjs';
 import { waktuSalat } from '../src/lib/salat.mjs';
 import { saatDi } from '../src/lib/tanggal.mjs';
 const b = kota.find((k) => k.id === 'boyolali'), P = acuan.pemerintah;
@@ -24,4 +24,10 @@ test('malam pertama tarawih dan malam Lebaran', () => {
   assert.match(s('2027-02-07', '19:00').kalimat, /Tarawih malam ke-1/); assert.equal(s('2027-02-07', '19:00').label, 'Menuju imsak');
   const l = s('2027-03-09', '19:00'); assert.equal(l.label, 'Malam takbiran'); assert.doesNotMatch(l.kalimat, /Tarawih/);
   assert.equal(s('2027-03-10', '09:00').judul, 'Selamat Idulfitri'); assert.equal(s('2027-04-10', '09:00').label, 'Ramadan 1448 H');
+});
+test('tarawih dicatat pada hari puasa yang mengikutinya', () => {
+  const t = (hari, jam) => tanggalTarawih(P, b, saatDi(b.zona, hari, jam));
+  assert.equal(t('2027-02-07', '12:00'), null); assert.equal(t('2027-02-07', '20:00'), '2027-02-08');
+  assert.equal(t('2027-02-10', '10:00'), '2027-02-10'); assert.equal(t('2027-02-10', '20:00'), '2027-02-11');
+  assert.equal(t('2027-02-11', '00:30'), '2027-02-11'); assert.equal(t('2027-03-09', '20:00'), null);
 });

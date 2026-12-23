@@ -1,5 +1,5 @@
 import { berikutnya, jam, lama, waktuSalat } from './salat.mjs';
-import { hariRamadan, singkatanZona, tanggalDi, teksTanggal } from './tanggal.mjs';
+import { hariRamadan, singkatanZona, tambahHari, tanggalDi, teksTanggal } from './tanggal.mjs';
 
 export const waktuHari = (w, saat) => (saat < w.subuh ? 'sahur' : saat < w.asar ? 'siang' : saat < w.magrib ? 'sore' : 'malam');
 export function susunan(fase, waktu) {
@@ -23,4 +23,9 @@ export function sorotan(acuan, kota, saat) {
   }
   if (h.fase === 'lebaran') return { ...dasar, judul: 'Selamat Idulfitri', kalimat: 'Mohon maaf lahir dan batin.', label: 'Idulfitri', angka: '1448 H', bawah: teksTanggal(acuan.lebaran, { day: 'numeric', month: 'long' }) };
   return { ...dasar, judul: 'Sampai jumpa Ramadan depan', kalimat: 'Catatan plannermu masih tersimpan di sini.', label: 'Ramadan 1448 H', angka: 'Selesai', bawah: `${h.total} hari` };
+}
+/** Tarawih malam ke-N mendahului puasa hari ke-N, jadi sesudah magrib yang dicatat adalah tanggal besok. */
+export function tanggalTarawih(acuan, kota, saat) {
+  const hari = tanggalDi(kota.zona, saat), t = saat >= waktuSalat(kota, hari).magrib ? tambahHari(hari, 1) : hari;
+  return hariRamadan(acuan, t).fase === 'ramadan' ? t : null;
 }

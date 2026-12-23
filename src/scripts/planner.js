@@ -1,3 +1,4 @@
+import { tanggalTarawih } from '../lib/beranda.mjs';
 import { SALAT, hapusAgenda, hapusOrang, ringkasan, tambahAgenda, tambahOrang, tambahTarget, ubahCatatan, ubahOrang } from '../lib/planner.mjs';
 import { hariRamadan, singkatanZona, tanggalDi, tanggalRamadan, teksTanggal } from '../lib/tanggal.mjs';
 import { $, bacaPlanner, el, ikon, pastikan, pengaturan, tulisPlanner } from './bantu.js';
@@ -31,17 +32,17 @@ function gambarHari(p, o) {
 function gambarIsian(p, o) {
   const c = p.catatan[o.id]?.[pilihan] ?? {}, nanti = pilihan > hariIni(), anak = o.jenis === 'anak';
   const catat = (perubahan) => ubah((x) => ubahCatatan(x, o.id, pilihan, perubahan));
-  const tombol = (kunci, label, gambarIkon, aktif, aksi) => el('button', { type: 'button', class: 'cek', disabled: nanti, 'aria-pressed': String(aktif), 'data-fokus': `isi-${kunci}`, onclick: aksi }, ikon(gambarIkon), el('span', { teks: label }));
+  const tombol = (kunci, label, gambarIkon, aktif, aksi, mati = nanti) => el('button', { type: 'button', class: 'cek', disabled: mati, 'aria-pressed': String(aktif), 'data-fokus': `isi-${kunci}`, onclick: aksi }, ikon(gambarIkon), el('span', { teks: label }));
   const tukar = (daftar, x) => (daftar.includes(x) ? daftar.filter((y) => y !== x) : [...daftar, x]);
   const kelompok = (judul, ...isi) => el('div', { class: 'kelompok', role: 'group', 'aria-label': judul }, el('h3', { teks: judul }), el('div', { class: 'cek-cek' }, ...isi));
   const halaman = c.tilawah ?? 0;
   $('isian').classList.toggle('anak', anak);
-  $('isian').replaceChildren(
+  $('isian').replaceChildren(...[
     el('div', { class: 'kepala-bagian' }, el('h2', { teks: `Hari ke-${daftarHari.indexOf(pilihan) + 1}` }), el('span', { class: 'redup', teks: teksTanggal(pilihan, { weekday: 'long', day: 'numeric', month: 'long' }) })),
     nanti && el('p', { class: 'belum', teks: 'Hari ini belum tiba. Nanti bisa dicentang di sini.' }),
     kelompok('Puasa', ...STIKER[o.jenis].map(([n, label, g]) => tombol(`puasa-${n}`, label, g, c.puasa === n, () => catat({ puasa: c.puasa === n ? '' : n })))),
     kelompok('Salat', ...SALAT.map((s) => tombol(`salat-${s}`, besar(s), 'check', (c.salat ?? []).includes(s), () => catat({ salat: tukar(c.salat ?? [], s) })))),
-    !anak && kelompok('Amalan', tombol('tarawih', 'Tarawih', 'moon', c.tarawih === true, () => catat({ tarawih: !c.tarawih })), tombol('sedekah', 'Sedekah', 'hand-heart', c.sedekah === true, () => catat({ sedekah: !c.sedekah }))),
+    !anak && kelompok('Amalan', tombol('tarawih', `Tarawih malam ke-${daftarHari.indexOf(pilihan) + 1}`, 'moon', c.tarawih === true, () => catat({ tarawih: !c.tarawih }), nanti && pilihan !== tanggalTarawih(acuan, kota, new Date())), tombol('sedekah', 'Sedekah', 'hand-heart', c.sedekah === true, () => catat({ sedekah: !c.sedekah }))),
     !anak && el('div', { class: 'kelompok' }, el('h3', { teks: 'Tilawah' }), el('div', { class: 'hitung' },
       el('button', { type: 'button', class: 'tombol-ikon', disabled: nanti || !halaman, 'aria-label': 'Kurangi satu halaman', 'data-fokus': 'isi-kurang', onclick: () => catat({ tilawah: halaman - 1 }) }, ikon('minus')),
       el('output', { teks: `${halaman} halaman` }),
@@ -51,7 +52,7 @@ function gambarIsian(p, o) {
       o.target.length < 10 && el('form', { class: 'tambah', onsubmit: (e) => { e.preventDefault(); const isi = e.target.elements.teks.value.trim(); if (isi) ubah((x) => tambahTarget(x, o.id, isi)); } }, el('input', { name: 'teks', maxlength: 60, placeholder: 'Misalnya: baca buku 15 menit', 'aria-label': 'Target baru', autocomplete: 'off', 'data-fokus': 'isi-target' }), el('button', { class: 'tombol' }, ikon('plus'), 'Tambah'))),
     anak && el('label', { class: 'isi' }, el('strong', { teks: 'Satu kebaikan hari ini' }), el('input', { maxlength: 140, disabled: nanti, value: c.kebaikan ?? '', placeholder: 'Misalnya: membantu ibu menyiapkan takjil', autocomplete: 'off', 'data-fokus': 'isi-baik', onchange: (e) => tulisPlanner(ubahCatatan(bacaPlanner(), o.id, pilihan, { kebaikan: e.target.value })) })),
     p.orang.length > 1 && el('button', { type: 'button', class: 'tombol polos hapus', onclick: async () => { if (await pastikan(`Hapus ${o.nama}?`, `Semua catatan ${o.nama} di perangkat ini ikut terhapus.`, 'Hapus')) ubah((x) => hapusOrang(x, o.id)); } }, ikon('trash-2'), `Hapus planner ${o.nama}`),
-  );
+  ].filter(Boolean));
 }
 function gambar() {
   const p = bacaPlanner(), o = p.orang.find((x) => x.id === p.aktif), r = ringkasan(p, o.id, acuan);

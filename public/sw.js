@@ -10,13 +10,13 @@ self.addEventListener('install', (e) => e.waitUntil((async () => {
     for (const [, b] of (await balasan.clone().text()).matchAll(/(?:href|src)="([^"]*\/_astro\/[^"]+)"/g)) berkas.add(b);
     await simpanan.put(halaman, balasan);
   }
-  for (const b of [...berkas]) {
+  for (const b of berkas) {
     const balasan = await fetch(b);
     if (!balasan.ok) continue;
     if (b.endsWith('.js')) for (const [, f] of (await balasan.clone().text()).matchAll(/from\s*["']\.\/([^"']+\.js)["']/g)) berkas.add(new URL(f, new URL(b, self.location)).pathname);
+    if (b.endsWith('.css')) for (const [, f] of (await balasan.clone().text()).matchAll(/url\(([^)]*-latin-wght-[^)]*)\)/g)) berkas.add(new URL(f, new URL(b, self.location)).pathname);
     await simpanan.put(b, balasan);
   }
-  await Promise.allSettled([...berkas].map(async (b) => (await simpanan.match(b)) ?? simpanan.add(b)));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   e.respondWith((async () => {
     const simpanan = await caches.open(SIMPANAN);
     if (url.pathname.includes('/_astro/')) {
-      const ada = await simpanan.match(e.request);
+      const ada = await simpanan.match(e.request, { ignoreVary: true });
       if (ada) return ada;
     }
     try {
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (e) => {
       if (balasan.ok) await simpanan.put(e.request, balasan.clone());
       return balasan;
     } catch (galat) {
-      const ada = await simpanan.match(e.request, { ignoreSearch: true });
+      const ada = await simpanan.match(e.request, { ignoreSearch: true, ignoreVary: true });
       if (ada) return ada;
       if (e.request.mode === 'navigate') return (await simpanan.match(DASAR)) ?? Response.error();
       throw galat;

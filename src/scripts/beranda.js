@@ -1,6 +1,7 @@
-import { sorotan, susunan } from '../lib/beranda.mjs';
+import { sorotan, susunan, tanggalTarawih } from '../lib/beranda.mjs';
 import { SALAT, mulaiAgenda, ringkasan, ubahCatatan } from '../lib/planner.mjs';
 import { jam } from '../lib/salat.mjs';
+import { hariRamadan } from '../lib/tanggal.mjs';
 import { $, bacaPlanner, el, ikon, pengaturan, tulisPlanner } from './bantu.js';
 import { barisAgenda } from './ingatkan.js';
 
@@ -18,12 +19,13 @@ function gambarPasak(total, menyala) {
 const cek = (label, aktif, ubah) => el('button', { type: 'button', class: 'cek', 'aria-pressed': String(aktif), onclick: ubah }, ikon('check'), el('span', { teks: label }));
 function gambarHariIni(hari) {
   const p = bacaPlanner(), o = p.orang.find((x) => x.id === p.aktif), c = p.catatan[o.id]?.[hari] ?? {};
-  const ubah = (perubahan) => () => { tulisPlanner(ubahCatatan(bacaPlanner(), o.id, hari, perubahan)); gambarHariIni(hari); };
+  const { acuan, kota } = pengaturan(), t = tanggalTarawih(acuan, kota, new Date()), sudah = p.catatan[o.id]?.[t]?.tarawih === true;
+  const ubah = (perubahan, tanggal = hari) => () => { tulisPlanner(ubahCatatan(bacaPlanner(), o.id, tanggal, perubahan)); gambarHariIni(hari); };
   $('nama-orang').textContent = o.nama;
   const lima = c.salat?.length === 5;
   const fokus = [...$('ringkas-hari').children].indexOf(document.activeElement);
   $('ringkas-hari').replaceChildren(cek('Puasa', c.puasa === 'penuh', ubah({ puasa: c.puasa === 'penuh' ? '' : 'penuh' })), cek('Salat 5 waktu', lima, ubah({ salat: lima ? [] : SALAT })),
-    ...(o.jenis === 'dewasa' ? [cek('Tarawih', c.tarawih === true, ubah({ tarawih: !c.tarawih })), cek('Sedekah', c.sedekah === true, ubah({ sedekah: !c.sedekah }))] : []));
+    ...(o.jenis === 'dewasa' ? [...(t ? [cek(`Tarawih malam ke-${hariRamadan(acuan, t).hari}`, sudah, ubah({ tarawih: !sudah }, t))] : []), cek('Sedekah', c.sedekah === true, ubah({ sedekah: !c.sedekah }))] : []));
   if (fokus >= 0) $('ringkas-hari').children[fokus]?.focus();
 }
 function gambar() {
