@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import acuan from '../data/tanggal.json' with { type: 'json' };
+import acuan from './acuan.mjs';
 import kota from '../data/kota.json' with { type: 'json' };
-import { sorotan, susunan, tanggalTarawih, waktuHari } from '../src/lib/beranda.mjs';
+import { catatanTanggal, sorotan, susunan, tanggalTarawih, waktuHari } from '../src/lib/beranda.mjs';
 import { waktuSalat } from '../src/lib/salat.mjs';
 import { saatDi } from '../src/lib/tanggal.mjs';
 const b = kota.find((k) => k.id === 'boyolali'), P = acuan.pemerintah;
@@ -22,7 +22,7 @@ test('sorotan sebelum, selama, dan sesudah Ramadan', () => {
 });
 test('malam pertama tarawih dan malam Lebaran', () => {
   assert.match(s('2027-02-07', '19:00').kalimat, /Tarawih malam ke-1/); assert.equal(s('2027-02-07', '19:00').label, 'Menuju imsak');
-  const l = s('2027-03-09', '19:00'); assert.equal(l.label, 'Malam takbiran'); assert.doesNotMatch(l.kalimat, /Tarawih/);
+  const l = s('2027-03-09', '19:00', { ...P, lebaranPasti: true }); assert.equal(l.label, 'Malam takbiran'); assert.doesNotMatch(l.kalimat, /Tarawih/);
   assert.equal(s('2027-03-10', '09:00').judul, 'Selamat Idulfitri'); assert.equal(s('2027-04-10', '09:00').label, 'Ramadan 1448 H');
 });
 test('tarawih dicatat pada hari puasa yang mengikutinya', () => {
@@ -30,4 +30,16 @@ test('tarawih dicatat pada hari puasa yang mengikutinya', () => {
   assert.equal(t('2027-02-07', '12:00'), null); assert.equal(t('2027-02-07', '20:00'), '2027-02-08');
   assert.equal(t('2027-02-10', '10:00'), '2027-02-10'); assert.equal(t('2027-02-10', '20:00'), '2027-02-11');
   assert.equal(t('2027-02-11', '00:30'), '2027-02-11'); assert.equal(t('2027-03-09', '20:00'), null);
+});
+test('malam ke-29 menunggu isbat, tidak memastikan puasa atau Lebaran', () => {
+  for (const lebaran of ['2027-03-10', '2027-03-09']) { const m = s('2027-03-08', '19:00', { ...P, lebaran }); assert.equal(m.label, 'Sidang isbat', lebaran); assert.match(m.kalimat, /besok masih puasa atau sudah Lebaran/); assert.doesNotMatch(m.kalimat, /Tarawih malam/); }
+  assert.match(s('2027-03-08', '19:00', { ...P, lebaranPasti: true }).kalimat, /Tarawih malam ke-30/);
+  assert.equal(s('2027-03-08', '19:00', acuan.muhammadiyah).label, 'Malam takbiran');
+  assert.equal(s('2027-03-07', '19:00').label, 'Menuju imsak');
+});
+test('catatan perkiraan hanya untuk tanggal yang belum resmi', () => {
+  const resmi = { ...P, mulaiPasti: true };
+  assert.match(catatanTanggal(P, s('2027-01-01', '09:00')), /1 Ramadan masih perkiraan/); assert.equal(catatanTanggal(resmi, s('2027-01-01', '09:00')), '');
+  assert.equal(catatanTanggal(resmi, s('2027-02-20', '09:00')), ''); assert.match(catatanTanggal(resmi, s('2027-03-08', '09:00')), /Lebaran masih perkiraan/);
+  assert.equal(catatanTanggal(acuan.muhammadiyah, s('2027-03-08', '09:00')), '');
 });

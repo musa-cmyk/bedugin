@@ -1,5 +1,5 @@
-import { sorotan, susunan, tanggalTarawih } from '../lib/beranda.mjs';
-import { SALAT, mulaiAgenda, ringkasan, ubahCatatan } from '../lib/planner.mjs';
+import { catatanTanggal, sorotan, susunan, tanggalTarawih } from '../lib/beranda.mjs';
+import { SALAT, mulaiAgenda, teksRingkasan, ubahCatatan } from '../lib/planner.mjs';
 import { jam } from '../lib/salat.mjs';
 import { hariRamadan } from '../lib/tanggal.mjs';
 import { $, bacaPlanner, el, ikon, pengaturan, tulisPlanner } from './bantu.js';
@@ -34,14 +34,14 @@ function gambar() {
   for (const k of ['judul', 'kalimat', 'label', 'angka', 'bawah']) $(k).textContent = s[k];
   $('angka').classList.toggle('panjang', s.angka.length > 9);
   $('nama-kota').textContent = sudahPilih ? kota.nama : 'Jakarta. Ganti ke kotamu';
-  $('perkiraan').hidden = acuan.pasti || s.fase === 'selesai';
+  $('perkiraan').textContent = catatanTanggal(acuan, s);
+  $('perkiraan').hidden = !$('perkiraan').textContent;
   gambarPasak(s.total, s.fase === 'sebelum' ? 0 : s.fase === 'ramadan' ? s.hari : s.total);
   $('jadwal').replaceChildren(...Object.entries(NAMA).map(([n, nama]) => el('li', { class: s.w[n] <= kini && 'lewat' }, el('span', { teks: nama }), el('strong', { teks: jam(s.w[n], kota.zona) }))));
   gambarHariIni(s.hariIni);
   const agenda = p.agenda.filter((a) => +mulaiAgenda(a) + 3600000 > +kini).slice(0, 3);
   $('daftar-agenda').replaceChildren(...agenda.map((a) => barisAgenda(a)));
-  const r = ringkasan(p, p.aktif, acuan);
-  $('rangkum').textContent = `Puasa ${r.puasa} hari, tarawih ${r.tarawih} malam, tilawah ${r.tilawah} halaman.${r.perluDiganti ? ` Ada ${r.perluDiganti} hari yang perlu diganti.` : ''}`;
+  $('rangkum').textContent = teksRingkasan(p, p.aktif, acuan);
   const urutan = susunan(s.fase, s.waktu), tampil = (n) => urutan.includes(n) && !(n === 'agenda' && !agenda.length) && !(n === 'planner' && s.fase !== 'ramadan');
   for (const b of document.querySelectorAll('[data-bagian]')) b.hidden = !tampil(b.dataset.bagian);
   const kunci = urutan.join();

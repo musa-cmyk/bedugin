@@ -7,7 +7,7 @@ const p = pengaturan(), pendek = { day: 'numeric', month: 'long' };
 if (p.sudahPilih) $('pilih-kota').value = p.kota.id;
 const simpan = (ubahan, pesan) => kabari(aturPengaturan(ubahan) ? pesan : 'Pilihan tidak bisa disimpan di browser ini.');
 $('pilih-kota').addEventListener('change', (e) => simpan({ kota: e.target.value }, `Kota diganti ke ${e.target.selectedOptions[0].textContent}.`));
-for (const s of document.querySelectorAll('[data-acuan]')) { const a = acuan[s.dataset.acuan]; s.textContent = `${teksTanggal(a.mulai, pendek)} sampai ${teksTanggal(tambahHari(a.lebaran, -1), pendek)}${a.pasti ? '' : ', perkiraan'}`; }
+for (const s of document.querySelectorAll('[data-acuan]')) { const a = acuan[s.dataset.acuan]; s.textContent = `${teksTanggal(a.mulai, pendek)} sampai ${teksTanggal(tambahHari(a.lebaran, -1), pendek)}${a.mulaiPasti && a.lebaranPasti ? '' : ', perkiraan'}`; }
 for (const r of document.querySelectorAll('[name="acuan"]')) { r.checked = r.value === p.jenis; r.addEventListener('change', () => simpan({ acuan: r.value }, 'Acuan tanggal diganti.')); }
 
 $('simpan-cadangan').addEventListener('click', () => unduh(`bedugin-${tanggalDi(pengaturan().kota.zona, new Date())}.json`, keCadangan(bacaPlanner()), 'application/json'));

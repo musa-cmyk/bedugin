@@ -24,9 +24,25 @@ export function pengaturan() {
 }
 export const aturPengaturan = (ubahan) => simpanan.tulis('pengaturan', { ...simpanan.baca('pengaturan', {}), ...ubahan });
 
-let ingatan = null;
+let ingatan = null, sudahDiperiksa = false;
+/** Data yang ada tetapi tidak terbaca disalin dulu, supaya tidak hilang tertimpa planner baru. */
+function selamatkan() {
+  if (sudahDiperiksa) return;
+  sudahDiperiksa = true;
+  try {
+    const mentah = localStorage.getItem('bedugin:planner');
+    if (!mentah) return;
+    localStorage.setItem('bedugin:planner-rusak', mentah);
+    kabari('Planner lama tidak terbaca. Salinannya disimpan di browser ini. Kalau punya cadangan, pulihkan lewat Pengaturan.', true);
+  } catch { /* penyimpanan dimatikan */ }
+}
 /** Bila browser menolak menyimpan, data tetap hidup selama halaman terbuka. */
-export const bacaPlanner = () => ingatan ?? sahkan(simpanan.baca('planner', null)) ?? plannerBaru();
+export function bacaPlanner() {
+  const p = ingatan ?? sahkan(simpanan.baca('planner', null));
+  if (p) return p;
+  selamatkan();
+  return plannerBaru();
+}
 export function tulisPlanner(p) {
   const berhasil = simpanan.tulis('planner', p);
   ingatan = berhasil ? null : p;

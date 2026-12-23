@@ -1,5 +1,5 @@
 {
   "tahun": 1448,
-  "pemerintah": { "mulai": "2027-02-08", "lebaran": "2027-03-10", "pasti": false },
-  "muhammadiyah": { "mulai": "2027-02-08", "lebaran": "2027-03-09", "pasti": true }
+  "pemerintah": { "mulai": "2027-02-08", "mulaiPasti": false, "lebaran": "2027-03-10", "lebaranPasti": false },
+  "muhammadiyah": { "mulai": "2027-02-08", "mulaiPasti": true, "lebaran": "2027-03-09", "lebaranPasti": true }
 }

@@ -6,9 +6,16 @@ Planner, waktu buka, dan hiburan Ramadan untuk semua umur. Situs statis, tanpa a
 
 ## Mengganti tanggal setelah sidang isbat
 
-1. Buka `data/tanggal.json` di GitHub, lalu tekan ikon pensil. Bisa dari HP.
-2. Pada `pemerintah`, sesuaikan `mulai`. Setelah sidang isbat Syawal, sesuaikan juga `lebaran`.
-3. Ubah `pasti` menjadi `true` setelah kedua tanggal resmi, lalu tekan Commit changes. Situs terbit ulang sendiri dalam beberapa menit.
+Buka `data/tanggal.json` di GitHub, lalu tekan ikon pensil. Bisa dari HP. Yang diubah hanya bagian `pemerintah`.
+
+**Setelah isbat awal Ramadan**
+- Tanggalnya sama: ubah `mulaiPasti` menjadi `true`.
+- Tanggalnya mundur sehari: ubah `mulai` dan `lebaran` masing-masing sehari, lalu `mulaiPasti` menjadi `true`.
+
+**Setelah isbat Lebaran**
+- Sesuaikan `lebaran`, lalu ubah `lebaranPasti` menjadi `true`.
+
+Tekan **Commit changes**. Situs terbit ulang dalam beberapa menit. Kalau tulisannya salah, penerbitan dibatalkan dan situs lama tetap jalan; alasannya ada di tab Actions.
 
 Catatan planner pengguna menempel pada tanggal masehi, jadi tidak hilang ketika tanggal digeser.
 

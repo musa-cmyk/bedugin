@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import acuan from '../data/tanggal.json' with { type: 'json' };
-import { dariCadangan, hapusAgenda, hapusOrang, keCadangan, plannerBaru, ringkasan, tambahAgenda, tambahOrang, ubahCatatan, ubahOrang } from '../src/lib/planner.mjs';
+import acuan from './acuan.mjs';
+import { dariCadangan, hapusAgenda, hapusOrang, keCadangan, plannerBaru, ringkasan, tambahAgenda, tambahOrang, teksRingkasan, ubahCatatan, ubahOrang } from '../src/lib/planner.mjs';
 const P = acuan.pemerintah, eq = assert.deepEqual;
 const isi = (p, id, o) => Object.entries(o).reduce((a, [t, c]) => ubahCatatan(a, id, t, c), p);
 
@@ -49,4 +49,13 @@ test('agenda berurutan menurut waktu dan bisa dihapus', () => {
   let p = [a('B', '2027-02-14', '17:30'), a('A', '2027-02-14', '17:00'), a('C', '2027-02-14', '18:00', 'Asia/Jayapura')].reduce(tambahAgenda, plannerBaru());
   eq(p.agenda.map((x) => x.judul), ['C', 'A', 'B']); p = hapusAgenda(p, p.agenda[0].id); eq(p.agenda.map((x) => x.judul), ['A', 'B']);
   eq(tambahAgenda(p, a('', '2027-02-14', '17:00')), p); eq(tambahAgenda(p, a('X', '2027-02-31', '17:00')), p);
+});
+test('nomor urut yang tidak wajar ditolak atau diperbaiki', () => {
+  const sah = JSON.parse(keCadangan(plannerBaru()));
+  const { planner } = dariCadangan(JSON.stringify({ ...sah, urut: 1e300 })); assert.equal(tambahOrang(planner, 'Baru', 'anak').orang[1].id, 'p2');
+  assert.equal(dariCadangan(JSON.stringify({ ...sah, orang: [{ id: 'p99999999999999999999', nama: 'x', jenis: 'anak' }] })).ok, false);
+});
+test('teks ringkasan sesuai jenis planner', () => {
+  const p = isi(tambahOrang(plannerBaru(), 'Adik', 'anak'), 'p2', { '2027-02-08': { puasa: 'setengah' } });
+  assert.equal(teksRingkasan(p, 'p2', P), 'Puasa penuh 0 hari · setengah hari 1 kali'); assert.equal(teksRingkasan(p, 'p1', P), 'Puasa 0 hari · tarawih 0 malam · tilawah 0 halaman');
 });

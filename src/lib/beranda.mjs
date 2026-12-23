@@ -17,12 +17,18 @@ export function sorotan(acuan, kota, saat) {
     return { ...dasar, judul: 'Ramadan sebentar lagi', kalimat: `1 Ramadan 1448 H: ${tujuan}.`, label: 'Menuju Ramadan', angka: `${h.sisa} hari`, bawah: teksTanggal(acuan.mulai, { day: 'numeric', month: 'long' }) };
   }
   if (h.fase === 'ramadan') {
+    if (malam && h.hari === 29 && !acuan.lebaranPasti) return { ...dasar, judul: 'Menunggu sidang isbat', kalimat: 'Hasilnya menentukan apakah besok masih puasa atau sudah Lebaran.', label: 'Sidang isbat', angka: 'Malam ini', bawah: 'Cek pengumuman resmi' };
     if (malam && h.hari === h.total) return { ...dasar, judul: 'Malam Idulfitri', kalimat: 'Ramadan sudah selesai. Semoga ibadah kita diterima.', label: 'Malam takbiran', angka: 'Besok', bawah: 'Idulfitri 1448 H' };
     const kalimat = malam ? `Tarawih malam ke-${h.hari + 1}.` : { sahur: 'Selamat sahur. Jangan lupa niat.', siang: 'Semoga lancar puasanya.', sore: 'Sebentar lagi berbuka.' }[waktu];
     return { ...dasar, judul: `Ramadan hari ke-${h.hari}`, kalimat, ...mundur() };
   }
   if (h.fase === 'lebaran') return { ...dasar, judul: 'Selamat Idulfitri', kalimat: 'Mohon maaf lahir dan batin.', label: 'Idulfitri', angka: '1448 H', bawah: teksTanggal(acuan.lebaran, { day: 'numeric', month: 'long' }) };
   return { ...dasar, judul: 'Sampai jumpa Ramadan depan', kalimat: 'Catatan plannermu masih tersimpan di sini.', label: 'Ramadan 1448 H', angka: 'Selesai', bawah: `${h.total} hari` };
+}
+/** Keterangan untuk tanggal yang belum resmi. Kosong bila tidak perlu ditampilkan. */
+export function catatanTanggal(acuan, h) {
+  if (h.fase === 'sebelum' && !acuan.mulaiPasti) return 'Tanggal 1 Ramadan masih perkiraan, menunggu sidang isbat.';
+  return h.fase === 'ramadan' && h.hari >= 28 && !acuan.lebaranPasti ? 'Tanggal Lebaran masih perkiraan, menunggu sidang isbat.' : '';
 }
 /** Tarawih malam ke-N mendahului puasa hari ke-N, jadi sesudah magrib yang dicatat adalah tanggal besok. */
 export function tanggalTarawih(acuan, kota, saat) {
