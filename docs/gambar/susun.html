@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset="utf-8"><!-- Tata letak gambar README. Dirender oleh susun.py; #bagian memilih gambarnya. -->
+<style>
+@font-face{font-family:Judul;src:url(FONT/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:Teks;src:url(FONT/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2);font-weight:200 800}
+*{box-sizing:border-box}body{margin:0;background:transparent;font-family:Teks,sans-serif;color:#fff}img{display:block;width:100%}
+h1,h2{font-family:Judul;margin:0;letter-spacing:-.03em}
+.hp{border:8px solid #090B1F;border-radius:44px;overflow:hidden;background:#090B1F;box-shadow:0 0 0 1.5px #4A5190,0 24px 50px rgba(0,0,0,.35)}.hp img{border-radius:36px}
+.laptop{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1.5px #4A5190,0 30px 70px rgba(0,0,0,.45)}
+#banner{width:1600px;height:800px;background:#1C2150;position:relative;overflow:hidden}
+#banner .teks{position:absolute;left:96px;top:0;bottom:0;width:500px;display:flex;flex-direction:column;justify-content:center}
+#banner .teks img{width:116px;border-radius:28px;box-shadow:0 0 0 1.5px #4A5190}#banner h1{font-size:124px;line-height:1;font-weight:760;margin:32px 0 24px}
+#banner p{font-size:34px;line-height:1.4;margin:0;color:#DDE1FB}#banner .kecil{font-size:24px;margin-top:34px;color:#FFC53D;font-weight:600}
+#banner .laptop{position:absolute;left:650px;top:96px;width:830px}#banner .hp{position:absolute;left:1212px;top:128px;width:296px}
+.panel{background:#1C2150;border-radius:32px;padding:56px;display:grid;gap:52px 48px}.lebar{width:1600px;grid-template-columns:repeat(4,1fr)}.sempit{width:900px;grid-template-columns:1fr 1fr;padding:48px 44px;gap:56px 44px}
+.panel h2{font-size:31px;font-weight:700;line-height:1.2}.panel p{font-size:23px;line-height:1.4;margin:8px 0 26px;color:#CFD4F5;min-height:2.8em}.sempit h2{font-size:42px}.sempit p{font-size:33px;line-height:1.35;margin-bottom:28px;min-height:2.7em}
+.langit p{display:none}.langit h2{margin-bottom:24px}.langit .hp img{height:auto}.potong{overflow:hidden;border-radius:36px}
+.jendela{display:inline-block;width:1280px;border:1.5px solid #7D84B8;border-radius:18px;overflow:hidden}
+.tombol{display:inline-flex;align-items:center;gap:24px;height:116px;padding:0 48px 0 30px;border-radius:28px;background:#FFC53D;color:#1B1D38;border:2px solid #B9820A}.tombol img{width:68px;border-radius:17px}.tombol b{font:700 38px/1.15 Judul;letter-spacing:-.02em;display:block}.tombol span span{font-size:24px;font-weight:600}
+</style>
+<div id="banner"><div class="teks"><img src="IKON"><h1>Bedugin</h1><p>Hitung mundur buka puasa dan planner Ramadan untuk serumah.</p><p class="kecil">Anak, remaja, sampai dewasa</p></div>
+<div class="laptop"><img src="IN/laptop-planner.png"></div><div class="hp"><img src="IN/beranda.png"></div></div>
+<template id="t-langkah"><div><h2>1. Pilih kota</h2><p>Waktu salat mengikuti tempatmu</p><div class="hp"><img src="IN/kota.png"></div></div><div><h2>2. Lihat waktu buka</h2><p>Satu titik menyala tiap hari puasa</p><div class="hp"><img src="IN/beranda.png"></div></div><div><h2>3. Isi planner</h2><p>Setiap anggota keluarga punya sendiri</p><div class="hp"><img src="IN/anak.png"></div></div><div><h2>4. Ingatkan aku</h2><p>Agenda masuk ke kalender HP</p><div class="hp"><img src="IN/ingat.png"></div></div></template>
+<template id="t-langit"><div><h2>Sahur</h2><div class="hp"><img src="IN/langit-sahur.png"></div></div><div><h2>Siang</h2><div class="hp"><img src="IN/langit-siang.png"></div></div><div><h2>Sore</h2><div class="hp"><img src="IN/langit-sore.png"></div></div><div><h2>Malam</h2><div class="hp"><img src="IN/langit-malam.png"></div></div></template>
+<div class="panel lebar" id="langkah"></div><div class="panel sempit" id="langkah-hp"></div><div class="panel lebar langit" id="langit"></div><div class="panel sempit langit" id="langit-hp"></div>
+<div class="jendela" id="laptop-planner"><img src="IN/laptop-planner.png"></div><div class="jendela" id="laptop-gelap"><img src="IN/laptop-gelap.png"></div>
+<div style="padding:12px"><div class="tombol" id="tombol-buka"><img src="IKON"><span><b>Buka aplikasi</b><span>Langsung di browser, tanpa daftar</span></span></div></div>
+<script>for(const n of['langkah','langit'])for(const a of['','-hp'])document.getElementById(n+a).append(document.getElementById('t-'+n).content.cloneNode(true))</script>
