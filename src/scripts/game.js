@@ -1,6 +1,7 @@
 import { alamat, gambar, NAMA, pemandangan } from '../lib/gambar-main.mjs';
 import { acakPuzzle, geser, kartuPasangan, selesai } from '../lib/main.mjs';
 import { $, el, ikon } from './bantu.js';
+import { bingo, cermat, kata } from './ramai.js';
 import { simpanan } from './simpanan.js';
 
 const layar = $('layar-game');
@@ -15,9 +16,11 @@ function catatRekor(id, n, besarLebihBaik) {
   simpanan.tulis('rekor', { ...r, [id]: n }); gambarRekor(); return true;
 }
 export function tutupGame() { berhenti?.(); berhenti = null; layar.hidden = true; layar.replaceChildren(); $('pilih-game').hidden = false; }
-export function bukaGame(id) { tutupGame(); $('pilih-game').hidden = true; layar.hidden = false; ({ takjil, kartu, ketupat })[id](); $('j-main').scrollIntoView({ block: 'start' }); }
+export function bukaGame(id) { tutupGame(); $('pilih-game').hidden = true; layar.hidden = false; ({ takjil, kartu, ketupat, ...BERSAMA })[id](); $('j-main').scrollIntoView({ block: 'start' }); }
 const kepala = (judul, status) => el('div', { class: 'kepala-game' }, el('button', { type: 'button', class: 'tombol', onclick: tutupGame }, ikon('arrow-left'), 'Semua game'), el('h3', { teks: judul }), status);
 const ulangi = (id) => el('button', { type: 'button', class: 'tombol utama', onclick: () => bukaGame(id) }, ikon('rotate-ccw'), 'Main lagi');
+const bersama = (judul, main) => () => { layar.replaceChildren(kepala(judul)); berhenti = main(layar); };
+const BERSAMA = { kata: bersama('Tebak Kata', kata), cermat: bersama('Cerdas Cermat', cermat), bingo: bersama('Bingo Kebaikan', bingo) };
 const usai = (teks, id) => { const h = el('p', { class: 'besar', role: 'status', teks }); return el('div', { class: 'usai' }, h, ulangi(id)); };
 
 function kartu() {

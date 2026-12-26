@@ -1,5 +1,7 @@
 ---
 import { readFileSync } from 'node:fs';
+import bingo from '../../data/bingo.json';
+import kata from '../../data/kata.json';
 import tontonan from '../../data/tontonan.json';
 import Cetakan from '../components/Cetakan.astro';
 import Ikon from '../components/Ikon.astro';
@@ -11,8 +13,9 @@ import { alamat, gambar } from '../lib/gambar-main.mjs';
 import { bacaKuis } from '../lib/kuis.mjs';
 const tema = bacaKuis(readFileSync('data/kuis.txt', 'utf8')), tayang = tema.filter((t) => t.tayang), ditahan = tema.filter((t) => !t.tayang);
 const acara = bacaAcara(readFileSync('data/acara.txt', 'utf8'));
-const data = JSON.stringify({ tema: tayang.map((t) => ({ ...t, soal: t.soal.map(({ baris, ...s }) => s) })), acara }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ tema: tayang.map((t) => ({ ...t, soal: t.soal.map(({ baris, ...s }) => s) })), acara, kata, bingo }).replace(/</g, '\\u003c');
 const JENIS = [['anak', 'Kanal anak', 'smile'], ['film', 'Film', 'clapperboard'], ['tv', 'Siaran TV', 'tv']];
+const bersama = [['kata', 'Tebak Kata', 'HP di dahi, teman memberi petunjuk.', 'smartphone'], ['cermat', 'Cerdas Cermat', 'Dua tim berebut menjawab soal.', 'swords'], ['bingo', 'Bingo Kebaikan', 'Tantangan sekeluarga selama Ramadan.', 'grid-3x3']];
 const game = [['takjil', 'Tangkap Takjil', 'Tangkap makanan yang jatuh, hindari cabai.', 'kolak'], ['kartu', 'Cocokkan Kartu', 'Cari pasangan gambar Ramadan.', 'lentera'], ['ketupat', 'Susun Ketupat', 'Geser potongan sampai gambarnya utuh.', 'ketupat']];
 ---
 <Dasar judul="Hiburan" menu="hiburan" deskripsi="Kuis keluarga, game Ramadan, film, dan siaran TV resmi.">
@@ -29,7 +32,8 @@ const game = [['takjil', 'Tangkap Takjil', 'Tangkap makanan yang jatuh, hindari 
       <div id="layar-kuis" hidden></div>
     </section>
     <section data-tab="main" hidden aria-labelledby="j-main"><h2 id="j-main">Game</h2>
-      <div id="pilih-game" class="kartu-kartu">{game.map(([id, nama, ket, g]) => <button type="button" class="kartu-game" data-game={id}><img src={alamat(gambar(g))} width="72" height="72" alt="" /><span><strong>{nama}</strong>{ket}<small data-rekor={id}></small></span></button>)}</div>
+      <div id="pilih-game"><h3>Main bersama</h3><div class="kartu-kartu">{bersama.map(([id, nama, ket, ikon]) => <button type="button" class="kartu-game" data-game={id}><span class="gambar-game"><Ikon nama={ikon} ukuran={40} /></span><span><strong>{nama}</strong>{ket}</span></button>)}</div>
+      <h3>Main sendiri</h3><div class="kartu-kartu">{game.map(([id, nama, ket, g]) => <button type="button" class="kartu-game" data-game={id}><img src={alamat(gambar(g))} width="72" height="72" alt="" /><span><strong>{nama}</strong>{ket}<small data-rekor={id}></small></span></button>)}</div></div>
       <div id="layar-game" hidden></div>
     </section>
     <section data-tab="nonton" hidden aria-labelledby="j-nonton"><div class="kepala-bagian"><h2 id="j-nonton">Nonton</h2><button type="button" class="cek" id="mode-anak" aria-pressed="false"><Ikon nama="smile" /><span>Mode Anak</span></button></div>
@@ -41,6 +45,6 @@ const game = [['takjil', 'Tangkap Takjil', 'Tangkap makanan yang jatuh, hindari 
   </div>
   <PanelIngat />
   <script is:inline type="application/json" id="data-hiburan" set:html={data}></script>
-  <Cetakan ikon={['check', 'x', 'bell-plus', 'trash-2', 'arrow-right', 'arrow-left', 'rotate-ccw', 'trophy', 'play', 'pause', 'external-link', 'pencil']} />
+  <Cetakan ikon={['check', 'x', 'bell-plus', 'trash-2', 'arrow-right', 'arrow-left', 'rotate-ccw', 'trophy', 'play', 'pause', 'external-link', 'pencil', 'bath', 'bed-double', 'book-open', 'brush-cleaning', 'cat', 'coins', 'cooking-pot', 'door-open', 'droplets', 'footprints', 'gift', 'hand', 'hand-helping', 'handshake', 'heart', 'mic', 'newspaper', 'pen-line', 'phone', 'printer', 'shirt', 'skip-forward', 'smartphone', 'smile-plus', 'sprout', 'sunrise', 'toy-brick', 'trash-2', 'users-round', 'utensils', 'volume-x']} />
   <script>import '../scripts/hiburan.js';</script>
 </Dasar>
