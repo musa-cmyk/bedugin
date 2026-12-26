@@ -22,10 +22,10 @@ function gambarHariIni(hari) {
   const { acuan, kota } = pengaturan(), t = tanggalTarawih(acuan, kota, new Date()), sudah = p.catatan[o.id]?.[t]?.tarawih === true;
   const ubah = (perubahan, tanggal = hari) => () => { tulisPlanner(ubahCatatan(bacaPlanner(), o.id, tanggal, perubahan)); gambarHariIni(hari); };
   $('nama-orang').textContent = o.nama;
-  const lima = c.salat?.length === 5;
+  const lima = c.salat?.length === 5, haid = c.puasa === 'haid';
   const fokus = [...$('ringkas-hari').children].indexOf(document.activeElement);
-  $('ringkas-hari').replaceChildren(cek('Puasa', c.puasa === 'penuh', ubah({ puasa: c.puasa === 'penuh' ? '' : 'penuh' })), cek('Salat 5 waktu', lima, ubah({ salat: lima ? [] : SALAT })),
-    ...(o.jenis === 'dewasa' ? [...(t ? [cek(`Tarawih malam ke-${hariRamadan(acuan, t).hari}`, sudah, ubah({ tarawih: !sudah }, t))] : []), cek('Sedekah', c.sedekah === true, ubah({ sedekah: !c.sedekah }))] : []));
+  $('ringkas-hari').replaceChildren(...(haid ? [] : [cek('Puasa', c.puasa === 'penuh', ubah({ puasa: c.puasa === 'penuh' ? '' : 'penuh' })), cek('Salat 5 waktu', lima, ubah({ salat: lima ? [] : SALAT }))]), ...(o.perempuan || haid ? [cek('Haid', haid, ubah({ puasa: haid ? '' : 'haid' }))] : []),
+    ...(o.jenis === 'dewasa' ? [...(t && !haid ? [cek(`Tarawih malam ke-${hariRamadan(acuan, t).hari}`, sudah, ubah({ tarawih: !sudah }, t))] : []), cek('Sedekah', c.sedekah === true, ubah({ sedekah: !c.sedekah }))] : []));
   if (fokus >= 0) $('ringkas-hari').children[fokus]?.focus();
 }
 function gambar() {

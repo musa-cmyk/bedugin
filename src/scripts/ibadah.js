@@ -1,6 +1,7 @@
-import { arahKiblat, hitungFidyah, hitungZakat, imsakiyah, juzHalaman, HALAMAN, pengingatHarian, rencanaKhatam } from '../lib/ibadah.mjs';
+import { arahKiblat, hitungFidyah, hitungZakat, imsakiyah, juzHalaman, pengingatHarian, rencanaKhatam } from '../lib/ibadah.mjs';
 import { keIcsBanyak } from '../lib/kalender.mjs';
-import { aturOrang, ringkasan, ubahCatatan } from '../lib/planner.mjs';
+import { bacaan, tambahHalaman } from '../lib/khatam.mjs';
+import { aturOrang } from '../lib/planner.mjs';
 import { jam } from '../lib/salat.mjs';
 import { hariRamadan, singkatanZona, tanggalDi, tanggalRamadan, teksTanggal } from '../lib/tanggal.mjs';
 import { $, bacaPlanner, el, ikon, kabari, pengaturan, tulisPlanner, unduh } from './bantu.js';
@@ -36,23 +37,19 @@ $('form-harian').addEventListener('submit', (e) => {
 // Khatam
 let idKhatam = null;
 function gambarKhatam() {
-  const p = bacaPlanner(), dewasa = p.orang.filter((o) => o.jenis === 'dewasa'), o = dewasa.find((x) => x.id === (idKhatam ?? p.aktif)) ?? dewasa[0], fokus = document.activeElement?.dataset?.fokus;
-  $('orang-khatam').hidden = dewasa.length < 2;
-  if (!o) return $('isi-khatam').replaceChildren(el('p', { class: 'redup jarak', teks: 'Tilawah dicatat di planner Remaja/Dewasa. Tambahkan namanya dulu di Planner.' }));
-  idKhatam = o.id;
-  $('orang-khatam').replaceChildren(...dewasa.map((x) => el('button', { type: 'button', 'aria-pressed': String(x.id === o.id), 'data-fokus': `k-${x.id}`, onclick: () => { idKhatam = x.id; gambarKhatam(); } }, ikon('user'), el('span', { teks: x.nama }))));
-  const kini = hariIni(), h = hariRamadan(acuan, kini), berjalan = h.fase === 'ramadan', target = o.khatam ?? 1;
-  const semua = ringkasan(p, o.id, acuan).tilawah, sekarang = berjalan ? p.catatan[o.id]?.[kini]?.tilawah ?? 0 : 0;
-  const r = rencanaKhatam({ target, dibaca: semua - sekarang, sisaHari: h.fase === 'sebelum' ? h.total : berjalan ? h.total - h.hari + 1 : 1 }), selesai = semua >= r.total;
-  const catat = (n) => { tulisPlanner(ubahCatatan(bacaPlanner(), o.id, kini, { tilawah: Math.max(0, sekarang + n) })); gambarKhatam(); };
-  const posisi = semua % HALAMAN;
+  const p = bacaPlanner(), o = p.orang.find((x) => x.id === (idKhatam ?? p.aktif)) ?? p.orang[0], fokus = document.activeElement?.dataset?.fokus;
+  $('orang-khatam').hidden = p.orang.length < 2; idKhatam = o.id;
+  $('orang-khatam').replaceChildren(...p.orang.map((x) => el('button', { type: 'button', 'aria-pressed': String(x.id === o.id), 'data-fokus': `k-${x.id}`, onclick: () => { idKhatam = x.id; tulisPlanner({ ...bacaPlanner(), aktif: x.id }); gambarKhatam(); } }, ikon(x.jenis === 'anak' ? 'smile' : 'user'), el('span', { teks: x.nama }))));
+  const kini = hariIni(), h = hariRamadan(acuan, kini), berjalan = h.fase === 'ramadan', sebelum = h.fase === 'sebelum', target = o.khatam ?? 1, b = bacaan(p, o.id, acuan, kini);
+  const r = rencanaKhatam({ target, dibaca: b.total - b.hariIni, sisaHari: berjalan ? h.total - h.hari + 1 : 1 }), rencana = rencanaKhatam({ target, dibaca: 0, sisaHari: h.total }), selesai = b.total >= r.total;
+  const catat = (n) => { tulisPlanner(tambahHalaman(bacaPlanner(), o.id, kini, n)); gambarKhatam(); };
   $('isi-khatam').replaceChildren(el('div', { class: 'isian' }, ...[
     el('label', { class: 'isi' }, 'Target Ramadan ini', el('select', { 'data-fokus': 'k-target', onchange: (e) => { tulisPlanner(aturOrang(bacaPlanner(), o.id, { khatam: Number(e.target.value) })); gambarKhatam(); } }, [1, 2, 3, 4, 5].map((n) => el('option', { value: n, selected: n === target, teks: `${n} kali khatam` })))),
-    el('div', {}, el('progress', { max: r.total, value: Math.min(semua, r.total), 'aria-label': 'Kemajuan khatam' }), el('p', { teks: `${angka(semua)} dari ${angka(r.total)} halaman${posisi ? `, sekitar juz ${juzHalaman(posisi)}` : ''}` })),
+    el('div', {}, el('progress', { max: r.total, value: Math.min(b.total, r.total), 'aria-label': 'Kemajuan khatam' }), el('p', { teks: `${angka(b.total)} dari ${angka(r.total)} halaman. Bacaan berikutnya halaman ${b.berikut}, juz ${juzHalaman(b.berikut)}.` })),
     selesai && el('p', { class: 'besar', teks: 'Alhamdulillah, targetnya tercapai.' }),
-    !selesai && h.fase !== 'lebaran' && h.fase !== 'selesai' && el('div', {}, el('p', { class: 'besar', teks: berjalan ? `Hari ini ${sekarang} dari ${r.perHari} halaman` : `${r.perHari} halaman sehari` }), el('p', { class: 'redup', teks: `Kira-kira ${r.perSalat} halaman setiap selesai salat wajib.` })),
-    berjalan && el('div', { class: 'tombol-tombol' }, el('button', { type: 'button', class: 'tombol', disabled: !sekarang, 'data-fokus': 'k-1', onclick: () => catat(-1) }, ikon('minus'), 'Kurangi 1'), ...[1, 5, 20].map((n) => el('button', { type: 'button', class: 'tombol', 'data-fokus': `k+${n}`, onclick: () => catat(n) }, ikon('plus'), `${n} halaman`))),
-    h.fase === 'sebelum' && el('p', { class: 'redup', teks: 'Tombol catat halaman muncul mulai hari pertama Ramadan.' }),
+    berjalan && !selesai && el('div', {}, el('p', { class: 'besar', teks: `Hari ini ${b.hariIni} dari ${r.perHari} halaman` }), el('p', { class: 'redup', teks: `Kira-kira ${r.perSalat} halaman setiap selesai salat wajib.` })),
+    sebelum && el('div', {}, el('p', { class: 'besar', teks: `Saat Ramadan: ${rencana.perHari} halaman sehari` }), el('p', { class: 'redup', teks: `Kira-kira ${rencana.perSalat} halaman setiap selesai salat wajib. Bacaan sebelum Ramadan dihitung sebagai pemanasan, lalu mulai dari awal pada 1 Ramadan.` })),
+    el('div', { class: 'kisi-tombol' }, el('button', { type: 'button', class: 'tombol', disabled: !b.hariIni, 'data-fokus': 'k-1', onclick: () => catat(-1) }, ikon('minus'), 'Kurangi 1'), ...[1, 5, 20].map((n) => el('button', { type: 'button', class: 'tombol', 'data-fokus': `k+${n}`, onclick: () => catat(n) }, ikon('plus'), `${n} halaman`))),
   ].filter(Boolean)));
   if (fokus?.startsWith('k')) document.querySelector(`[data-fokus="${CSS.escape(fokus)}"]`)?.focus();
 }

@@ -11,9 +11,10 @@ aku = {hari(n): {"puasa": "penuh", "salat": lima, "tarawih": n not in (4,), "til
 aku[hari(10)] = {"puasa": "penuh", "salat": lima[:3], "tarawih": True, "tilawah": 8, "target": ["t1"]}
 adik = {hari(n): {"puasa": "setengah" if n in (1, 2, 6) else "penuh", "salat": lima} for n in range(1, 10)}
 adik[hari(10)] = {"puasa": "penuh", "salat": lima[:3], "kebaikan": "Membantu menyiapkan takjil"}
+kakak = {hari(n): {"puasa": "haid"} if 4 <= n <= 9 else {"puasa": "penuh", "salat": lima, "tarawih": True, "tilawah": 10} for n in range(1, 11)}
 agenda = [("a1", "Bukber keluarga", hari(13), "17:30", "Rumah"), ("a2", "Berbagi takjil", hari(15), "16:30", "Halaman masjid")]
-planner = lambda aktif: {"versi": 1, "aktif": aktif, "urut": 3, "orang": [{"id": "p1", "nama": "Aku", "jenis": "dewasa", "target": [{"id": "t1", "teks": "Baca buku 15 menit"}]}, {"id": "p2", "nama": "Kakak", "jenis": "dewasa", "target": []}, {"id": "p3", "nama": "Adik", "jenis": "anak", "target": []}],
-  "catatan": {"p1": aku, "p3": adik}, "agenda": [{"id": i, "judul": j, "tanggal": t, "jam": w, "zona": "Asia/Jakarta", "tempat": x, "ingat": 30} for i, j, t, w, x in agenda]}
+planner = lambda aktif: {"versi": 1, "aktif": aktif, "urut": 3, "orang": [{"id": "p1", "nama": "Aku", "jenis": "dewasa", "target": [{"id": "t1", "teks": "Baca buku 15 menit"}]}, {"id": "p2", "nama": "Kakak", "jenis": "dewasa", "perempuan": True, "target": []}, {"id": "p3", "nama": "Adik", "jenis": "anak", "target": []}],
+  "catatan": {"p1": aku, "p2": kakak, "p3": adik}, "agenda": [{"id": i, "judul": j, "tanggal": t, "jam": w, "zona": "Asia/Jakarta", "tempat": x, "ingat": 30} for i, j, t, w, x in agenda]}
 info = [a["id"] for a in json.loads((akar / "meta/info.json").read_text())["announcements"]]
 
 server = subprocess.Popen(["npx", "astro", "preview", "--port", str(PORT)], cwd=akar, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
@@ -38,6 +39,10 @@ try:
         potret("imsakiyah", "17:20", "ibadah/#jadwal", aksi=lambda g: g.evaluate("scrollTo({top: 250, behavior: 'instant'})"))
         potret("doa", "17:20", "ibadah/#doa", aksi=lambda g: g.evaluate("document.getElementById('doa-berbuka').scrollIntoView({behavior: 'instant'})"))
         potret("khatam", "17:20", "ibadah/#khatam")
+        potret("quran", "17:20", "quran/#lanjut", aksi=lambda g: g.evaluate("document.getElementById('halaman').scrollIntoView({behavior: 'instant'})"))
+        potret("haid", "17:20", "planner/", aktif="p2")
+        potret("fikih", "17:20", "fikih/#haid")
+        potret("laptop-quran", "17:20", "quran/#lanjut", lebar=1280, tinggi=860)
         potret("kiblat", "17:20", "ibadah/#kiblat")
         def kuis(g): g.click("#siap-kuis .utama"); g.click(".jawaban >> nth=1")
         def kartu(g):

@@ -4,7 +4,7 @@
 
 # Bedugin
 
-Web app Ramadan untuk serumah: jadwal imsakiyah, planner ibadah, doa, target khatam, kiblat, kuis keluarga, dan game. Gratis, tanpa iklan, dan tanpa akun.
+Web app Ramadan untuk serumah: Al-Qur'an 30 juz dengan catatan khatam otomatis, jadwal imsakiyah, planner ibadah, fikih, doa, kiblat, kuis keluarga, dan game. Gratis, tanpa iklan, dan tanpa akun.
 
 Dibuat oleh **musa-cmyk · Ruang Digital** · [Dukung pengembangan](https://saweria.co/pixeldev) · [Lisensi GPL-3.0-or-later + NOTICE](#lisensi)
 
@@ -19,7 +19,12 @@ Dibuat oleh **musa-cmyk · Ruang Digital** · [Dukung pengembangan](https://sawe
 
 <picture>
   <source media="(max-width: 700px)" srcset="docs/gambar/ibadah-hp.webp">
-  <img src="docs/gambar/ibadah.webp" width="100%" alt="Empat alat ibadah: jadwal imsakiyah sebulan, doa berbuka dengan arti dan sumbernya, target khatam per hari, dan arah kiblat.">
+  <img src="docs/gambar/ibadah.webp" width="100%" alt="Al-Qur'an dengan catatan khatam otomatis, target khatam per hari, fikih dengan dalilnya, dan pilihan haid di planner.">
+</picture>
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/gambar/alat-hp.webp">
+  <img src="docs/gambar/alat.webp" width="100%" alt="Jadwal imsakiyah sebulan, doa berbuka dengan arti dan sumbernya, arah kiblat, dan planner anak.">
 </picture>
 
 ## Main bareng setelah tarawih
@@ -44,6 +49,10 @@ Warna dan isi Beranda berganti saat sahur, siang, sore, dan malam.
 
 <img src="docs/gambar/laptop-planner.webp" width="100%" alt="Planner Bedugin di laptop dengan sepuluh hari puasa tercatat">
 
+**Al-Qur'an**
+
+<img src="docs/gambar/laptop-quran.webp" width="100%" alt="Halaman Al-Qur'an di laptop dengan catatan khatam di sebelah kiri">
+
 **Beranda, tema gelap**
 
 <img src="docs/gambar/laptop-gelap.webp" width="100%" alt="Beranda Bedugin di laptop pada malam hari dengan tema gelap">
@@ -58,6 +67,10 @@ Warna dan isi Beranda berganti saat sahur, siang, sore, dan malam.
 | Jadwal imsakiyah | Sebulan penuh, bisa dicetak |
 | Pengingat sahur dan buka | Semua hari masuk ke kalender HP sekaligus |
 | Doa dan niat | 9 bacaan dengan latin, arti, dan sumber |
+| Al-Qur'an | 30 juz, 604 halaman, tanpa terjemahan |
+| Khatam otomatis | Halaman yang selesai dibaca langsung tercatat |
+| Fikih ibadah dan wanita | 25 topik dengan dalil |
+| Haid dan nifas di planner | Ada, untuk nama yang ditandai Perempuan |
 | Target khatam | Halaman per hari, tersambung ke planner |
 | Tasbih | Target 33, 100, atau bebas |
 | Zakat fitrah dan fidyah | Harga beras dan nilainya bisa diganti |
@@ -80,7 +93,9 @@ Waktu salat dihitung di perangkatmu dan bisa berbeda sedikit dari jadwal setempa
 
 Lafal niat mengikuti kebiasaan mazhab Syafi'i. Angka zakat dan fidyah memakai ketetapan BAZNAS 2026 sebagai nilai awal.
 
-Isi planner hanya tersimpan di browser yang kamu pakai dan tidak dikirim ke mana pun. Simpan cadangan lewat **Pengaturan** sebelum ganti HP atau membersihkan browser.
+Teks Al-Qur'an disalin tanpa perubahan dari [Tanzil Project](https://tanzil.net), rasm Utsmani riwayat Hafs. Ringkasan fikih dipakai untuk belajar, bukan fatwa.
+
+Isi planner, termasuk catatan haid, hanya tersimpan di browser yang kamu pakai dan tidak dikirim ke mana pun. Simpan cadangan lewat **Pengaturan** sebelum ganti HP atau membersihkan browser.
 
 ## Memasang di layar utama
 
@@ -183,9 +198,11 @@ Bedugin berlisensi **GNU GPL-3.0-or-later** ([LICENSE](LICENSE)) dengan **ketent
 
 | Komponen | Lisensi |
 |---|---|
+| Teks Al-Qur'an, [Tanzil Project](https://tanzil.net) | CC BY 3.0, tidak boleh diubah |
+| quran-meta | MIT |
 | Astro | MIT |
 | adhan | MIT |
 | Lucide | ISC |
-| Plus Jakarta Sans, Bricolage Grotesque, Noto Naskh Arabic | OFL |
+| Plus Jakarta Sans, Bricolage Grotesque, Noto Naskh Arabic, Amiri Quran | OFL |
 
 </details>

@@ -8,7 +8,7 @@ const situs = {
   pembuat: 'musa-cmyk',
   brand: 'Ruang Digital',
   saweria: 'https://saweria.co/pixeldev',
-  menu: [{ id: '', nama: 'Beranda', ikon: 'house' }, { id: 'ibadah', nama: 'Ibadah', ikon: 'moon-star' }, { id: 'planner', nama: 'Planner', ikon: 'calendar-check' }, { id: 'hiburan', nama: 'Hiburan', ikon: 'gamepad-2' }],
+  menu: [{ id: '', nama: 'Beranda', ikon: 'house' }, { id: 'ibadah', nama: 'Ibadah', ikon: 'moon-star' }, { id: 'quran', nama: 'Qur\'an', ikon: 'book-open' }, { id: 'planner', nama: 'Planner', ikon: 'calendar-check' }, { id: 'hiburan', nama: 'Hiburan', ikon: 'gamepad-2' }],
 };
 situs.alamat = situs.asal + situs.dasar;
 situs.github = `https://github.com/${situs.repo}`;

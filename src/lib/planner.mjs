@@ -1,20 +1,20 @@
-import { saatDi, tanggalRamadan, tanggalSah, zonaSah } from './tanggal.mjs';
+import { saatDi, tambahHari, tanggalRamadan, tanggalSah, zonaSah } from './tanggal.mjs';
 
 /** Data planner. Semua fungsi mengembalikan objek baru dan tidak mengubah masukannya. */
 export const SALAT = ['subuh', 'zuhur', 'asar', 'magrib', 'isya'];
 export const INGAT = [5, 15, 30, 60];
-const PUASA = { anak: ['penuh', 'setengah', 'tidak'], dewasa: ['penuh', 'tidak'] };
+const PUASA = { anak: ['penuh', 'setengah', 'tidak', 'haid'], dewasa: ['penuh', 'tidak', 'haid'] };
 const DITOLAK = { ok: false, pesan: 'Berkas ini bukan cadangan Bedugin atau sudah rusak. Datamu tidak diubah.' };
 const teks = (t, batas) => (typeof t === 'string' ? t.trim().slice(0, batas) : '');
 const nomor = (daftar, awalan) => `${awalan}${Math.max(0, ...daftar.map((x) => Number(x.id.slice(1)))) + 1}`;
 const orangKe = (p, id) => p.orang.find((o) => o.id === id);
 
 export const plannerBaru = () => ({ versi: 1, aktif: 'p1', urut: 1, orang: [{ id: 'p1', nama: 'Aku', jenis: 'dewasa', target: [] }], catatan: {}, agenda: [] });
-export function tambahOrang(p, nama, jenis) {
+export function tambahOrang(p, nama, jenis, perempuan = false) {
   const bersih = teks(nama, 30);
   if (!bersih || !PUASA[jenis] || p.orang.length >= 12) return p;
   const urut = p.urut + 1, id = `p${urut}`;
-  return { ...p, urut, aktif: id, orang: [...p.orang, { id, nama: bersih, jenis, target: [] }] };
+  return { ...p, urut, aktif: id, orang: [...p.orang, { id, nama: bersih, jenis, target: [], ...(perempuan && { perempuan: true }) }] };
 }
 export function hapusOrang(p, id) {
   if (p.orang.length < 2 || !orangKe(p, id)) return p;
@@ -22,11 +22,15 @@ export function hapusOrang(p, id) {
   return { ...p, orang, catatan, aktif: p.aktif === id ? orang[0].id : p.aktif };
 }
 const rapikanTarget = (t) => (Array.isArray(t) ? t : []).filter((x) => /^t\d{1,6}$/.test(x?.id) && teks(x.teks, 60)).slice(0, 10).map((x) => ({ id: x.id, teks: teks(x.teks, 60) }));
-export const ubahOrang = (p, id, { nama, target }) => ({ ...p, orang: p.orang.map((o) => (o.id !== id ? o : { ...o, nama: teks(nama, 30) || o.nama, target: target ? rapikanTarget(target) : o.target })) });
+export const ubahOrang = (p, id, { nama, target, perempuan }) => ({ ...p, orang: p.orang.map((o) => {
+  if (o.id !== id) return o;
+  const { perempuan: lama, ...inti } = o;
+  return { ...inti, nama: teks(nama, 30) || o.nama, target: target ? rapikanTarget(target) : o.target, ...((perempuan ?? lama) && { perempuan: true }) };
+}) });
 const bulat = (n, batas) => (Number.isInteger(n) && n > 0 && n <= batas ? n : undefined);
-const tambahan = ({ khatam, diganti }) => ({ ...(bulat(khatam, 10) && { khatam }), ...(bulat(diganti, 30) && { diganti }) });
-/** khatam = target khatam Ramadan ini; diganti = puasa pengganti yang sudah dikerjakan. */
-export const aturOrang = (p, id, ubahan) => ({ ...p, orang: p.orang.map((o) => { if (o.id !== id) return o; const { khatam, diganti, ...inti } = o; return { ...inti, ...tambahan({ khatam, diganti, ...ubahan }) }; }) });
+const tambahan = ({ khatam, diganti, mulai }) => ({ ...(bulat(khatam, 10) && { khatam }), ...(bulat(diganti, 30) && { diganti }), ...(['sebelum', 'ramadan', 'sesudah'].includes(mulai?.masa) && bulat(mulai.hal, 604) && { mulai: { masa: mulai.masa, hal: mulai.hal } }) });
+/** khatam = target khatam Ramadan ini; diganti = puasa pengganti yang sudah dikerjakan; mulai = halaman awal khatam pada masa itu. */
+export const aturOrang = (p, id, ubahan) => ({ ...p, orang: p.orang.map((o) => { if (o.id !== id) return o; const { khatam, diganti, mulai, ...inti } = o; return { ...inti, ...tambahan({ khatam, diganti, mulai, ...ubahan }) }; }) });
 /** Tidak memakai ulang id yang masih tercatat pada hari lain, supaya centang lama tidak pindah ke target baru. */
 export function tambahTarget(p, id, isi) {
   const o = orangKe(p, id), lama = Object.values(p.catatan[id] ?? {}).flatMap((c) => c.target ?? []).map((t) => ({ id: t }));
@@ -48,14 +52,21 @@ export function ubahCatatan(p, id, tanggal, perubahan) {
   if (!o || !tanggalSah(tanggal)) return p;
   return { ...p, catatan: { ...p.catatan, [id]: { ...p.catatan[id], [tanggal]: rapikanCatatan({ ...p.catatan[id]?.[tanggal], ...perubahan }, o.jenis) } } };
 }
+/** Menandai haid dari tanggal awal sampai akhir. Rentang yang terbalik atau lebih dari 60 hari diabaikan. */
+export function tandaiHaid(p, id, dari, sampai) {
+  if (!tanggalSah(dari) || !tanggalSah(sampai) || sampai < dari || tambahHari(dari, 60) <= sampai) return p;
+  let h = p;
+  for (let t = dari; t <= sampai; t = tambahHari(t, 1)) h = ubahCatatan(h, id, t, { puasa: 'haid' });
+  return h;
+}
 export function ringkasan(p, id, acuan) {
-  const isi = tanggalRamadan(acuan).map((t) => p.catatan[id]?.[t] ?? {}), hitung = (f) => isi.filter(f).length;
-  return { puasa: hitung((c) => c.puasa === 'penuh'), setengah: hitung((c) => c.puasa === 'setengah'), perluDiganti: orangKe(p, id)?.jenis === 'dewasa' ? hitung((c) => c.puasa === 'tidak') : 0, tarawih: hitung((c) => c.tarawih), tilawah: isi.reduce((n, c) => n + (c.tilawah ?? 0), 0) };
+  const isi = tanggalRamadan(acuan).map((t) => p.catatan[id]?.[t] ?? {}), hitung = (f) => isi.filter(f).length, haid = hitung((c) => c.puasa === 'haid');
+  return { puasa: hitung((c) => c.puasa === 'penuh'), setengah: hitung((c) => c.puasa === 'setengah'), haid, perluDiganti: haid + (orangKe(p, id)?.jenis === 'dewasa' ? hitung((c) => c.puasa === 'tidak') : 0), tarawih: hitung((c) => c.tarawih), tilawah: isi.reduce((n, c) => n + (c.tilawah ?? 0), 0) };
 }
 export function teksRingkasan(p, id, acuan) {
-  const r = ringkasan(p, id, acuan);
-  if (orangKe(p, id)?.jenis === 'anak') return `Puasa penuh ${r.puasa} hari · setengah hari ${r.setengah} kali`;
-  return `Puasa ${r.puasa} hari · tarawih ${r.tarawih} malam · tilawah ${r.tilawah} halaman${r.perluDiganti ? ` · perlu diganti ${r.perluDiganti} hari` : ''}`;
+  const r = ringkasan(p, id, acuan), akhir = `${r.haid ? ` · haid ${r.haid} hari` : ''}${r.perluDiganti ? ` · perlu diganti ${r.perluDiganti} hari` : ''}`;
+  if (orangKe(p, id)?.jenis === 'anak') return `Puasa penuh ${r.puasa} hari · setengah hari ${r.setengah} kali${r.tilawah ? ` · tilawah ${r.tilawah} halaman` : ''}${akhir}`;
+  return `Puasa ${r.puasa} hari · tarawih ${r.tarawih} malam · tilawah ${r.tilawah} halaman${akhir}`;
 }
 
 export const mulaiAgenda = (a) => saatDi(a.zona, a.tanggal, a.jam);
@@ -74,7 +85,7 @@ export const hapusAgenda = (p, id) => ({ ...p, agenda: p.agenda.filter((a) => a.
 export function sahkan(d) {
   if (d?.versi !== 1 || !Array.isArray(d.orang) || !d.orang.length || d.orang.length > 12) return null;
   if (d.orang.some((o) => !/^p\d{1,6}$/.test(o?.id) || !teks(o.nama, 30) || !Object.hasOwn(PUASA, o.jenis)) || new Set(d.orang.map((o) => o.id)).size !== d.orang.length) return null;
-  const orang = d.orang.map((o) => ({ id: o.id, nama: teks(o.nama, 30), jenis: o.jenis, target: rapikanTarget(o.target), ...tambahan(o) }));
+  const orang = d.orang.map((o) => ({ id: o.id, nama: teks(o.nama, 30), jenis: o.jenis, target: rapikanTarget(o.target), ...(o.perempuan === true && { perempuan: true }), ...tambahan(o) }));
   const catatan = {};
   for (const o of orang) {
     const milik = Object.entries(d.catatan?.[o.id] ?? {}).filter(([t, c]) => tanggalSah(t) && c && typeof c === 'object');

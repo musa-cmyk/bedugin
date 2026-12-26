@@ -2,8 +2,10 @@
 const VERSI = '__VERSI__';
 const BERKAS = ['__BERKAS__'];
 const SIMPANAN = `bedugin-${VERSI}`;
+/** Teks Al-Qur'an disimpan terpisah, supaya tidak diunduh ulang setiap situs terbit. */
+const QURAN = 'bedugin-quran';
 const DASAR = new URL('./', self.location).pathname;
-const WAJIB = ['', 'planner/', 'ibadah/', 'hiburan/', 'pengaturan/', 'awal.js', ...BERKAS];
+const WAJIB = ['', 'planner/', 'quran/', 'fikih/', 'ibadah/', 'hiburan/', 'pengaturan/', 'awal.js', ...BERKAS];
 const COCOK = { ignoreVary: true };
 
 self.addEventListener('install', (e) => e.waitUntil((async () => {
@@ -14,7 +16,7 @@ self.addEventListener('install', (e) => e.waitUntil((async () => {
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
-  for (const nama of await caches.keys()) if (nama.startsWith('bedugin-') && nama !== SIMPANAN) await caches.delete(nama);
+  for (const nama of await caches.keys()) if (nama.startsWith('bedugin-') && nama !== SIMPANAN && nama !== QURAN) await caches.delete(nama);
   await self.clients.claim();
 })()));
 const buka = () => caches.open(SIMPANAN).catch(() => null);
@@ -23,6 +25,13 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(DASAR)) return;
   e.respondWith((async () => {
+    if (url.pathname.startsWith(`${DASAR}quran/teks-`)) {
+      const rak = await caches.open(QURAN).catch(() => null), ada = await cari(rak, e.request);
+      if (ada) return ada;
+      const balasan = await fetch(e.request);
+      if (balasan.ok && rak) { const salinan = balasan.clone(); e.waitUntil((async () => { await rak.put(e.request, salinan); for (const k of await rak.keys()) if (k.url !== e.request.url) await rak.delete(k); })().catch(() => {})); }
+      return balasan;
+    }
     const simpanan = await buka();
     if (url.pathname.includes('/_astro/')) {
       const ada = await cari(simpanan, e.request);

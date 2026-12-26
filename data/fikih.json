@@ -1,0 +1,130 @@
+[
+  { "id": "niat", "bagian": "umum", "judul": "Niat dan syarat ibadah", "butir": [
+    ["Setiap amal bergantung pada niatnya. Niat tempatnya di hati; melafalkannya dianjurkan sebagian ulama untuk membantu hati.", "HR Bukhari 1, Muslim 1907"],
+    ["Lima rukun Islam: syahadat, salat, zakat, puasa Ramadan, dan haji bagi yang mampu.", "HR Bukhari 8, Muslim 16"]
+  ] },
+  { "id": "wudu", "bagian": "umum", "judul": "Wudu", "butir": [
+    ["Yang wajib dibasuh atau diusap: wajah, kedua tangan sampai siku, kepala, lalu kedua kaki sampai mata kaki.", "QS Al-Ma'idah: 6"],
+    ["Utsman mencontohkan wudu Nabi: mencuci telapak tangan, berkumur, membersihkan hidung, membasuh wajah dan tangan masing-masing tiga kali, mengusap kepala, lalu membasuh kaki tiga kali.", "HR Bukhari 159, Muslim 226"],
+    ["Salat orang yang berhadas tidak diterima sampai ia berwudu.", "HR Bukhari 135, Muslim 225"],
+    ["Bersiwak atau menyikat gigi sangat dianjurkan setiap hendak salat.", "HR Bukhari 887, Muslim 252"]
+  ], "beda": "Menyentuh kulit lawan jenis yang bukan mahram membatalkan wudu menurut mazhab Syafi'i. Mazhab lain memberi syarat atau tidak menganggapnya batal." },
+  { "id": "mandi", "bagian": "umum", "judul": "Mandi wajib", "butir": [
+    ["Orang yang junub wajib bersuci sebelum salat.", "QS Al-Ma'idah: 6"],
+    ["Cara Nabi: mencuci kedua tangan, berwudu seperti untuk salat, menyela pangkal rambut dengan air, menyiram kepala tiga kali, lalu meratakan air ke seluruh tubuh.", "HR Bukhari 248, Muslim 316"]
+  ] },
+  { "id": "tayamum", "bagian": "umum", "judul": "Tayamum", "butir": [
+    ["Boleh dilakukan saat tidak ada air, atau saat sakit sehingga air membahayakan.", "QS Al-Ma'idah: 6"],
+    ["Caranya menepukkan telapak tangan ke tanah atau debu yang suci, meniupnya, lalu mengusap wajah dan kedua tangan.", "HR Bukhari 338, Muslim 368"]
+  ], "beda": "Mazhab Syafi'i memakai dua kali tepukan dan mengusap tangan sampai siku. Sebagian ulama mencukupkan satu tepukan sampai pergelangan, sesuai lahir hadis ini." },
+  { "id": "salat", "bagian": "umum", "judul": "Salat lima waktu", "butir": [
+    ["Salat adalah kewajiban yang waktunya sudah ditentukan.", "QS An-Nisa: 103"],
+    ["Batas waktu Zuhur, Asar, Magrib, Isya, dan Subuh dijelaskan Nabi. Waktu Subuh berakhir saat matahari terbit.", "HR Muslim 612"],
+    ["Tata caranya mengikuti Nabi: \"Salatlah seperti kalian melihat aku salat.\"", "HR Bukhari 631"],
+    ["Setiap gerakan dilakukan dengan tenang (tumakninah): berdiri, rukuk, bangkit, sujud, dan duduk.", "HR Bukhari 757, Muslim 397"],
+    ["Salat berjemaah lebih utama 27 derajat daripada salat sendiri.", "HR Bukhari 645, Muslim 650"],
+    ["Kalau lupa atau tertidur, kerjakan segera saat ingat.", "HR Bukhari 597, Muslim 684"],
+    ["Kalau ragu jumlah rakaat, ambil hitungan yang diyakini, lalu sujud sahwi dua kali sebelum salam.", "HR Muslim 571"]
+  ] },
+  { "id": "ringan", "bagian": "umum", "judul": "Salat saat sakit dan bepergian", "butir": [
+    ["Yang tidak mampu berdiri boleh duduk, dan yang tidak mampu duduk boleh berbaring miring.", "HR Bukhari 1117"],
+    ["Musafir boleh meringkas salat empat rakaat menjadi dua. Keringanan ini adalah sedekah dari Allah, maka terimalah.", "QS An-Nisa: 101; HR Muslim 686"]
+  ], "beda": "Jarak dan lama bepergian yang membolehkan qasar berbeda antarmazhab. Yang lazim di Indonesia sekitar 80 km atau lebih." },
+  { "id": "puasa", "bagian": "umum", "judul": "Puasa Ramadan", "butir": [
+    ["Puasa Ramadan wajib bagi orang beriman.", "QS Al-Baqarah: 183-185"],
+    ["Niat puasa wajib dilakukan pada malam hari, sebelum fajar.", "HR Abu Dawud 2454, Tirmidzi 730, An-Nasa'i 2331; sahih menurut Al-Albani"],
+    ["Makan sahur dianjurkan karena ada berkahnya.", "HR Bukhari 1923, Muslim 1095"],
+    ["Batas makan dan minum adalah terbit fajar, lalu puasa disempurnakan sampai malam.", "QS Al-Baqarah: 187"],
+    ["Berbuka dianjurkan segera setelah matahari terbenam.", "HR Bukhari 1957, Muslim 1098"],
+    ["Orang yang tetap berkata dan berbuat dusta kehilangan nilai puasanya.", "HR Bukhari 1903"]
+  ] },
+  { "id": "batal-puasa", "bagian": "umum", "judul": "Yang membatalkan dan tidak membatalkan puasa", "butir": [
+    ["Batal: makan, minum, dan berhubungan suami istri dengan sengaja pada siang hari.", "QS Al-Baqarah: 187"],
+    ["Berhubungan suami istri pada siang Ramadan juga mewajibkan kafarat: memerdekakan budak, atau puasa dua bulan berturut-turut, atau memberi makan 60 orang miskin.", "HR Bukhari 1936, Muslim 1111"],
+    ["Batal: muntah dengan sengaja. Muntah yang tidak disengaja tidak membatalkan.", "HR Abu Dawud 2380, Tirmidzi 720; sahih menurut Al-Albani"],
+    ["Batal: haid dan nifas.", "HR Bukhari 304"],
+    ["Tidak batal: makan atau minum karena lupa. Lanjutkan puasanya.", "HR Bukhari 1933, Muslim 1155"],
+    ["Tidak batal: masih junub ketika fajar terbit. Mandi lalu teruskan puasa.", "HR Bukhari 1925, Muslim 1109"]
+  ] },
+  { "id": "keringanan", "bagian": "umum", "judul": "Yang boleh tidak berpuasa", "butir": [
+    ["Orang sakit dan musafir boleh berbuka, lalu mengganti pada hari lain.", "QS Al-Baqarah: 184-185"],
+    ["Orang yang memang tidak sanggup lagi, seperti lansia, menggantinya dengan memberi makan orang miskin.", "QS Al-Baqarah: 184; penjelasan Ibnu Abbas, HR Bukhari 4505"],
+    ["Puasa Ramadan boleh diganti sampai Syakban berikutnya, seperti yang dilakukan Aisyah.", "HR Bukhari 1950, Muslim 1146"]
+  ] },
+  { "id": "tarawih", "bagian": "umum", "judul": "Tarawih dan witir", "butir": [
+    ["Orang yang salat malam di bulan Ramadan dengan iman dan mengharap pahala diampuni dosanya yang telah lalu.", "HR Bukhari 2009, Muslim 759"],
+    ["Salat malam dikerjakan dua rakaat dua rakaat, lalu ditutup witir.", "HR Bukhari 990, Muslim 749"],
+    ["Aisyah meriwayatkan Nabi tidak menambah lebih dari 11 rakaat, di Ramadan maupun di luar Ramadan.", "HR Bukhari 1147, Muslim 738"],
+    ["Umar mengumpulkan orang yang tarawih sendiri-sendiri di belakang satu imam.", "HR Bukhari 2010"]
+  ], "beda": "Ada yang mengerjakan 8 rakaat dan ada yang 20 rakaat, masing-masing ditambah witir. Keduanya punya dasar dan sama-sama diamalkan di Indonesia." },
+  { "id": "iktikaf", "bagian": "umum", "judul": "Iktikaf dan Lailatulqadar", "butir": [
+    ["Nabi beriktikaf pada sepuluh hari terakhir Ramadan sampai beliau wafat, lalu istri-istri beliau meneruskannya.", "HR Bukhari 2026, Muslim 1172"],
+    ["Iktikaf dilakukan di masjid.", "QS Al-Baqarah: 187"],
+    ["Lailatulqadar dicari pada malam ganjil di sepuluh malam terakhir.", "HR Bukhari 2017"]
+  ] },
+  { "id": "zakat", "bagian": "umum", "judul": "Zakat fitrah", "butir": [
+    ["Wajib untuk setiap muslim, laki-laki dan perempuan, kecil dan besar, sebanyak satu sha' makanan pokok, dan dikeluarkan sebelum salat Id.", "HR Bukhari 1503, Muslim 984"],
+    ["Para sahabat menyerahkannya sehari atau dua hari sebelum Idulfitri.", "HR Bukhari 1511"],
+    ["Yang diserahkan setelah salat Id dihitung sebagai sedekah biasa.", "HR Abu Dawud 1609; hasan menurut Al-Albani"],
+    ["Delapan golongan penerima zakat disebutkan dalam Al-Qur'an.", "QS At-Taubah: 60"]
+  ], "beda": "Mazhab Syafi'i mengeluarkan zakat fitrah dalam bentuk makanan pokok. Membayar dengan uang mengikuti mazhab Hanafi dan dilayani lembaga seperti BAZNAS." },
+  { "id": "id", "bagian": "umum", "judul": "Idulfitri dan puasa Syawal", "butir": [
+    ["Takbir dikumandangkan setelah bilangan puasa disempurnakan.", "QS Al-Baqarah: 185"],
+    ["Nabi makan beberapa butir kurma dengan jumlah ganjil sebelum berangkat salat Idulfitri.", "HR Bukhari 953"],
+    ["Puasa Ramadan yang diikuti enam hari di bulan Syawal seperti puasa setahun.", "HR Muslim 1164"]
+  ] },
+
+  { "id": "haid", "bagian": "wanita", "judul": "Haid: salat dan puasa", "butir": [
+    ["Wanita yang haid tidak salat dan tidak berpuasa. Ini ketetapan Allah, bukan kesalahan.", "HR Bukhari 304, 305"],
+    ["Puasa Ramadan yang ditinggalkan wajib diganti, sedangkan salatnya tidak diganti.", "HR Muslim 335; juga Bukhari 321"],
+    ["Haid adalah gangguan. Suami istri tidak berhubungan sampai haid berhenti dan istri bersuci.", "QS Al-Baqarah: 222"],
+    ["Haid yang datang beberapa saat sebelum magrib tetap membatalkan puasa hari itu, dan harinya diganti.", "Ijmak ulama; dasarnya HR Bukhari 304"]
+  ] },
+  { "id": "lama-haid", "bagian": "wanita", "judul": "Lama haid dan tanda suci", "butir": [
+    ["Tanda suci adalah darah benar-benar berhenti: kapas keluar kering atau tampak cairan putih. Aisyah meminta para wanita tidak tergesa-gesa sampai melihat cairan putih itu.", "Atsar Aisyah, disebut Bukhari dalam Kitab Haid"],
+    ["Cairan keruh atau kekuningan setelah suci tidak dihitung haid.", "HR Bukhari 326, Abu Dawud 307"]
+  ], "beda": "Mazhab Syafi'i menetapkan haid paling singkat sehari semalam, umumnya 6 atau 7 hari, dan paling lama 15 hari. Batas ini hasil ijtihad dari kebiasaan wanita, bukan dari hadis sahih yang tegas, sehingga mazhab lain punya batas berbeda." },
+  { "id": "mandi-haid", "bagian": "wanita", "judul": "Mandi setelah haid atau nifas", "butir": [
+    ["Mandi wajib dilakukan setelah darah berhenti, baru kemudian salat.", "QS Al-Baqarah: 222; HR Bukhari 306"],
+    ["Bersihkan sisa darah dengan kapas atau kain yang diberi wewangian.", "HR Bukhari 314, Muslim 332"],
+    ["Kepang rambut tidak harus dibuka asalkan air sampai ke pangkal rambut.", "HR Muslim 330"]
+  ] },
+  { "id": "suci-ramadan", "bagian": "wanita", "judul": "Suci atau haid di tengah hari", "butir": [
+    ["Suci sebelum fajar: berniat dan berpuasa. Puasanya sah walaupun baru mandi setelah Subuh, seperti orang junub.", "Kias dengan HR Bukhari 1925, Muslim 1109"],
+    ["Suci pada siang hari: hari itu tetap diganti.", "HR Muslim 335"],
+    ["Suci sebelum waktu salat habis: salat waktu itu wajib dikerjakan.", "HR Bukhari 580, Muslim 607"]
+  ], "beda": "Dalam mazhab Syafi'i, yang suci pada waktu Asar juga mengerjakan Zuhur, dan yang suci pada waktu Isya juga mengerjakan Magrib. Kalau haid datang setelah waktu salat masuk dan cukup untuk mengerjakannya, salat itu diganti setelah suci. Sebagian ulama tidak mewajibkannya." },
+  { "id": "istihadah", "bagian": "wanita", "judul": "Istihadah", "butir": [
+    ["Darah di luar masa haid adalah darah penyakit. Wanita istihadah tetap salat dan berpuasa.", "HR Bukhari 306, Muslim 333"],
+    ["Saat masa haid yang biasa selesai, bersihkan darah, mandi, lalu salat. Wudu dilakukan setiap masuk waktu salat.", "HR Bukhari 228"]
+  ], "beda": "Membedakan haid dan istihadah bisa rumit kalau siklusnya tidak teratur. Tanyakan kepada ustazah, dan periksakan ke dokter kalau darah keluar terus atau sangat banyak." },
+  { "id": "nifas", "bagian": "wanita", "judul": "Nifas", "butir": [
+    ["Hukum nifas sama dengan haid: tidak salat dan tidak berpuasa, dan puasanya diganti.", "Ijmak ulama"],
+    ["Pada masa Nabi, wanita nifas menunggu sampai 40 hari.", "HR Abu Dawud 311, Tirmidzi 139; hasan sahih menurut Al-Albani"],
+    ["Kalau darah berhenti lebih cepat, mandi lalu salat dan puasa seperti biasa.", "Keterangan Tirmidzi pada hadis 139"]
+  ], "beda": "Mazhab Syafi'i menetapkan paling lama 60 hari dan umumnya 40 hari. Mazhab Hanafi dan Hanbali menetapkan paling lama 40 hari." },
+  { "id": "quran-haid", "bagian": "wanita", "judul": "Membaca Al-Qur'an saat haid", "butir": [
+    ["Mendengarkan bacaan Al-Qur'an boleh. Nabi pernah membaca Al-Qur'an sambil bersandar di pangkuan Aisyah yang sedang haid.", "HR Bukhari 297, Muslim 301"],
+    ["Hadis yang secara tegas melarang wanita haid membaca Al-Qur'an dinilai lemah.", "Tirmidzi 131; daif menurut Al-Albani"]
+  ], "beda": "Kebanyakan ulama, termasuk pendapat kuat mazhab Syafi'i, melarang membacanya dengan niat tilawah. Mazhab Maliki dan sebagian ulama membolehkan, terutama untuk belajar dan menjaga hafalan. Menyentuh mushaf langsung dilarang menurut kebanyakan ulama. Membaca dalam hati atau membaca ayat sebagai doa dan zikir dibolehkan. Ikuti pendapat guru yang kamu percaya." },
+  { "id": "amalan-haid", "bagian": "wanita", "judul": "Amalan yang tetap bisa dilakukan saat haid", "butir": [
+    ["Zikir, doa, selawat, istigfar, dan sedekah tetap boleh. Wanita haid pada masa Nabi ikut hadir di hari raya dan berdoa bersama kaum muslimin, tetapi menjauh dari tempat salat.", "HR Bukhari 324, Muslim 890"],
+    ["Saat haji, semua amalan boleh dikerjakan kecuali tawaf sampai suci.", "HR Bukhari 305, 1650; Muslim 1211"],
+    ["Menyiapkan makanan berbuka untuk orang lain juga berpahala seperti pahala orang yang berpuasa.", "HR Tirmidzi 807; sahih menurut Al-Albani"]
+  ] },
+  { "id": "hamil", "bagian": "wanita", "judul": "Hamil dan menyusui", "butir": [
+    ["Allah memberi keringanan puasa kepada wanita hamil dan menyusui.", "HR Abu Dawud 2408, Tirmidzi 715, An-Nasa'i 2275; hasan menurut Al-Albani"]
+  ], "beda": "Mazhab Syafi'i: kalau khawatir pada diri sendiri, cukup mengganti puasa. Kalau hanya khawatir pada anak, mengganti puasa dan membayar fidyah. Ulama lain mencukupkan salah satunya. Tanyakan juga kepada bidan atau dokter apakah aman berpuasa." },
+  { "id": "obat-haid", "bagian": "wanita", "judul": "Obat penunda haid", "butir": [
+    ["Majelis Ulama Indonesia menilai mubah untuk ibadah haji. Untuk menyempurnakan puasa Ramadan hukumnya makruh, tetapi mubah bagi wanita yang sulit mengganti puasa pada hari lain.", "Fatwa MUI, 12 Januari 1979"]
+  ], "beda": "Tidak ada kewajiban menunda haid. Mengganti puasa di hari lain sudah sesuai tuntunan. Kalau ingin memakai obat, konsultasikan dulu dengan dokter." },
+  { "id": "salat-wanita", "bagian": "wanita", "judul": "Salat bagi wanita", "butir": [
+    ["Wanita balig menutup kepala saat salat.", "HR Abu Dawud 641, Tirmidzi 377; sahih menurut Al-Albani"],
+    ["Wanita boleh salat di masjid. Nabi melarang menghalangi mereka.", "HR Bukhari 900, Muslim 442"],
+    ["Wanita juga boleh beriktikaf, seperti istri-istri Nabi.", "HR Bukhari 2026, Muslim 1172"]
+  ], "beda": "Dalam mazhab Syafi'i, seluruh tubuh ditutup saat salat kecuali wajah dan telapak tangan." },
+  { "id": "puasa-sunah-istri", "bagian": "wanita", "judul": "Mengganti puasa dan puasa sunah", "butir": [
+    ["Aisyah mengganti puasa Ramadan di bulan Syakban, jadi waktunya longgar sebelum Ramadan berikutnya.", "HR Bukhari 1950, Muslim 1146"],
+    ["Istri meminta izin suami untuk puasa sunah saat suami ada di rumah. Puasa Ramadan tidak memerlukan izin.", "HR Bukhari 5195, Muslim 1026"]
+  ] }
+]

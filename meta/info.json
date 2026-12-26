@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-26-quran-dan-fikih",
+      "type": "info",
+      "title": "Baru: Al-Qur'an, khatam otomatis, dan fikih",
+      "body": "Baca Al-Qur'an 30 juz di menu Qur'an. Halaman yang selesai dibaca langsung menambah catatan khatam. Ada juga ringkasan fikih ibadah dan fikih wanita, serta pilihan haid di Planner.",
+      "url": "https://musa-cmyk.github.io/bedugin/quran/",
+      "date": "2026-12-26",
+      "pinned": false
+    },
+    {
       "id": "2026-12-26-kuis-agama",
       "type": "info",
       "title": "Kuis bertambah dua tema",

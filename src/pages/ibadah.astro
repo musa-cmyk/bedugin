@@ -12,7 +12,7 @@ const zikir = [['subhanallah', 'Subhanallah'], ['alhamdulillah', 'Alhamdulillah'
 <Dasar judul="Ibadah" menu="ibadah" deskripsi="Jadwal imsakiyah, doa dan niat, target khatam, tasbih, zakat fitrah, dan arah kiblat.">
   <div class="wadah alatan">
     <h1>Ibadah</h1>
-    <Tab label="Alat ibadah" isi={[['jadwal', 'Imsakiyah', 'calendar-days'], ['doa', 'Doa dan niat', 'book-open-text'], ['khatam', 'Khatam', 'book-marked'], ['tasbih', 'Tasbih', 'circle-dot'], ['zakat', 'Zakat', 'hand-coins'], ['kiblat', 'Kiblat', 'compass']]} />
+    <Tab label="Alat ibadah" isi={[['jadwal', 'Imsakiyah', 'calendar-days'], ['doa', 'Doa', 'book-open-text'], ['khatam', 'Khatam', 'book-marked'], ['tasbih', 'Tasbih', 'circle-dot'], ['zakat', 'Zakat', 'hand-coins'], ['kiblat', 'Kiblat', 'compass'], ['quran', 'Qur\'an', 'book-open', `${b}quran/`], ['fikih', 'Fikih', 'graduation-cap', `${b}fikih/`]]} />
     <section data-tab="jadwal" aria-labelledby="j-jadwal">
       <div class="kepala-bagian"><h2 id="j-jadwal">Imsakiyah <span id="kota-jadwal"></span></h2><a class="tautan-ikon jangan-cetak" href={`${b}pengaturan/#kota`}><Ikon nama="map-pin" ukuran={18} />Ganti kota</a></div>
       <p id="catatan-jadwal" class="redup"></p>
@@ -24,8 +24,8 @@ const zikir = [['subhanallah', 'Subhanallah'], ['alhamdulillah', 'Alhamdulillah'
     <section data-tab="khatam" hidden aria-labelledby="j-khatam"><h2 id="j-khatam">Target khatam</h2>
       <div id="orang-khatam" class="orang" role="group" aria-label="Pilih nama"></div>
       <div id="isi-khatam"></div>
-      <p class="kecil redup">Dihitung dengan mushaf 604 halaman. Jumlah halaman yang kamu tambah di sini juga tercatat di Planner.</p>
-      <a class="tombol" href="https://quran.kemenag.go.id/" target="_blank" rel="noopener"><Ikon nama="external-link" ukuran={18} />Baca di Qur'an Kemenag</a>
+      <p class="kecil redup">Halaman yang selesai dibaca di Al-Qur'an Bedugin tercatat sendiri. Kalau membaca dari mushaf cetak, tambahkan lewat tombol di atas.</p>
+      <div class="tombol-tombol jarak"><a class="tombol utama" href={`${b}quran/#lanjut`}><Ikon nama="book-open" ukuran={18} />Lanjutkan membaca</a><a class="tombol" href="https://quran.kemenag.go.id/" target="_blank" rel="noopener"><Ikon nama="external-link" ukuran={18} />Qur'an Kemenag</a></div>
     </section>
     <section data-tab="tasbih" hidden aria-labelledby="j-tasbih"><h2 id="j-tasbih">Tasbih</h2>
       <div class="cek-cek" id="pilih-zikir" role="group" aria-label="Pilih zikir">{zikir.map(([id, nama]) => <button type="button" class="cek" data-zikir={id} aria-pressed="false"><span>{nama}</span></button>)}</div>
@@ -51,6 +51,6 @@ const zikir = [['subhanallah', 'Subhanallah'], ['alhamdulillah', 'Alhamdulillah'
     <label class="isi">Menjelang buka<select name="buka"><option value="5">5 menit sebelumnya</option><option value="10" selected>10 menit sebelumnya</option><option value="30">30 menit sebelumnya</option><option value="0">Tidak perlu</option></select></label>
     <button class="tombol utama lebar"><Ikon nama="smartphone" ukuran={18} />Buka di kalender HP</button>
     <p class="kecil redup jarak">HP akan membuka berkas kalender berisi semua hari yang tersisa. Pilih simpan atau tambahkan semua. Bunyi pengingat mengikuti pengaturan aplikasi kalendermu.</p></form></dialog>
-  <Cetakan ikon={['check', 'minus', 'plus', 'user']} />
+  <Cetakan ikon={['check', 'minus', 'plus', 'user', 'smile']} />
   <script>import '../scripts/ibadah.js';</script>
 </Dasar>

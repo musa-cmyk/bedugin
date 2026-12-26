@@ -1,0 +1,26 @@
+---
+import mushaf from '../../../scripts/mushaf.mjs';
+import Cetakan from '../../components/Cetakan.astro';
+import Ikon from '../../components/Ikon.astro';
+import Dasar from '../../layouts/Dasar.astro';
+import situs from '../../situs.mjs';
+import { versi } from './teks-[versi].json.js';
+---
+<Dasar judul="Al-Qur'an" menu="quran" deskripsi="Al-Qur'an 30 juz tanpa terjemahan, 604 halaman, dengan catatan khatam otomatis.">
+  <div class="wadah mushaf-wadah" data-teks={`${situs.dasar}quran/teks-${versi}.json`} id="mushaf">
+    <h1>Al-Qur'an</h1>
+    <section class="khatam" aria-label="Khatam"><div id="orang" class="orang" role="group" aria-label="Khatam untuk"></div><div id="status"></div></section>
+    <div class="pilih-hal">
+      <label class="isi">Surah<select id="surah">{mushaf.surah.map((s, i) => <option value={s[3]} data-surah={i + 1}>{i + 1}. {s[0]}</option>)}</select></label>
+      <label class="isi">Juz<select id="juz">{mushaf.juz.map((h, i) => <option value={h}>{i + 1}</option>)}</select></label>
+      <label class="isi">Halaman<input id="nomor" type="number" inputmode="numeric" min="1" max="604" value="1" /></label>
+      <div class="ukuran" role="group" aria-label="Ukuran huruf"><button type="button" class="tombol-ikon" id="kecil" aria-label="Perkecil huruf" title="Perkecil huruf"><Ikon nama="a-arrow-down" ukuran={24} /></button><button type="button" class="tombol-ikon" id="besar" aria-label="Perbesar huruf" title="Perbesar huruf"><Ikon nama="a-arrow-up" ukuran={24} /></button></div>
+    </div>
+    <div class="kolom-baca"><article id="halaman" class="halaman-quran" aria-live="off" tabindex="-1"><p class="redup" id="memuat">Memuat Al-Qur'an…</p></article>
+    <nav class="lembar" aria-label="Pindah halaman"><button type="button" class="tombol utama" id="maju"><Ikon nama="arrow-left" ukuran={20} /><span>Lanjut</span></button><span id="letak"></span><button type="button" class="tombol" id="mundur" aria-label="Sebelumnya"><span>Sebelumnya</span><Ikon nama="arrow-right" ukuran={20} /></button></nav></div>
+    <section class="rinci" aria-labelledby="j-catat"><h2 id="j-catat">Catatan khatam</h2><div id="rinci"></div>
+    <p class="kecil redup">Rasm Utsmani riwayat Hafs, dengan susunan 604 halaman seperti mushaf Madinah. Tanda baca dan tanda wakafnya sedikit berbeda dari mushaf standar Kemenag. Teks dari <a href="https://tanzil.net">Tanzil Project</a>, disalin tanpa perubahan.</p></section>
+  </div>
+  <Cetakan ikon={['user', 'smile', 'check', 'undo-2', 'arrow-left', 'bookmark', 'info']} />
+  <script>import '../../scripts/quran.js';</script>
+</Dasar>

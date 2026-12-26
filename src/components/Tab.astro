@@ -1,6 +1,6 @@
 ---
 /** Pilihan bagian halaman. Alamatnya memakai #id, jadi setiap bagian bisa dibuka dan dibagikan langsung. */
 import Ikon from './Ikon.astro';
-const { isi, label } = Astro.props;
+const { isi, label } = Astro.props; // [id, nama, ikon, alamat halaman lain bila ada]
 ---
-<nav class="tab" aria-label={label}>{isi.map(([id, nama, ikon], i) => <a href={`#${id}`} aria-current={i ? undefined : 'true'}><Ikon nama={ikon} ukuran={22} />{nama}</a>)}</nav>
+<nav class="tab" aria-label={label}>{isi.map(([id, nama, ikon, alamat], i) => <a href={alamat ?? `#${id}`} aria-current={i ? undefined : 'true'}><Ikon nama={ikon} ukuran={22} />{nama}</a>)}</nav>

@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import acuan from './acuan.mjs';
-import { aturOrang, dariCadangan, hapusAgenda, hapusOrang, keCadangan, plannerBaru, ringkasan, tambahAgenda, tambahOrang, teksRingkasan, ubahCatatan, ubahOrang } from '../src/lib/planner.mjs';
+import { aturOrang, dariCadangan, hapusAgenda, hapusOrang, keCadangan, plannerBaru, ringkasan, tambahAgenda, tambahOrang, tandaiHaid, teksRingkasan, ubahCatatan, ubahOrang } from '../src/lib/planner.mjs';
 const P = acuan.pemerintah, eq = assert.deepEqual;
 const isi = (p, id, o) => Object.entries(o).reduce((a, [t, c]) => ubahCatatan(a, id, t, c), p);
 
 test('ringkasan dewasa menghitung hari yang perlu diganti', () => {
   const p = isi(plannerBaru(), 'p1', { '2027-02-08': { puasa: 'penuh', tarawih: true, tilawah: 4 }, '2027-02-09': { puasa: 'penuh', tilawah: 2 }, '2027-02-10': { puasa: 'tidak' } });
-  eq(ringkasan(p, 'p1', P), { puasa: 2, setengah: 0, perluDiganti: 1, tarawih: 1, tilawah: 6 });
+  eq(ringkasan(p, 'p1', P), { puasa: 2, setengah: 0, haid: 0, perluDiganti: 1, tarawih: 1, tilawah: 6 });
 });
 test('anak: setengah hari boleh, tidak ada hitungan mengganti', () => {
   const p = isi(tambahOrang(plannerBaru(), 'Adik', 'anak'), 'p2', { '2027-02-08': { puasa: 'setengah' }, '2027-02-09': { puasa: 'tidak' } });
-  eq(ringkasan(p, 'p2', P), { puasa: 0, setengah: 1, perluDiganti: 0, tarawih: 0, tilawah: 0 });
+  eq(ringkasan(p, 'p2', P), { puasa: 0, setengah: 1, haid: 0, perluDiganti: 0, tarawih: 0, tilawah: 0 });
   const d = ubahCatatan(p, 'p1', '2027-02-08', { puasa: 'setengah' }); assert.equal(d.catatan.p1?.['2027-02-08']?.puasa, undefined);
 });
 test('awal Ramadan bergeser: catatan lama tetap ada, tidak dihitung', () => {
@@ -62,4 +62,15 @@ test('teks ringkasan sesuai jenis planner', () => {
 test('target khatam dan puasa pengganti tersimpan di cadangan', () => {
   let p = aturOrang(plannerBaru(), 'p1', { khatam: 2, diganti: 1 }); eq([p.orang[0].khatam, p.orang[0].diganti], [2, 1]); eq(dariCadangan(keCadangan(p)).planner, p);
   p = aturOrang(p, 'p1', { khatam: 99, diganti: -3 }); eq([p.orang[0].khatam, p.orang[0].diganti], [undefined, undefined]);
+});
+test('haid dicatat per hari atau beberapa hari, dan masuk hitungan yang perlu diganti', () => {
+  let p = ubahOrang(plannerBaru(), 'p1', { perempuan: true }); assert.equal(p.orang[0].perempuan, true);
+  p = isi(p, 'p1', { '2027-02-08': { puasa: 'penuh', salat: ['subuh'] }, '2027-02-13': { puasa: 'tidak' } }); p = tandaiHaid(p, 'p1', '2027-02-09', '2027-02-12');
+  const r = ringkasan(p, 'p1', P); eq([r.haid, r.perluDiganti, r.puasa], [4, 5, 1]); assert.match(teksRingkasan(p, 'p1', P), /haid 4 hari · perlu diganti 5 hari$/);
+  eq(dariCadangan(keCadangan(p)).planner, p); eq(tandaiHaid(p, 'p1', '2027-02-12', '2027-02-09'), p); eq(tandaiHaid(p, 'p1', '2027-02-09', '2027-09-09'), p);
+  p = ubahOrang(p, 'p1', { perempuan: false }); assert.equal(p.orang[0].perempuan, undefined); assert.equal(ringkasan(p, 'p1', P).haid, 4);
+});
+test('anak perempuan yang sudah haid: hari haid tetap diganti', () => {
+  let p = tambahOrang(plannerBaru(), 'Adik', 'anak', true); assert.equal(p.orang[1].perempuan, true); p = isi(p, 'p2', { '2027-02-08': { puasa: 'haid' }, '2027-02-09': { puasa: 'tidak' } });
+  assert.equal(ringkasan(p, 'p2', P).perluDiganti, 1);
 });

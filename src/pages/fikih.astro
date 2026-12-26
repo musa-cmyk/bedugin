@@ -1,0 +1,19 @@
+---
+import fikih from '../../data/fikih.json';
+import Ikon from '../components/Ikon.astro';
+import Tab from '../components/Tab.astro';
+import Dasar from '../layouts/Dasar.astro';
+import situs from '../situs.mjs';
+const BAGIAN = [['umum', 'Umum', 'book-open-check'], ['wanita', 'Khusus wanita', 'flower']];
+---
+<Dasar judul="Fikih ibadah" menu="ibadah" deskripsi="Ringkasan fikih ibadah dan fikih wanita dengan dalil Al-Qur'an dan hadis.">
+  <div class="wadah alatan fikih">
+    <a class="tautan-ikon" href={`${situs.dasar}ibadah/`}><Ikon nama="arrow-left" ukuran={18} />Ibadah</a>
+    <h1>Fikih ibadah</h1>
+    <Tab label="Bagian fikih" isi={BAGIAN} />
+    {BAGIAN.map(([id, nama], i) => <section data-tab={id} hidden={i > 0} aria-label={`Fikih ${nama.toLowerCase()}`}>
+      <div class="daftar-fikih">{fikih.filter((f) => f.bagian === id).map((f) => <details id={f.id}><summary><h3>{f.judul}</h3><Ikon nama="chevron-down" ukuran={22} /></summary><ul>{f.butir.map(([teks, dalil]) => <li>{teks}<cite>{dalil}</cite></li>)}</ul>{f.beda && <p class="beda"><strong>Perbedaan pendapat dan catatan</strong>{f.beda}</p>}</details>)}</div></section>)}
+    <p class="kecil redup jarak">Ini ringkasan untuk belajar, bukan fatwa. Isinya mengikuti mazhab Syafi'i yang lazim di Indonesia dan menyebut pendapat lain yang dikenal. Untuk keadaanmu sendiri, tanyakan kepada ustaz atau ustazah. Hadis ditulis dengan maknanya, dan nomornya mengikuti penomoran yang umum dipakai.</p>
+  </div>
+  <script>import { pasangTab } from '../scripts/tab.js'; pasangTab();</script>
+</Dasar>
