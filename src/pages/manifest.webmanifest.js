@@ -8,5 +8,5 @@ export const GET = () => new Response(JSON.stringify({
     { src: `${situs.dasar}ikon/ikon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
     { src: `${situs.dasar}ikon/ikon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
-  shortcuts: [{ name: 'Planner', url: `${situs.dasar}planner/`, icons: [{ src: `${situs.dasar}ikon/ikon-192.png`, sizes: '192x192' }] }],
+  shortcuts: [['Imsakiyah', 'ibadah/#jadwal'], ['Planner', 'planner/'], ['Kuis', 'hiburan/#kuis']].map(([name, url]) => ({ name, url: situs.dasar + url, icons: [{ src: `${situs.dasar}ikon/ikon-192.png`, sizes: '192x192' }] })),
 }), { headers: { 'Content-Type': 'application/manifest+json' } });

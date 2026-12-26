@@ -13,10 +13,12 @@ function lipat(baris) {
   }
   return hasil.join('\r\n');
 }
-export const keIcs = (a, dibuat) => `${[
-  'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ruang Digital//Bedugin//ID', 'BEGIN:VEVENT', `UID:${a.id}@bedugin`, `DTSTAMP:${cap(dibuat)}`, `DTSTART:${cap(a.mulai)}`, `DTEND:${cap(akhir(a))}`, `SUMMARY:${lolos(a.judul)}`,
-  a.tempat && `LOCATION:${lolos(a.tempat)}`, a.link && `URL:${a.link}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${lolos(a.judul)}`, `TRIGGER:-PT${a.ingat}M`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR',
-].filter(Boolean).map(lipat).join('\r\n')}\r\n`;
+const acaraIcs = (a, dibuat) => [
+  'BEGIN:VEVENT', `UID:${a.id}@bedugin`, `DTSTAMP:${cap(dibuat)}`, `DTSTART:${cap(a.mulai)}`, `DTEND:${cap(akhir(a))}`, `SUMMARY:${lolos(a.judul)}`,
+  a.tempat && `LOCATION:${lolos(a.tempat)}`, a.link && `URL:${a.link}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${lolos(a.judul)}`, `TRIGGER:-PT${a.ingat}M`, 'END:VALARM', 'END:VEVENT',
+].filter(Boolean);
+export const keIcsBanyak = (acara, dibuat) => `${['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ruang Digital//Bedugin//ID', ...acara.flatMap((a) => acaraIcs(a, dibuat)), 'END:VCALENDAR'].map(lipat).join('\r\n')}\r\n`;
+export const keIcs = (a, dibuat) => keIcsBanyak([a], dibuat);
 export function keGoogle(a) {
   const u = new URL('https://calendar.google.com/calendar/render');
   for (const [k, v] of Object.entries({ action: 'TEMPLATE', text: a.judul, dates: `${cap(a.mulai)}/${cap(akhir(a))}`, location: a.tempat, details: a.link })) if (v) u.searchParams.set(k, v);

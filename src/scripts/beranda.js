@@ -1,4 +1,4 @@
-import { catatanTanggal, sorotan, susunan, tanggalTarawih } from '../lib/beranda.mjs';
+import { catatanTanggal, doaSekarang, sorotan, susunan, tanggalTarawih } from '../lib/beranda.mjs';
 import { SALAT, mulaiAgenda, teksRingkasan, ubahCatatan } from '../lib/planner.mjs';
 import { jam } from '../lib/salat.mjs';
 import { hariRamadan } from '../lib/tanggal.mjs';
@@ -42,7 +42,9 @@ function gambar() {
   const agenda = p.agenda.filter((a) => +mulaiAgenda(a) + 3600000 > +kini).slice(0, 3);
   $('daftar-agenda').replaceChildren(...agenda.map((a) => barisAgenda(a)));
   $('rangkum').textContent = teksRingkasan(p, p.aktif, acuan);
-  const urutan = susunan(s.fase, s.waktu), tampil = (n) => urutan.includes(n) && !(n === 'agenda' && !agenda.length) && !(n === 'planner' && s.fase !== 'ramadan');
+  const doa = doaSekarang(s);
+  for (const d of document.querySelectorAll('[data-doa]')) d.hidden = d.dataset.doa !== doa;
+  const urutan = susunan(s.fase, s.waktu), tampil = (n) => urutan.includes(n) && !(n === 'agenda' && !agenda.length) && !(n === 'doa' && !doa) && !(n === 'planner' && s.fase !== 'ramadan');
   for (const b of document.querySelectorAll('[data-bagian]')) b.hidden = !tampil(b.dataset.bagian);
   const kunci = urutan.join();
   if ($('bagian').dataset.urutan !== kunci) { $('bagian').dataset.urutan = kunci; for (const n of urutan) $('bagian').append(document.querySelector(`[data-bagian="${n}"]`)); }

@@ -2,10 +2,19 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-26-ibadah-dan-hiburan",
+      "type": "info",
+      "title": "Baru: alat ibadah dan hiburan",
+      "body": "Jadwal imsakiyah, doa, target khatam, tasbih, zakat, dan kiblat ada di menu Ibadah. Kuis keluarga, tiga game, dan daftar tontonan ada di menu Hiburan.",
+      "url": "https://musa-cmyk.github.io/bedugin/ibadah/",
+      "date": "2026-12-26",
+      "pinned": false
+    },
+    {
       "id": "2026-12-23-selamat-datang",
       "type": "info",
       "title": "Selamat datang di Bedugin",
-      "body": "Pilih kotamu, lalu siapkan planner Ramadan. Kuis, tontonan, dan game akan menyusul.",
+      "body": "Pilih kotamu, lalu siapkan planner Ramadan.",
       "url": "https://musa-cmyk.github.io/bedugin/planner/",
       "date": "2026-12-23",
       "pinned": false

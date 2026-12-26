@@ -1,0 +1,157 @@
+# Satu baris satu soal: tingkat (M mudah, S sedang, L sulit) | soal | jawaban benar | salah | salah | salah | sumber (wajib untuk tema agama)
+# Tema agama baru tampil di Kuis setelah guru diniyah memeriksanya. Cara menayangkan: ganti "belum" menjadi "sudah" pada baris temanya.
+== tradisi | Tradisi Nusantara | umum
+M|Makanan berbungkus anyaman janur yang identik dengan Lebaran adalah...|Ketupat|Lemper|Nagasari|Bakpia
+M|Alat besar yang ditabuh di masjid sebagai penanda waktu salat adalah...|Bedug|Angklung|Kolintang|Sasando
+M|Menunggu waktu berbuka pada sore hari disebut...|Ngabuburit|Mudik|Padusan|Ronda
+M|Pulang ke kampung halaman menjelang Lebaran disebut...|Mudik|Transmigrasi|Ronda|Piknik
+M|Tradisi berkumpul dan saling memaafkan setelah Lebaran disebut...|Halalbihalal|Arisan|Kerja bakti|Karnaval
+M|Orang yang berkeliling membangunkan sahur biasanya membunyikan...|Kentungan|Peluit wasit|Bel sekolah|Piano
+M|Malam menjelang Idulfitri yang ramai dengan takbir disebut malam...|Takbiran|Tahun baru|Minggu|Kesenian
+M|Buka puasa bersama sering disingkat...|Bukber|Sarbar|Kultum|Kurma
+M|Baju yang dipakai saat Lebaran sering disebut baju...|Lebaran|Renang|Tidur|Olahraga
+M|Pemberian uang menjelang hari raya sering disebut...|THR|KTP|SIM|PIN
+S|Kata "ngabuburit" berasal dari bahasa...|Sunda|Bali|Batak|Bugis
+S|Kultum adalah singkatan dari...|Kuliah tujuh menit|Kumpulan tujuh malam|Kuliah tutup malam|Kursus tulis umum
+S|Dugderan, pesta rakyat menyambut Ramadan, berasal dari kota...|Semarang|Medan|Makassar|Pontianak
+S|Tradisi Meugang, memasak daging menjelang Ramadan, berasal dari...|Aceh|Bali|Papua|Maluku
+S|Padusan, mandi menyambut Ramadan, dikenal di...|Jawa Tengah dan Yogyakarta|Aceh|Kalimantan Barat|Nusa Tenggara Timur
+S|Balimau, mandi dengan air jeruk menyambut Ramadan, berasal dari...|Sumatera Barat|Jawa Timur|Bali|Sulawesi Utara
+S|Di Jawa, Lebaran Ketupat biasanya dirayakan kira-kira berapa lama setelah Idulfitri?|Sepekan|Sehari|Sebulan|Dua bulan
+S|Janur untuk membuat ketupat adalah daun muda dari pohon...|Kelapa|Pisang|Jati|Pandan
+S|Tumbilotohe, tradisi memasang lampu di akhir Ramadan, berasal dari...|Gorontalo|Banten|Jambi|Bali
+S|Grebeg Syawal terkenal di kota...|Yogyakarta|Palembang|Manado|Ambon
+L|Meriam karbit di tepi Sungai Kapuas memeriahkan Lebaran di kota...|Pontianak|Banjarmasin|Samarinda|Palembang
+L|Perang Topat, tradisi saling melempar ketupat, berasal dari...|Lombok|Madura|Nias|Belitung
+L|Pada nama Dugderan, bunyi "der" menirukan suara...|Meriam|Bedug|Hujan|Kereta
+L|Nyorog, mengantar makanan kepada orang tua menjelang Ramadan, adalah tradisi masyarakat...|Betawi|Minang|Bugis|Banjar
+L|Ronjok Sayak, membakar susunan tempurung kelapa, berasal dari...|Bengkulu|Riau|Bali|Gorontalo
+L|Pukul Sapu di Mamala dan Morella pada bulan Syawal berasal dari...|Maluku|Aceh|Jambi|Lampung
+L|Binarundak, memasak nasi jaha bersama setelah Lebaran, berasal dari...|Sulawesi Utara|Sumatera Selatan|Jawa Barat|Kalimantan Timur
+L|Tellasan Topak adalah sebutan Lebaran Ketupat di...|Madura|Toraja|Mentawai|Ternate
+L|Kata "mudik" sering dikaitkan dengan kata "udik" yang berarti...|Hulu atau desa|Kota besar|Lautan|Pasar
+L|Ngejot, berbagi hidangan kepada tetangga termasuk yang berbeda agama, dikenal di...|Bali|Jambi|Bengkulu|Gorontalo
+== makanan | Makanan dan Takjil | umum
+M|Buah dari pohon palem yang sering dimakan saat berbuka adalah...|Kurma|Apel|Stroberi|Jeruk
+M|Kuah kolak biasanya dibuat dari gula merah dan...|Santan|Kecap|Cuka|Kaldu ayam
+M|Opor ayam adalah masakan berkuah...|Santan|Cokelat|Teh|Sirup
+M|Makanan ringan untuk berbuka sering disebut...|Takjil|Sahur|Kenduri|Bekal
+M|Kue kering berisi selai nanas adalah...|Nastar|Putri salju|Kastengel|Lidah kucing
+M|Bahan utama ketupat adalah...|Beras|Jagung|Sagu|Singkong
+M|Kue kering bertabur gula halus putih adalah...|Putri salju|Nastar|Kastengel|Semprong
+M|Makan sebelum subuh untuk persiapan puasa disebut...|Sahur|Berbuka|Takjil|Camilan
+M|Gorengan dari campuran sayuran dan adonan tepung adalah...|Bakwan|Donat|Onde-onde|Pisang goreng
+M|Cincau paling sering dinikmati sebagai...|Isian minuman|Sambal|Kerupuk|Sate
+S|Rendang berasal dari...|Sumatera Barat|Jawa Barat|Bali|Papua
+S|Rasa utama kue kastengel berasal dari...|Keju|Nanas|Cokelat|Kacang
+S|"Biji salak" dalam kolak biji salak sebenarnya terbuat dari...|Ubi jalar dan tepung|Biji buah salak|Kacang merah|Daging buah salak
+S|Bubur kampiun berasal dari...|Sumatera Barat|Betawi|Madura|Bali
+S|Lontong biasanya dibungkus dengan...|Daun pisang|Janur|Daun jati|Kulit jagung
+S|Es pisang ijo adalah hidangan khas...|Makassar|Bandung|Medan|Solo
+S|Ajwa adalah salah satu jenis...|Kurma|Anggur|Zaitun|Delima
+S|Gula merah umumnya dibuat dari nira pohon...|Aren atau kelapa|Mangga atau jambu|Jati atau mahoni|Karet atau randu
+S|Kolang-kaling berasal dari pohon...|Aren|Kelapa|Salak|Kurma
+S|Lemang dimasak di dalam ruas...|Bambu|Tebu|Pepaya|Rotan
+L|Nama "nastar" berasal dari bahasa...|Belanda|Arab|Portugis|Jepang
+L|Pada nama kastengel, "kaas" dalam bahasa Belanda berarti...|Keju|Mentega|Kue|Telur
+L|Barongko, kue pisang kukus berbungkus daun, berasal dari...|Sulawesi Selatan|Sumatera Utara|Banten|Bali
+L|Bubur samin yang dibagikan di Masjid Darussalam Solo berasal dari tradisi masyarakat...|Banjar|Minang|Bugis|Betawi
+L|Bongko kopyor adalah takjil khas...|Gresik|Bogor|Magelang|Sukabumi
+L|Kicak, takjil dari ketan dan kelapa, dikenal dari kampung Kauman di...|Yogyakarta|Medan|Banjarmasin|Kupang
+L|Mi glosor yang ramai saat Ramadan adalah makanan khas...|Bogor|Padang|Surabaya|Palu
+L|Kue bingka banyak diburu saat Ramadan di kota...|Banjarmasin|Denpasar|Kupang|Semarang
+L|Dalam bahasa Belanda, kue lapis legit disebut...|Spekkoek|Poffertjes|Stroopwafel|Pannenkoek
+L|Butiran pacar cina pada minuman umumnya dibuat dari...|Sagu atau tapioka|Telur|Susu|Beras merah
+== tebak | Tebak-tebakan | umum
+M|Apa yang selalu naik dan tidak pernah turun?|Umur|Lift|Layang-layang|Balon
+M|Punya gigi, tetapi tidak bisa menggigit. Apakah itu?|Sisir|Buaya|Kucing|Harimau
+M|Punya leher, tetapi tidak punya kepala. Apakah itu?|Botol|Jerapah|Angsa|Boneka
+M|Kakinya empat, tetapi tidak bisa berjalan. Apakah itu?|Meja|Kambing|Gajah|Kura-kura
+M|Makin basah saat dipakai mengeringkan. Apakah itu?|Handuk|Payung|Kipas|Setrika
+M|Punya mata, tetapi tidak bisa melihat. Apakah itu?|Jarum|Elang|Ikan|Kelinci
+M|Makin banyak diambil, makin besar. Apakah itu?|Lubang|Kue|Celengan|Semangka
+M|Punya jarum, tetapi tidak bisa menjahit. Apakah itu?|Jam dinding|Mesin jahit|Penjahit|Benang
+M|Punya daun, tetapi bukan tanaman. Apakah itu?|Pintu|Bayam|Pisang|Mangga
+M|Punya sayap, tetapi tidak bertelur. Apakah itu?|Pesawat|Merpati|Bebek|Elang
+S|Kamu menyalip pelari di posisi kedua. Sekarang kamu di posisi...|Kedua|Pertama|Ketiga|Terakhir
+S|Bulan apa saja yang punya tanggal 28?|Semua bulan|Hanya Februari|Hanya Januari|Tidak ada
+S|Mana yang lebih berat, 1 kg kapas atau 1 kg besi?|Sama berat|Besi|Kapas|Tidak bisa ditimbang
+S|Ayah Budi punya tiga anak: Ramli, Rumli, dan...|Budi|Romli|Remli|Rimli
+S|Ada tiga kurma dan kamu mengambil dua. Berapa kurma yang kamu punya?|Dua|Satu|Tiga|Lima
+S|Huruf apa yang ada tepat di tengah kata PUASA?|A|U|S|P
+S|Milikmu, tetapi orang lain lebih sering memakainya. Apakah itu?|Nama|Sepatu|Sikat gigi|Bantal
+S|Kalau kemarin hari Sabtu, lusa hari apa?|Selasa|Senin|Rabu|Minggu
+S|Apa yang langsung pecah begitu namanya disebut?|Keheningan|Gelas|Telur|Balon
+S|Bisa keliling dunia, tetapi selalu di sudut amplop. Apakah itu?|Prangko|Pesawat|Peta|Kapal
+L|Dua ayah dan dua anak makan tiga ketupat. Setiap orang makan satu dan ketupatnya habis. Berapa orang yang makan?|Tiga|Dua|Empat|Enam
+L|Ibu membuat 30 nastar. Adik memakan semuanya kecuali 9. Berapa yang tersisa?|9|21|0|30
+L|Lima orang menganyam lima ketupat dalam lima menit. Berapa lama sepuluh orang menganyam sepuluh ketupat?|5 menit|10 menit|50 menit|1 menit
+L|Kamu diberi 3 vitamin dan meminumnya satu setiap setengah jam. Berapa lama sampai habis?|1 jam|1,5 jam|2 jam|3 jam
+L|Lanjutkan: 1, 1, 2, 3, 5, 8, ...|13|11|12|16
+L|Berapa kali angka 9 ditulis dari 1 sampai 100?|20|10|11|19
+L|Ada 10 lilin menyala, lalu 3 ditiup mati. Besok pagi, berapa lilin yang masih ada?|3|7|10|0
+L|Kata apa yang selalu ditulis "salah" di kamus?|Salah|Benar|Kamus|Ejaan
+L|Siput memanjat sumur 10 meter. Siang naik 3 meter, malam turun 2 meter. Pada hari ke berapa ia sampai di atas?|8|10|9|7
+L|Saat kakak berumur 10, umur adik setengahnya. Saat kakak 40, berapa umur adik?|35|20|30|25
+== puasa | Puasa dan Ramadan | belum
+M|Berapa jumlah rukun Islam?|Lima|Empat|Enam|Tujuh|HR Bukhari 8, Muslim 16
+M|Perintah wajib puasa Ramadan ada dalam surah...|Al-Baqarah ayat 183|Al-Fatihah ayat 1|An-Nas ayat 3|Al-Ikhlas ayat 2|QS Al-Baqarah: 183
+M|Ramadan adalah bulan ke berapa dalam kalender Hijriah?|Sembilan|Tujuh|Delapan|Sepuluh|Urutan bulan Hijriah
+M|Bulan setelah Ramadan adalah...|Syawal|Rajab|Safar|Muharam|Urutan bulan Hijriah
+M|Al-Qur'an diturunkan pada bulan...|Ramadan|Syawal|Rajab|Zulhijah|QS Al-Baqarah: 185
+M|Rasulullah biasa berbuka dengan...|Kurma|Roti|Daging|Madu|HR Abu Dawud 2356, Tirmidzi 696
+M|Rasulullah menganjurkan makan sahur karena di dalamnya ada...|Berkah|Hadiah|Permainan|Harta|HR Bukhari 1923, Muslim 1095
+M|Zakat yang ditunaikan menjelang Idulfitri adalah zakat...|Fitrah|Pertanian|Emas|Perdagangan|HR Bukhari 1503
+M|Salat sunah malam yang dikerjakan khusus pada bulan Ramadan adalah...|Tarawih|Duha|Istiska|Gerhana|HR Bukhari 2009
+M|Pintu surga khusus bagi orang yang berpuasa bernama...|Ar-Rayyan|Al-Hajar|Al-Kahfi|As-Safa|HR Bukhari 1896, Muslim 1152
+S|Malam yang lebih baik daripada seribu bulan adalah...|Lailatulqadar|Malam Jumat|Malam takbiran|Malam Isra Mikraj|QS Al-Qadr: 3
+S|Rasulullah menganjurkan mencari Lailatulqadar pada...|Malam ganjil di sepuluh malam terakhir|Malam pertama Ramadan|Pertengahan Ramadan|Malam Idulfitri|HR Bukhari 2017
+S|Orang sakit atau musafir yang tidak berpuasa Ramadan menggantinya pada...|Hari lain|Malam harinya|Hari Idulfitri|Tidak perlu diganti|QS Al-Baqarah: 184
+S|Berdiam di masjid dengan niat beribadah disebut...|Iktikaf|Ihram|Tawaf|Tayamum|QS Al-Baqarah: 187
+S|Batas akhir makan sahur adalah...|Terbit fajar|Terbit matahari|Tengah malam|Waktu duha|QS Al-Baqarah: 187
+S|Orang yang lupa lalu makan saat berpuasa hendaknya...|Melanjutkan puasanya|Berbuka saja|Membayar denda|Mengulang dari awal bulan|HR Bukhari 1933, Muslim 1155
+S|Zakat fitrah diperintahkan ditunaikan sebelum orang berangkat...|Salat Id|Salat Zuhur|Mudik|Haji|HR Bukhari 1503
+S|Puasa Ramadan lalu diikuti enam hari Syawal seperti berpuasa selama...|Setahun|Sebulan|Sepekan|Dua bulan|HR Muslim 1164
+S|Orang yang berpuasa memiliki dua kegembiraan: saat berbuka dan saat...|Bertemu Tuhannya|Tidur siang|Menerima hadiah|Bepergian|HR Bukhari 1904, Muslim 1151
+S|Perang yang terjadi pada bulan Ramadan tahun ke-2 Hijriah adalah perang...|Badar|Uhud|Khandaq|Tabuk|Sirah Nabawiyah; QS Ali Imran: 123
+L|Puasa Ramadan mulai diwajibkan pada tahun Hijriah ke...|2|1|5|10|Kitab-kitab sirah dan fikih
+L|Pembebasan Makkah terjadi pada bulan Ramadan tahun Hijriah ke...|8|2|5|10|HR Bukhari 4275
+L|Takaran zakat fitrah dalam hadis adalah satu...|Sha'|Mud|Dirham|Dinar|HR Bukhari 1503
+L|Surah Al-Qadr terdiri atas berapa ayat?|5|3|7|8|QS Al-Qadr
+L|Fidyah yang disebut dalam Al-Baqarah ayat 184 berupa...|Memberi makan orang miskin|Menanam pohon|Memerdekakan burung|Puasa dua bulan|QS Al-Baqarah: 184
+L|Pada malam-malam Ramadan, Jibril menemui Rasulullah untuk...|Tadarus Al-Qur'an|Berdagang|Berlatih memanah|Membangun masjid|HR Bukhari 6
+L|Khalifah yang mengumpulkan jemaah tarawih dengan satu imam adalah...|Umar bin Khattab|Abu Bakar|Usman bin Affan|Ali bin Abi Thalib|HR Bukhari 2010
+L|Umrah pada bulan Ramadan pahalanya sebanding dengan...|Haji|Salat Jumat|Puasa Senin|Zakat|HR Bukhari 1782, Muslim 1256
+L|Siapa yang bertanya kepada Rasulullah tentang doa saat Lailatulqadar?|Aisyah|Khadijah|Fatimah|Asma|HR Tirmidzi 3513
+L|Jika dicaci saat berpuasa, Rasulullah mengajarkan untuk berkata...|"Aku sedang berpuasa"|"Aku tidak peduli"|"Tunggu Lebaran"|"Aku akan membalas"|HR Bukhari 1894, Muslim 1151
+== nabi | Kisah Nabi | belum
+M|Nabi terakhir adalah...|Muhammad|Isa|Musa|Ibrahim|QS Al-Ahzab: 40
+M|Nabi yang diperintahkan membuat kapal besar adalah...|Nuh|Yusuf|Daud|Ayyub|QS Hud: 37
+M|Nabi yang ditelan ikan besar adalah...|Yunus|Yahya|Saleh|Hud|QS As-Saffat: 142
+M|Nabi yang tongkatnya berubah menjadi ular adalah...|Musa|Zakaria|Ismail|Idris|QS Taha: 20
+M|Nabi yang selamat dari api atas izin Allah adalah...|Ibrahim|Luth|Syuaib|Yunus|QS Al-Anbiya: 69
+M|Manusia pertama yang diciptakan Allah adalah...|Adam|Nuh|Idris|Ibrahim|QS Al-Baqarah: 30
+M|Nabi yang memahami bahasa burung adalah...|Sulaiman|Ayyub|Ilyas|Hud|QS An-Naml: 16
+M|Nabi yang dapat melunakkan besi atas izin Allah adalah...|Daud|Yakub|Yahya|Ishak|QS Saba: 10
+M|Ibu Nabi Isa bernama...|Maryam|Hajar|Sarah|Asiyah|QS Maryam: 16-34
+M|Kitab suci yang diturunkan kepada Nabi Muhammad adalah...|Al-Qur'an|Taurat|Zabur|Injil|QS Al-Furqan: 1
+S|Nabi yang dimasukkan ke sumur oleh saudara-saudaranya adalah...|Yusuf|Yunus|Musa|Luth|QS Yusuf: 15
+S|Nabi yang berdoa dengan sabar saat ditimpa penyakit adalah...|Ayyub|Harun|Ilyasa|Saleh|QS Al-Anbiya: 83
+S|Nabi yang meninggikan fondasi Ka'bah bersama Nabi Ibrahim adalah...|Ismail|Ishak|Yakub|Yusuf|QS Al-Baqarah: 127
+S|Unta betina menjadi tanda dari Allah pada masa Nabi...|Saleh|Hud|Nuh|Syuaib|QS Al-A'raf: 73
+S|Saudara Nabi Musa yang juga seorang nabi adalah...|Harun|Yahya|Ismail|Zulkifli|QS Taha: 30
+S|Kitab yang diturunkan kepada Nabi Daud adalah...|Zabur|Injil|Taurat|Al-Qur'an|QS An-Nisa: 163
+S|Kitab yang diturunkan kepada Nabi Isa adalah...|Injil|Zabur|Taurat|Al-Qur'an|QS Al-Ma'idah: 46
+S|Ayah Nabi Yusuf adalah Nabi...|Yakub|Daud|Zakaria|Luth|QS Yusuf: 4-6
+S|Siapa yang menakwilkan mimpi raja tentang tujuh sapi?|Nabi Yusuf|Nabi Musa|Nabi Sulaiman|Nabi Idris|QS Yusuf: 43-49
+S|Nabi Hud diutus kepada kaum...|Ad|Samud|Madyan|Saba|QS Al-A'raf: 65
+L|Berapa lama Nabi Nuh tinggal di tengah kaumnya?|950 tahun|100 tahun|300 tahun|500 tahun|QS Al-Ankabut: 14
+L|Burung yang membawa kabar dari negeri Saba kepada Nabi Sulaiman adalah...|Hudhud|Merpati|Gagak|Elang|QS An-Naml: 20-22
+L|Nabi Syuaib diutus kepada penduduk...|Madyan|Makkah|Saba|Mesir|QS Al-A'raf: 85
+L|Putra Nabi Zakaria yang juga menjadi nabi adalah...|Yahya|Isa|Harun|Ilyas|QS Maryam: 7
+L|Rasulullah menerima wahyu pertama di gua...|Hira|Tsur|Kahfi|Uhud|HR Bukhari 3
+L|Nabi yang disebut Allah diangkat ke martabat yang tinggi dalam surah Maryam adalah...|Idris|Luth|Hud|Yunus|QS Maryam: 56-57
+L|Hamba saleh yang menjadi guru Nabi Musa dikenal dengan nama...|Khidir|Luqman|Talut|Zulkarnain|QS Al-Kahf: 65; HR Bukhari 122
+L|Air zamzam memancar pada masa Nabi Ismail kecil saat ibunya mencari air. Siapa ibunya?|Hajar|Sarah|Maryam|Asiyah|HR Bukhari 3364
+L|Ratu Saba akhirnya beriman pada masa Nabi...|Sulaiman|Daud|Musa|Yusuf|QS An-Naml: 44
+L|Raja zalim yang dikalahkan Daud sebelum menjadi raja adalah...|Jalut|Firaun|Namrud|Abrahah|QS Al-Baqarah: 251

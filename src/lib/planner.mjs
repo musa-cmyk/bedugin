@@ -23,6 +23,10 @@ export function hapusOrang(p, id) {
 }
 const rapikanTarget = (t) => (Array.isArray(t) ? t : []).filter((x) => /^t\d{1,6}$/.test(x?.id) && teks(x.teks, 60)).slice(0, 10).map((x) => ({ id: x.id, teks: teks(x.teks, 60) }));
 export const ubahOrang = (p, id, { nama, target }) => ({ ...p, orang: p.orang.map((o) => (o.id !== id ? o : { ...o, nama: teks(nama, 30) || o.nama, target: target ? rapikanTarget(target) : o.target })) });
+const bulat = (n, batas) => (Number.isInteger(n) && n > 0 && n <= batas ? n : undefined);
+const tambahan = ({ khatam, diganti }) => ({ ...(bulat(khatam, 10) && { khatam }), ...(bulat(diganti, 30) && { diganti }) });
+/** khatam = target khatam Ramadan ini; diganti = puasa pengganti yang sudah dikerjakan. */
+export const aturOrang = (p, id, ubahan) => ({ ...p, orang: p.orang.map((o) => { if (o.id !== id) return o; const { khatam, diganti, ...inti } = o; return { ...inti, ...tambahan({ khatam, diganti, ...ubahan }) }; }) });
 /** Tidak memakai ulang id yang masih tercatat pada hari lain, supaya centang lama tidak pindah ke target baru. */
 export function tambahTarget(p, id, isi) {
   const o = orangKe(p, id), lama = Object.values(p.catatan[id] ?? {}).flatMap((c) => c.target ?? []).map((t) => ({ id: t }));
@@ -70,7 +74,7 @@ export const hapusAgenda = (p, id) => ({ ...p, agenda: p.agenda.filter((a) => a.
 export function sahkan(d) {
   if (d?.versi !== 1 || !Array.isArray(d.orang) || !d.orang.length || d.orang.length > 12) return null;
   if (d.orang.some((o) => !/^p\d{1,6}$/.test(o?.id) || !teks(o.nama, 30) || !Object.hasOwn(PUASA, o.jenis)) || new Set(d.orang.map((o) => o.id)).size !== d.orang.length) return null;
-  const orang = d.orang.map((o) => ({ id: o.id, nama: teks(o.nama, 30), jenis: o.jenis, target: rapikanTarget(o.target) }));
+  const orang = d.orang.map((o) => ({ id: o.id, nama: teks(o.nama, 30), jenis: o.jenis, target: rapikanTarget(o.target), ...tambahan(o) }));
   const catatan = {};
   for (const o of orang) {
     const milik = Object.entries(d.catatan?.[o.id] ?? {}).filter(([t, c]) => tanggalSah(t) && c && typeof c === 'object');

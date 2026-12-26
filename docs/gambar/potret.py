@@ -35,6 +35,24 @@ try:
         potret("anak", "17:20", "planner/", aktif="p3")
         potret("ingat", "17:20", "planner/", aksi=lambda g: g.click("#daftar-agenda .tombol >> nth=0"))
         for nama, jam in (("sahur", "03:25"), ("siang", "10:15"), ("sore", "17:20"), ("malam", "19:40")): potret(f"langit-{nama}", jam, gelap=nama in ("sahur", "malam"))
+        potret("imsakiyah", "17:20", "ibadah/#jadwal", aksi=lambda g: g.evaluate("scrollTo({top: 250, behavior: 'instant'})"))
+        potret("doa", "17:20", "ibadah/#doa", aksi=lambda g: g.evaluate("document.getElementById('doa-berbuka').scrollIntoView({behavior: 'instant'})"))
+        potret("khatam", "17:20", "ibadah/#khatam")
+        potret("kiblat", "17:20", "ibadah/#kiblat")
+        def kuis(g): g.click("#siap-kuis .utama"); g.click(".jawaban >> nth=1")
+        def kartu(g):
+            g.click("[data-game=kartu]"); k = g.locator(".kartu"); posisi = {}
+            for i in range(12): k.nth(i).click(); posisi.setdefault(k.nth(i).get_attribute("aria-label").split(", ")[1], []).append(i)
+            g.clock.run_for(1500)
+            for a in list(posisi.values())[:4]:
+                for i in a:
+                    if "terbuka" not in k.nth(i).get_attribute("class"): k.nth(i).click()
+            g.evaluate("scrollTo(0,0)")
+        def takjil(g):
+            g.click("[data-game=takjil]"); g.click(".tutup-kanvas .utama")
+            for _ in range(45): g.clock.run_for(100)
+        potret("kuis-siap", "20:30", "hiburan/#kuis", aksi=lambda g: g.wait_for_timeout(10)); potret("kuis", "20:30", "hiburan/#kuis", aksi=kuis)
+        potret("kartu", "20:30", "hiburan/#main", aksi=kartu); potret("takjil", "20:30", "hiburan/#main", aksi=takjil)
         potret("laptop-planner", "17:20", "planner/", lebar=1280, tinggi=860)
         potret("laptop-gelap", "19:40", lebar=1280, tinggi=860, gelap=True)
         b.close()

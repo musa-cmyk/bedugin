@@ -1,0 +1,17 @@
+[
+  { "judul": "Nussa", "jenis": "anak", "tempat": "YouTube", "url": "https://www.youtube.com/@NussaOfficialSeries", "biaya": "Gratis", "usia": "anak", "ket": "Keseharian Nussa dan adiknya, Rara, dengan pesan adab dan ibadah." },
+  { "judul": "Riko The Series", "jenis": "anak", "tempat": "YouTube", "url": "https://www.youtube.com/@RikoTheSeries", "biaya": "Gratis", "usia": "anak", "ket": "Riko dan robot Qiio belajar sains, doa, dan ayat Al-Qur'an." },
+  { "judul": "Omar & Hana Indonesia", "jenis": "anak", "tempat": "YouTube", "url": "https://www.youtube.com/@LaguAnakAnakIslamiOmarHana", "biaya": "Gratis", "usia": "anak", "ket": "Lagu dan cerita pendek untuk balita sampai awal SD." },
+  { "judul": "Yufid Kids", "jenis": "anak", "tempat": "YouTube", "url": "https://www.youtube.com/@YufidKids", "biaya": "Gratis", "usia": "anak", "ket": "Cerita Ubay, huruf hijaiah, dan doa harian." },
+  { "judul": "Buya Hamka Vol. 1", "jenis": "film", "tempat": "Netflix", "url": "https://www.netflix.com/title/81678775", "biaya": "Berlangganan", "usia": "remaja", "ket": "Perjalanan hidup ulama dan sastrawan Buya Hamka." },
+  { "judul": "Air Mata di Ujung Sajadah", "jenis": "film", "tempat": "Netflix", "url": "https://www.netflix.com/title/81736237", "biaya": "Berlangganan", "usia": "remaja", "ket": "Drama keluarga tentang seorang ibu yang menemukan kembali anaknya." },
+  { "judul": "99 Cahaya di Langit Eropa", "jenis": "film", "tempat": "Vidio", "url": "https://www.vidio.com/premier/8587/99-cahaya-di-langit-eropa", "biaya": "Berlangganan", "usia": "remaja", "ket": "Menelusuri jejak peradaban Islam di Eropa." },
+  { "judul": "Ayat-Ayat Cinta", "jenis": "film", "tempat": "Vidio", "url": "https://www.vidio.com/premier/2624/ayat-ayat-cinta", "biaya": "Berlangganan", "usia": "remaja", "ket": "Kisah mahasiswa Indonesia di Kairo, dari novel berjudul sama." },
+  { "judul": "TVRI Nasional", "jenis": "tv", "tempat": "TVRI Klik", "url": "https://klik.tvri.go.id/detailchannel/TVRI_CH_00", "biaya": "Gratis", "usia": "semua", "ket": "Siaran langsung TVRI, termasuk pilihan TVRI daerah." },
+  { "judul": "Trans TV", "jenis": "tv", "tempat": "Situs Trans TV", "url": "https://www.transtv.co.id/live", "biaya": "Gratis", "usia": "remaja", "ket": "Siaran langsung resmi." },
+  { "judul": "Trans7", "jenis": "tv", "tempat": "Situs Trans TV", "url": "https://www.transtv.co.id/live/trans7", "biaya": "Gratis", "usia": "remaja", "ket": "Siaran langsung resmi." },
+  { "judul": "RCTI", "jenis": "tv", "tempat": "RCTI+", "url": "https://www.rctiplus.com/tv/rcti", "biaya": "Gratis dengan iklan", "usia": "remaja", "ket": "Siaran langsung resmi." },
+  { "judul": "SCTV, Indosiar, dan lainnya", "jenis": "tv", "tempat": "Vidio", "url": "https://www.vidio.com/live", "biaya": "Sebagian gratis", "usia": "remaja", "ket": "Kumpulan siaran langsung beberapa stasiun TV." },
+  { "judul": "Metro TV", "jenis": "tv", "tempat": "Situs Metro TV", "url": "https://www.metrotvnews.com/live", "biaya": "Gratis", "usia": "remaja", "ket": "Siaran langsung resmi." },
+  { "judul": "tvOne", "jenis": "tv", "tempat": "Situs tvOne", "url": "https://www.tvonenews.com/live", "biaya": "Gratis", "usia": "remaja", "ket": "Siaran langsung resmi." }
+]

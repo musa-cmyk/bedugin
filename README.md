@@ -4,7 +4,7 @@
 
 # Bedugin
 
-Web app Ramadan untuk serumah: waktu imsak dan buka, planner ibadah, serta agenda dengan pengingat. Gratis, tanpa iklan, dan tanpa akun. Kuis, tontonan, dan game sedang disiapkan.
+Web app Ramadan untuk serumah: jadwal imsakiyah, planner ibadah, doa, target khatam, kiblat, kuis keluarga, dan game. Gratis, tanpa iklan, dan tanpa akun.
 
 Dibuat oleh **musa-cmyk · Ruang Digital** · [Dukung pengembangan](https://saweria.co/pixeldev) · [Lisensi GPL-3.0-or-later + NOTICE](#lisensi)
 
@@ -13,6 +13,20 @@ Dibuat oleh **musa-cmyk · Ruang Digital** · [Dukung pengembangan](https://sawe
 <picture>
   <source media="(max-width: 700px)" srcset="docs/gambar/langkah-hp.webp">
   <img src="docs/gambar/langkah.webp" width="100%" alt="Empat langkah. 1: pilih kota di Pengaturan. 2: lihat hitung mundur buka di Beranda. 3: isi planner setiap anggota keluarga. 4: pasang pengingat agenda ke kalender HP.">
+</picture>
+
+## Membantu ibadah
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/gambar/ibadah-hp.webp">
+  <img src="docs/gambar/ibadah.webp" width="100%" alt="Empat alat ibadah: jadwal imsakiyah sebulan, doa berbuka dengan arti dan sumbernya, target khatam per hari, dan arah kiblat.">
+</picture>
+
+## Main bareng setelah tarawih
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/gambar/hiburan-hp.webp">
+  <img src="docs/gambar/hiburan.webp" width="100%" alt="Pengaturan pemain kuis, satu soal kuis yang sudah dijawab, game Cocokkan Kartu, dan game Tangkap Takjil.">
 </picture>
 
 ## Langitnya mengikuti waktu
@@ -41,17 +55,31 @@ Warna dan isi Beranda berganti saat sahur, siang, sore, dan malam.
 | | Keterangan |
 |---|---|
 | Waktu salat, imsak, dan buka | 101 kota di 38 provinsi |
+| Jadwal imsakiyah | Sebulan penuh, bisa dicetak |
+| Pengingat sahur dan buka | Semua hari masuk ke kalender HP sekaligus |
+| Doa dan niat | 9 bacaan dengan latin, arti, dan sumber |
+| Target khatam | Halaman per hari, tersambung ke planner |
+| Tasbih | Target 33, 100, atau bebas |
+| Zakat fitrah dan fidyah | Harga beras dan nilainya bisa diganti |
+| Arah kiblat | Derajat per kota, kompas di HP yang mendukung |
 | Acuan tanggal | Pemerintah atau Muhammadiyah |
 | Planner remaja dan dewasa | Puasa, salat, tarawih, tilawah, sedekah, dan target sendiri |
 | Planner anak | Stiker puasa penuh atau setengah hari, salat, dan satu kebaikan |
 | Beberapa nama di satu HP | Ada, sampai 12 nama |
+| Puasa pengganti | Dihitung dari hari yang tidak puasa |
+| Kuis keluarga | 90 soal, 1 sampai 6 pemain |
+| Kuis tema agama | Belum, menunggu soalnya diperiksa guru agama |
+| Game | Tangkap Takjil, Cocokkan Kartu, Susun Ketupat |
+| Tontonan | 15 tautan resmi, dengan Mode Anak |
+| Jadwal acara TV Ramadan 2027 | Belum, menunggu diumumkan stasiun TV |
 | Agenda dan pengingat | Kalender HP atau Google Calendar |
 | Dipakai tanpa internet | Ada, setelah dibuka sekali |
 | Cadangan planner | Ada, disimpan sebagai berkas |
 | Tema terang dan gelap | Ada |
-| Kuis, tontonan, dan game | Belum |
 
 Waktu salat dihitung di perangkatmu dan bisa berbeda sedikit dari jadwal setempat. Ikuti azan atau jadwal resmi di daerahmu.
+
+Lafal niat mengikuti kebiasaan mazhab Syafi'i. Angka zakat dan fidyah memakai ketetapan BAZNAS 2026 sebagai nilai awal.
 
 Isi planner hanya tersimpan di browser yang kamu pakai dan tidak dikirim ke mana pun. Simpan cadangan lewat **Pengaturan** sebelum ganti HP atau membersihkan browser.
 
@@ -86,6 +114,24 @@ Buka [`data/tanggal.json`](data/tanggal.json) di GitHub, lalu tekan ikon pensil.
 Tekan **Commit changes**. Situs terbit ulang dalam beberapa menit. Kalau tulisannya salah, penerbitan dibatalkan dan situs lama tetap jalan; alasannya ada di tab Actions.
 
 Catatan planner pengguna menempel pada tanggal masehi, jadi tidak hilang ketika tanggal digeser.
+
+</details>
+
+<details>
+<summary><b>Mengisi jadwal acara TV</b></summary>
+
+Buka [`data/acara.txt`](data/acara.txt), tekan ikon pensil, lalu tambah satu baris untuk setiap acara:
+
+    2027-02-08 | 03:00 | WIB | Nama acara | Nama stasiun | semua | https://alamat-resmi
+
+Usia diisi `anak`, `semua`, `remaja`, atau `dewasa`. Kalau ada baris yang salah, penerbitan batal dan nomor barisnya tertulis di tab Actions.
+
+</details>
+
+<details>
+<summary><b>Menayangkan kuis tema agama</b></summary>
+
+Kirim [halaman pemeriksaan](https://musa-cmyk.github.io/bedugin/tinjau/) kepada guru agama. Perbaiki soalnya di [`data/kuis.txt`](data/kuis.txt), lalu ganti kata `belum` menjadi `sudah` pada baris judul temanya.
 
 </details>
 
@@ -136,6 +182,6 @@ Bedugin berlisensi **GNU GPL-3.0-or-later** ([LICENSE](LICENSE)) dengan **ketent
 | Astro | MIT |
 | adhan | MIT |
 | Lucide | ISC |
-| Plus Jakarta Sans, Bricolage Grotesque | OFL |
+| Plus Jakarta Sans, Bricolage Grotesque, Noto Naskh Arabic | OFL |
 
 </details>

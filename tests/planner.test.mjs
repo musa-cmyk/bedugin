@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import acuan from './acuan.mjs';
-import { dariCadangan, hapusAgenda, hapusOrang, keCadangan, plannerBaru, ringkasan, tambahAgenda, tambahOrang, teksRingkasan, ubahCatatan, ubahOrang } from '../src/lib/planner.mjs';
+import { aturOrang, dariCadangan, hapusAgenda, hapusOrang, keCadangan, plannerBaru, ringkasan, tambahAgenda, tambahOrang, teksRingkasan, ubahCatatan, ubahOrang } from '../src/lib/planner.mjs';
 const P = acuan.pemerintah, eq = assert.deepEqual;
 const isi = (p, id, o) => Object.entries(o).reduce((a, [t, c]) => ubahCatatan(a, id, t, c), p);
 
@@ -58,4 +58,8 @@ test('nomor urut yang tidak wajar ditolak atau diperbaiki', () => {
 test('teks ringkasan sesuai jenis planner', () => {
   const p = isi(tambahOrang(plannerBaru(), 'Adik', 'anak'), 'p2', { '2027-02-08': { puasa: 'setengah' } });
   assert.equal(teksRingkasan(p, 'p2', P), 'Puasa penuh 0 hari · setengah hari 1 kali'); assert.equal(teksRingkasan(p, 'p1', P), 'Puasa 0 hari · tarawih 0 malam · tilawah 0 halaman');
+});
+test('target khatam dan puasa pengganti tersimpan di cadangan', () => {
+  let p = aturOrang(plannerBaru(), 'p1', { khatam: 2, diganti: 1 }); eq([p.orang[0].khatam, p.orang[0].diganti], [2, 1]); eq(dariCadangan(keCadangan(p)).planner, p);
+  p = aturOrang(p, 'p1', { khatam: 99, diganti: -3 }); eq([p.orang[0].khatam, p.orang[0].diganti], [undefined, undefined]);
 });

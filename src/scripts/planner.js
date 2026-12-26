@@ -1,5 +1,5 @@
 import { tanggalTarawih } from '../lib/beranda.mjs';
-import { SALAT, hapusAgenda, hapusOrang, tambahAgenda, tambahOrang, tambahTarget, teksRingkasan, ubahCatatan, ubahOrang } from '../lib/planner.mjs';
+import { SALAT, aturOrang, hapusAgenda, hapusOrang, tambahAgenda, tambahOrang, ringkasan, tambahTarget, teksRingkasan, ubahCatatan, ubahOrang } from '../lib/planner.mjs';
 import { hariRamadan, singkatanZona, tanggalDi, tanggalRamadan, teksTanggal } from '../lib/tanggal.mjs';
 import { $, bacaPlanner, el, ikon, pastikan, pengaturan, tulisPlanner } from './bantu.js';
 import { barisAgenda } from './ingatkan.js';
@@ -58,6 +58,9 @@ function gambar() {
   const p = bacaPlanner(), o = p.orang.find((x) => x.id === p.aktif);
   gambarOrang(p); gambarHari(p, o); gambarIsian(p, o);
   $('ringkasan').textContent = teksRingkasan(p, o.id, acuan);
+  const perlu = ringkasan(p, o.id, acuan).perluDiganti, ganti = Math.min(o.diganti ?? 0, perlu), atur = (n) => () => ubah((x) => aturOrang(x, o.id, { diganti: n }));
+  $('ganti').hidden = !perlu;
+  $('ganti').replaceChildren(el('span', { teks: ganti === perlu ? `Semua ${perlu} hari sudah diganti` : `Puasa yang sudah diganti: ${ganti} dari ${perlu} hari` }), el('div', { class: 'hitung' }, el('button', { type: 'button', class: 'tombol-ikon', disabled: !ganti, 'aria-label': 'Kurangi satu hari pengganti', 'data-fokus': 'ganti-kurang', onclick: atur(ganti - 1) }, ikon('minus')), el('button', { type: 'button', class: 'tombol-ikon', disabled: ganti >= perlu, 'aria-label': 'Tambah satu hari pengganti', 'data-fokus': 'ganti-lebih', onclick: atur(ganti + 1) }, ikon('plus'))));
   $('daftar-agenda').replaceChildren(...(p.agenda.length ? p.agenda.map((a) => barisAgenda(a, async () => { if (await pastikan('Hapus agenda?', `"${a.judul}" akan dihapus dari Bedugin. Yang sudah masuk kalender HP tidak ikut terhapus.`, 'Hapus')) ubah((x) => hapusAgenda(x, a.id)); })) : [el('li', { class: 'redup', teks: 'Belum ada agenda. Tambahkan bukber, kajian, atau jadwal mudik.' })]));
 }
 $('tambah-orang').addEventListener('click', () => { $('form-orang').reset(); $('panel-orang').showModal(); });

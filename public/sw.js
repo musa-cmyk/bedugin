@@ -3,7 +3,7 @@ const VERSI = '__VERSI__';
 const BERKAS = ['__BERKAS__'];
 const SIMPANAN = `bedugin-${VERSI}`;
 const DASAR = new URL('./', self.location).pathname;
-const WAJIB = ['', 'planner/', 'pengaturan/', 'awal.js', ...BERKAS];
+const WAJIB = ['', 'planner/', 'ibadah/', 'hiburan/', 'pengaturan/', 'awal.js', ...BERKAS];
 const COCOK = { ignoreVary: true };
 
 self.addEventListener('install', (e) => e.waitUntil((async () => {

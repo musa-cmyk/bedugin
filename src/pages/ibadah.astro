@@ -1,0 +1,56 @@
+---
+import doa from '../../data/doa.json';
+import Cetakan from '../components/Cetakan.astro';
+import Doa from '../components/Doa.astro';
+import Ikon from '../components/Ikon.astro';
+import Tab from '../components/Tab.astro';
+import Dasar from '../layouts/Dasar.astro';
+import situs from '../situs.mjs';
+const b = situs.dasar;
+const zikir = [['subhanallah', 'Subhanallah'], ['alhamdulillah', 'Alhamdulillah'], ['allahuakbar', 'Allahu akbar'], ['istigfar', 'Istigfar'], ['selawat', 'Selawat']];
+---
+<Dasar judul="Ibadah" menu="ibadah" deskripsi="Jadwal imsakiyah, doa dan niat, target khatam, tasbih, zakat fitrah, dan arah kiblat.">
+  <div class="wadah alatan">
+    <h1>Ibadah</h1>
+    <Tab label="Alat ibadah" isi={[['jadwal', 'Imsakiyah', 'calendar-days'], ['doa', 'Doa dan niat', 'book-open-text'], ['khatam', 'Khatam', 'book-marked'], ['tasbih', 'Tasbih', 'circle-dot'], ['zakat', 'Zakat', 'hand-coins'], ['kiblat', 'Kiblat', 'compass']]} />
+    <section data-tab="jadwal" aria-labelledby="j-jadwal">
+      <div class="kepala-bagian"><h2 id="j-jadwal">Imsakiyah <span id="kota-jadwal"></span></h2><a class="tautan-ikon jangan-cetak" href={`${b}pengaturan/#kota`}><Ikon nama="map-pin" ukuran={18} />Ganti kota</a></div>
+      <p id="catatan-jadwal" class="redup"></p>
+      <div class="tombol-tombol jarak jangan-cetak"><button class="tombol utama" id="buka-ingat-harian" type="button"><Ikon nama="bell-plus" ukuran={18} />Pengingat sahur dan buka</button><button class="tombol" id="cetak" type="button"><Ikon nama="printer" ukuran={18} />Cetak</button></div>
+      <div class="bingkai-tabel"><table class="imsakiyah"><thead><tr><th scope="col">Hari</th><th scope="col">Imsak</th><th scope="col">Subuh</th><th scope="col">Zuhur</th><th scope="col">Asar</th><th scope="col">Magrib</th><th scope="col">Isya</th></tr></thead><tbody id="isi-jadwal"></tbody></table></div>
+      <p class="kecil redup">Dihitung untuk titik tengah kota dan bisa berbeda sedikit dari jadwal setempat. Ikuti azan atau jadwal resmi di daerahmu.</p>
+    </section>
+    <section data-tab="doa" hidden aria-labelledby="j-doa"><h2 id="j-doa">Doa dan niat</h2><div class="daftar-doa">{doa.map((d) => <Doa d={d} />)}</div></section>
+    <section data-tab="khatam" hidden aria-labelledby="j-khatam"><h2 id="j-khatam">Target khatam</h2>
+      <div id="orang-khatam" class="orang" role="group" aria-label="Pilih nama"></div>
+      <div id="isi-khatam"></div>
+      <p class="kecil redup">Dihitung dengan mushaf 604 halaman. Jumlah halaman yang kamu tambah di sini juga tercatat di Planner.</p>
+      <a class="tombol" href="https://quran.kemenag.go.id/" target="_blank" rel="noopener"><Ikon nama="external-link" ukuran={18} />Baca di Qur'an Kemenag</a>
+    </section>
+    <section data-tab="tasbih" hidden aria-labelledby="j-tasbih"><h2 id="j-tasbih">Tasbih</h2>
+      <div class="cek-cek" id="pilih-zikir" role="group" aria-label="Pilih zikir">{zikir.map(([id, nama]) => <button type="button" class="cek" data-zikir={id} aria-pressed="false"><span>{nama}</span></button>)}</div>
+      <button type="button" id="ketuk" class="ketuk"><strong id="jumlah-zikir">0</strong><span id="ket-zikir">Ketuk untuk menghitung</span></button>
+      <div class="baris-alat"><label class="isi">Target sekali putaran<select id="target-zikir"><option value="33">33 kali</option><option value="100">100 kali</option><option value="0">Tanpa target</option></select></label><button type="button" class="tombol" id="ulang-zikir"><Ikon nama="rotate-ccw" ukuran={18} />Mulai dari nol</button></div>
+    </section>
+    <section data-tab="zakat" hidden aria-labelledby="j-zakat"><h2 id="j-zakat">Zakat fitrah dan fidyah</h2>
+      <div class="dua-kolom">
+        <form class="isian" id="form-zakat"><h3>Zakat fitrah</h3><label class="isi">Jumlah jiwa<input name="jiwa" type="number" inputmode="numeric" min="1" max="99" value="1" /></label><label class="isi">Harga beras per kg (Rp)<input name="harga" type="number" inputmode="numeric" min="0" step="500" value="20000" /></label><output id="hasil-zakat"></output><p class="kecil redup">2,5 kg atau 3,5 liter makanan pokok per jiwa. Harga awal Rp20.000 per kg setara Rp50.000 per jiwa, angka BAZNAS tahun 2026. Ganti dengan harga beras yang biasa kamu makan atau ketetapan tahun ini di daerahmu.</p></form>
+        <form class="isian" id="form-fidyah"><h3>Fidyah</h3><label class="isi">Jumlah hari<input name="hari" type="number" inputmode="numeric" min="1" max="365" value="1" /></label><label class="isi">Fidyah per hari (Rp)<input name="harga" type="number" inputmode="numeric" min="0" step="1000" value="65000" /></label><output id="hasil-fidyah"></output><p class="kecil redup">Rp65.000 adalah angka BAZNAS tahun 2026. Fidyah untuk orang yang memang tidak mampu mengganti puasa. Tanyakan kepada ustaz kalau ragu.</p></form>
+      </div>
+      <h3>Niatnya</h3><div class="daftar-doa">{doa.filter((d) => d.id.startsWith('niat-zakat')).map((d) => <Doa d={{ ...d, id: `${d.id}-2` }} tingkat="h4" />)}</div>
+    </section>
+    <section data-tab="kiblat" hidden aria-labelledby="j-kiblat"><h2 id="j-kiblat">Arah kiblat</h2>
+      <div class="kiblat"><svg id="kompas" viewBox="0 0 240 240" role="img" aria-labelledby="teks-kiblat"><circle cx="120" cy="120" r="116" class="tepi" /><g id="piringan"><g class="mata-angin"><text x="120" y="30">U</text><text x="212" y="127">T</text><text x="120" y="224">S</text><text x="28" y="127">B</text></g><g id="jarum"><path d="M120 46 136 128 120 118 104 128z" class="panah" /><circle cx="120" cy="120" r="6" class="poros" /></g></g><path d="M120 0 111 15h18z" class="penunjuk" id="penunjuk" visibility="hidden" /></svg>
+        <div><p id="teks-kiblat" class="besar"></p><p id="status-kompas" class="redup">U pada gambar adalah utara. Hadapkan sisi utara gambar ke utara, lalu ikuti panahnya.</p><button type="button" class="tombol utama" id="pakai-kompas"><Ikon nama="compass" ukuran={18} />Pakai kompas HP</button><p class="kecil redup">Arah dihitung dari titik tengah kotamu. Kompas HP bisa meleset di dekat logam, motor, atau casing bermagnet. Cocokkan dengan arah saf di masjid terdekat.</p></div></div>
+    </section>
+  </div>
+  <dialog id="panel-harian" aria-labelledby="harian-judul"><form id="form-harian">
+    <div class="kepala-dialog"><h2 id="harian-judul">Pengingat sahur dan buka</h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+    <p id="harian-isi"></p>
+    <label class="isi jarak">Bangun sahur<select name="sahur"><option value="30">30 menit sebelum imsak</option><option value="45">45 menit sebelum imsak</option><option value="60" selected>1 jam sebelum imsak</option><option value="90">1,5 jam sebelum imsak</option><option value="0">Tidak perlu</option></select></label>
+    <label class="isi">Menjelang buka<select name="buka"><option value="5">5 menit sebelumnya</option><option value="10" selected>10 menit sebelumnya</option><option value="30">30 menit sebelumnya</option><option value="0">Tidak perlu</option></select></label>
+    <button class="tombol utama lebar"><Ikon nama="smartphone" ukuran={18} />Buka di kalender HP</button>
+    <p class="kecil redup jarak">HP akan membuka berkas kalender berisi semua hari yang tersisa. Pilih simpan atau tambahkan semua. Bunyi pengingat mengikuti pengaturan aplikasi kalendermu.</p></form></dialog>
+  <Cetakan ikon={['check', 'minus', 'plus', 'user']} />
+  <script>import '../scripts/ibadah.js';</script>
+</Dasar>

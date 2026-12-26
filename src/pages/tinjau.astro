@@ -1,0 +1,16 @@
+---
+/** Halaman untuk guru agama yang memeriksa soal dan doa. Tidak ada di menu dan tidak diindeks mesin pencari. */
+import { readFileSync } from 'node:fs';
+import doa from '../../data/doa.json';
+import Doa from '../components/Doa.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { bacaKuis, TINGKAT } from '../lib/kuis.mjs';
+const tema = bacaKuis(readFileSync('data/kuis.txt', 'utf8')).filter((t) => t.agama);
+---
+<Dasar judul="Bahan pemeriksaan" sembunyi deskripsi="Soal dan doa untuk diperiksa guru agama.">
+  <article class="wadah sempit tinjau"><h1>Bahan pemeriksaan</h1>
+    <p class="pengantar">Untuk guru agama. Mohon periksa kebenaran soal, kunci jawaban, sumber, dan bacaan doa. Catat nomor yang perlu diperbaiki.</p>
+    {tema.map((t) => <section><h2>{t.nama}</h2><p class="redup">{t.tayang ? 'Sudah diperiksa dan tampil di Kuis.' : 'Belum diperiksa. Belum tampil di Kuis.'}</p><ol>{t.soal.map((s) => <li><strong>{s.tanya}</strong><span>Kunci: {s.pilihan[0]}</span><span class="redup">Pilihan lain: {s.pilihan.slice(1).join(', ')}</span><span class="redup">{TINGKAT[s.tingkat]} · {s.sumber}</span></li>)}</ol></section>)}
+    <section><h2>Doa dan niat</h2><p class="redup">Sudah tampil di halaman Ibadah, disalin dari sumber yang tertulis.</p><div class="daftar-doa">{doa.map((d) => <Doa d={d} />)}</div></section>
+  </article>
+</Dasar>

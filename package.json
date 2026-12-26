@@ -1,6 +1,6 @@
 {
   "name": "bedugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "GPL-3.0-or-later",
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/noto-naskh-arabic": "^6.0.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "adhan": "^4.4.6",

@@ -1,0 +1,4 @@
+---
+const { d, tingkat: H = 'h3' } = Astro.props;
+---
+<article class="doa" id={`doa-${d.id}`}><H>{d.judul}</H><p class="redup">{d.kapan}</p><p class="arab" lang="ar" dir="rtl">{d.arab}</p><p class="latin" lang="ar-Latn">{d.latin}</p><p>{d.arti}</p><p class="kecil redup">{d.sumber}</p></article>

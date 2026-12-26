@@ -3,9 +3,9 @@ import { hariRamadan, singkatanZona, tambahHari, tanggalDi, teksTanggal } from '
 
 export const waktuHari = (w, saat) => (saat < w.subuh ? 'sahur' : saat < w.asar ? 'siang' : saat < w.magrib ? 'sore' : 'malam');
 export function susunan(fase, waktu) {
-  if (fase === 'sebelum') return ['persiapan', 'agenda', 'salat'];
-  if (fase !== 'ramadan') return ['lebaran', 'planner', 'agenda', 'salat'];
-  return waktu === 'sahur' || waktu === 'sore' ? ['salat', 'planner', 'agenda'] : ['planner', 'agenda', 'salat'];
+  if (fase === 'sebelum') return ['persiapan', 'doa', 'agenda', 'pintas', 'salat'];
+  if (fase !== 'ramadan') return ['lebaran', 'planner', 'agenda', 'pintas', 'salat'];
+  return waktu === 'sahur' || waktu === 'sore' ? ['salat', 'doa', 'planner', 'agenda', 'pintas'] : ['planner', 'doa', 'agenda', 'pintas', 'salat'];
 }
 /** Isi bedug di beranda: judul, kalimat, label, angka besar, dan keterangan di bawahnya. */
 export function sorotan(acuan, kota, saat) {
@@ -25,6 +25,16 @@ export function sorotan(acuan, kota, saat) {
   }
   if (h.fase === 'lebaran') return { ...dasar, judul: 'Selamat Idulfitri', kalimat: 'Mohon maaf lahir dan batin.', label: 'Idulfitri', angka: '1448 H', bawah: teksTanggal(acuan.lebaran, { day: 'numeric', month: 'long' }) };
   return { ...dasar, judul: 'Sampai jumpa Ramadan depan', kalimat: 'Catatan plannermu masih tersimpan di sini.', label: 'Ramadan 1448 H', angka: 'Selesai', bawah: `${h.total} hari` };
+}
+/** Doa yang paling berguna saat ini; null bila tidak ada. s adalah hasil sorotan(). */
+export function doaSekarang(s) {
+  const malam = s.waktu === 'malam';
+  if (s.fase === 'sebelum') return s.sisa === 1 && malam ? 'niat-puasa' : null;
+  if (s.fase !== 'ramadan' || s.waktu === 'siang') return null;
+  if (s.waktu === 'sahur') return 'niat-puasa';
+  if (s.waktu === 'sore') return 'berbuka';
+  if (s.hari === s.total) return 'niat-zakat';
+  return s.hari + 1 >= 21 ? 'lailatulqadar' : 'witir';
 }
 /** Keterangan untuk tanggal yang belum resmi. Kosong bila tidak perlu ditampilkan. */
 export function catatanTanggal(acuan, h) {

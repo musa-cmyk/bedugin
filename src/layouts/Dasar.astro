@@ -5,7 +5,7 @@ import '../styles/utama.css';
 import Ikon from '../components/Ikon.astro';
 import Lambang from '../components/Lambang.astro';
 import situs from '../situs.mjs';
-const { judul, deskripsi = situs.slogan, menu } = Astro.props;
+const { judul, deskripsi = situs.slogan, menu, sembunyi = false } = Astro.props;
 const judulPenuh = judul ? `${judul} · ${situs.nama}` : `${situs.nama}: ${situs.slogan}`;
 const b = situs.dasar;
 const alamat = new URL(Astro.url.pathname, situs.asal);
@@ -17,6 +17,7 @@ const alamat = new URL(Astro.url.pathname, situs.asal);
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{judulPenuh}</title>
     <meta name="description" content={deskripsi} />
+    {sembunyi && <meta name="robots" content="noindex" />}
     <meta name="author" content={`${situs.pembuat}, ${situs.brand}`} />
     <link rel="canonical" href={alamat} />
     <meta property="og:title" content={judulPenuh} />
@@ -43,9 +44,9 @@ const alamat = new URL(Astro.url.pathname, situs.asal);
         <a class="merek" href={b}><Lambang ukuran={36} /><span>{situs.nama}</span></a>
         <nav class="menu" aria-label="Utama">{situs.menu.map((m) => <a href={`${b}${m.id && `${m.id}/`}`} aria-current={menu === m.id ? 'page' : undefined}><Ikon nama={m.ikon} ukuran={20} />{m.nama}</a>)}</nav>
         <div class="alat">
-          <button class="tombol-ikon" id="tema" type="button" aria-label="Ganti tema"><span class="bila-terang"><Ikon nama="moon" /></span><span class="bila-gelap"><Ikon nama="sun" /></span></button>
+          <button class="tombol-ikon" id="bagikan" type="button" aria-label="Bagikan Bedugin" title="Bagikan"><Ikon nama="share-2" /></button>
           <button class="tombol-ikon" id="lonceng" type="button" aria-label="Pemberitahuan" title="Pemberitahuan"><Ikon nama="bell" /><span class="lencana" id="lencana" hidden></span></button>
-          <a class="tombol-ikon" href={`${b}tentang/#dukung`} aria-label="Dukung pengembang" title="Dukung pengembang"><Ikon nama="coffee" /></a>
+          <a class="tombol-ikon" href={`${b}pengaturan/`} aria-label="Pengaturan" title="Pengaturan" aria-current={menu === 'pengaturan' ? 'page' : undefined}><Ikon nama="settings" /></a>
         </div>
       </header>
       <slot name="kepala" />

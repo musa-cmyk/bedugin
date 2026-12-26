@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import acuan from './acuan.mjs';
 import kota from '../data/kota.json' with { type: 'json' };
-import { catatanTanggal, sorotan, susunan, tanggalTarawih, waktuHari } from '../src/lib/beranda.mjs';
+import { catatanTanggal, doaSekarang, sorotan, susunan, tanggalTarawih, waktuHari } from '../src/lib/beranda.mjs';
 import { waktuSalat } from '../src/lib/salat.mjs';
 import { saatDi } from '../src/lib/tanggal.mjs';
 const b = kota.find((k) => k.id === 'boyolali'), P = acuan.pemerintah;
@@ -47,4 +47,10 @@ test('sebelum isbat, awal puasa tidak dipastikan', () => {
   assert.equal(s('2027-02-07', '19:00').judul, 'Besok diperkirakan puasa pertama');
   const m = s('2027-02-06', '19:00'); assert.equal(m.judul, 'Pantau hasil sidang isbat'); assert.match(m.kalimat, /bisa mulai besok atau lusa/); assert.equal(m.angka, '2 hari');
   assert.equal(s('2027-02-06', '19:00', { ...P, mulaiPasti: true }).judul, 'Ramadan sebentar lagi');
+});
+test('doa di beranda mengikuti waktu', () => {
+  const d = (t, j, a = P) => doaSekarang(s(t, j, a));
+  assert.deepEqual([d('2027-02-10', '03:30'), d('2027-02-10', '10:00'), d('2027-02-10', '17:00'), d('2027-02-10', '20:00')], ['niat-puasa', null, 'berbuka', 'witir']);
+  assert.equal(d('2027-02-27', '20:00'), 'lailatulqadar'); assert.equal(d('2027-02-26', '20:00'), 'witir'); assert.equal(d('2027-02-28', '17:00'), 'berbuka');
+  assert.equal(d('2027-01-10', '20:00'), null); assert.equal(d('2027-02-07', '20:00', { ...P, mulaiPasti: true }), 'niat-puasa'); assert.equal(d('2027-03-09', '20:00', { ...P, lebaranPasti: true }), 'niat-zakat');
 });

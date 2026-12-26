@@ -53,19 +53,14 @@ ambilInfo().then(() => {
   if (urutkan(info).some((i) => i.type === 'penting' && !simpanan.baca('dibaca', []).includes(i.id))) bukaPanel();
 });
 
-// Tema
-function namaiTema() {
-  const teks = document.documentElement.dataset.tema === 'gelap' ? 'Ganti ke tema terang' : 'Ganti ke tema gelap';
-  $('tema').title = teks;
-  $('tema').setAttribute('aria-label', teks);
-}
-namaiTema();
-$('tema').addEventListener('click', () => {
-  const tema = document.documentElement.dataset.tema === 'gelap' ? 'terang' : 'gelap';
-  simpanan.tulis('tema', tema);
-  dispatchEvent(new Event('tema'));
-  document.documentElement.dataset.tema = tema;
-  namaiTema();
+// Bagikan alamat web. Isi planner tidak pernah ikut.
+$('bagikan').addEventListener('click', async () => {
+  const url = new URL(dasar, location.origin).href, text = 'Bedugin: jadwal imsak dan buka, planner, doa, kuis, dan game Ramadan. Gratis dan tanpa iklan.';
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Bedugin', text, url }); return; }
+    await navigator.clipboard.writeText(`${text} ${url}`);
+    kabari('Alamat Bedugin disalin. Isi plannermu tidak ikut terkirim.');
+  } catch (galat) { if (galat.name !== 'AbortError') kabari(`Bagikan alamat ini: ${url}`, true); }
 });
 
 // Pengingat di dalam halaman, selama Bedugin terbuka

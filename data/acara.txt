@@ -1,0 +1,4 @@
+# Jadwal acara TV dan film. Satu baris satu acara:
+# tanggal | jam | zona (WIB/WITA/WIT) | judul | stasiun | usia (anak/semua/remaja/dewasa) | link
+# Contoh: 2027-02-08 | 03:00 | WIB | Nama acara sahur | Nama stasiun | semua | https://...
+# Jadwal Ramadan 2027 belum diumumkan stasiun TV. Isi mulai awal Februari.

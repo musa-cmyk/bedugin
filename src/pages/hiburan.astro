@@ -1,0 +1,46 @@
+---
+import { readFileSync } from 'node:fs';
+import tontonan from '../../data/tontonan.json';
+import Cetakan from '../components/Cetakan.astro';
+import Ikon from '../components/Ikon.astro';
+import PanelIngat from '../components/PanelIngat.astro';
+import Tab from '../components/Tab.astro';
+import Dasar from '../layouts/Dasar.astro';
+import { bacaAcara, USIA } from '../lib/acara.mjs';
+import { alamat, gambar } from '../lib/gambar-main.mjs';
+import { bacaKuis } from '../lib/kuis.mjs';
+const tema = bacaKuis(readFileSync('data/kuis.txt', 'utf8')), tayang = tema.filter((t) => t.tayang), ditahan = tema.filter((t) => !t.tayang);
+const acara = bacaAcara(readFileSync('data/acara.txt', 'utf8'));
+const data = JSON.stringify({ tema: tayang, acara }).replace(/</g, '\\u003c');
+const JENIS = [['anak', 'Kanal anak', 'smile'], ['film', 'Film', 'clapperboard'], ['tv', 'Siaran TV', 'tv']];
+const game = [['takjil', 'Tangkap Takjil', 'Tangkap makanan yang jatuh, hindari cabai.', 'kolak'], ['kartu', 'Cocokkan Kartu', 'Cari pasangan gambar Ramadan.', 'lentera'], ['ketupat', 'Susun Ketupat', 'Geser potongan sampai gambarnya utuh.', 'ketupat']];
+---
+<Dasar judul="Hiburan" menu="hiburan" deskripsi="Kuis keluarga, game Ramadan, film, dan siaran TV resmi.">
+  <div class="wadah alatan">
+    <h1>Hiburan</h1>
+    <Tab label="Hiburan" isi={[['kuis', 'Kuis', 'message-circle-question-mark'], ['main', 'Game', 'gamepad-2'], ['nonton', 'Nonton', 'tv']]} />
+    <section data-tab="kuis" aria-labelledby="j-kuis"><h2 id="j-kuis">Kuis bareng</h2>
+      <form id="siap-kuis"><p>Main bergantian di satu HP. Setiap pemain mendapat soal sesuai tingkatnya, jadi adik dan ayah bisa bertanding.</p>
+        <h3>Pemain</h3><div id="pemain" class="pemain"></div><button type="button" class="tombol" id="tambah-pemain"><Ikon nama="user-plus" ukuran={18} />Tambah pemain</button>
+        <fieldset class="jarak"><legend>Tema</legend><div class="cek-cek">{tayang.map((t) => <label class="cek"><input type="checkbox" name="tema" value={t.id} checked /><span>{t.nama}</span></label>)}</div></fieldset>
+        {ditahan.length > 0 && <p class="kecil redup">Menyusul setelah soalnya diperiksa guru agama: {ditahan.map((t) => t.nama).join(', ')}.</p>}
+        <label class="isi pendek">Soal per pemain<select name="jumlah"><option value="5">5 soal</option><option value="10">10 soal</option></select></label>
+        <button class="tombol utama besar-tombol"><Ikon nama="play" ukuran={18} />Mulai kuis</button></form>
+      <div id="layar-kuis" hidden></div>
+    </section>
+    <section data-tab="main" hidden aria-labelledby="j-main"><h2 id="j-main">Game</h2>
+      <div id="pilih-game" class="kartu-kartu">{game.map(([id, nama, ket, g]) => <button type="button" class="kartu-game" data-game={id}><img src={alamat(gambar(g))} width="72" height="72" alt="" /><span><strong>{nama}</strong>{ket}<small data-rekor={id}></small></span></button>)}</div>
+      <div id="layar-game" hidden></div>
+    </section>
+    <section data-tab="nonton" hidden aria-labelledby="j-nonton"><div class="kepala-bagian"><h2 id="j-nonton">Nonton</h2><button type="button" class="cek" id="mode-anak" aria-pressed="false"><Ikon nama="smile" /><span>Mode Anak</span></button></div>
+      <p class="redup" id="ket-anak" hidden>Hanya menampilkan tontonan anak dan semua umur. Mode ini menyaring daftar di Bedugin, bukan mengunci situs lain, jadi tetap dampingi anak.</p>
+      <h3>Jadwal acara</h3><ul id="daftar-acara" class="agenda"></ul>
+      {JENIS.map(([id, nama, ikon]) => <div data-jenis={id}><h3 class="judul-jenis"><Ikon nama={ikon} />{nama}</h3><ul class="tontonan">{tontonan.filter((t) => t.jenis === id).map((t) => <li data-usia={t.usia}><a href={t.url} target="_blank" rel="noopener"><span><strong>{t.judul}</strong>{t.ket}</span><small>{t.tempat} · {t.biaya} · {USIA[t.usia]}</small><Ikon nama="external-link" ukuran={18} /></a></li>)}</ul></div>)}
+      <p class="kecil redup jarak">Semua tautan menuju kanal dan situs resminya. Bedugin tidak menyiarkan ulang. Tautan diperiksa 26 Desember 2026. Label usia hanya ancang-ancang, ikuti klasifikasi di layanannya.</p>
+    </section>
+  </div>
+  <PanelIngat />
+  <script is:inline type="application/json" id="data-hiburan" set:html={data}></script>
+  <Cetakan ikon={['check', 'x', 'bell-plus', 'trash-2', 'arrow-right', 'arrow-left', 'rotate-ccw', 'trophy', 'play', 'pause', 'external-link']} />
+  <script>import '../scripts/hiburan.js';</script>
+</Dasar>
