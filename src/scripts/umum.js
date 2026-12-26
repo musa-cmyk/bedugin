@@ -1,4 +1,5 @@
-import { bacaPlanner, kabari } from './bantu.js';
+import { bacaPlanner, kabari, pengaturan } from './bantu.js';
+import { musim } from '../lib/musim.mjs';
 import { mulaiAgenda } from '../lib/planner.mjs';
 import { jam } from '../lib/salat.mjs';
 import { simpanan } from './simpanan.js';
@@ -52,6 +53,16 @@ ambilInfo().then(() => {
   gambarInfo();
   if (urutkan(info).some((i) => i.type === 'penting' && !simpanan.baca('dibaca', []).includes(i.id))) bukaPanel();
 });
+
+// Suasana berganti sendiri: malam ke-21, malam takbiran, dan sesudah Lebaran
+function periksaSuasana() {
+  const { acuan, kota } = pengaturan(), m = musim(acuan, kota, new Date());
+  if (simpanan.baca('musim', '') !== m) simpanan.tulis('musim', m);
+  if (!simpanan.baca('hias', '') && document.documentElement.dataset.musim !== m) { dispatchEvent(new Event('tema')); if (document.documentElement.dataset.musim !== m) document.documentElement.dataset.musim = m; }
+}
+periksaSuasana();
+setInterval(periksaSuasana, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) periksaSuasana(); });
 
 // Bagikan alamat web. Isi planner tidak pernah ikut.
 $('bagikan').addEventListener('click', async () => {

@@ -34,6 +34,20 @@ Dibuat oleh **musa-cmyk · Ruang Digital** · [Dukung pengembangan](https://sawe
   <img src="docs/gambar/hiburan.webp" width="100%" alt="Pengaturan pemain kuis, satu soal kuis yang sudah dijawab, game Cocokkan Kartu, dan game Tangkap Takjil.">
 </picture>
 
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/gambar/bersama-hp.webp">
+  <img src="docs/gambar/bersama.webp" width="100%" alt="Daftar game, Tebak Kata dengan kata besar di layar, Cerdas Cermat dengan tombol dua tim, dan papan Bingo Kebaikan yang sebagian sudah terisi.">
+</picture>
+
+## Sepuluh malam terakhir dan Lebaran
+
+Tampilannya berganti sendiri mulai magrib malam ke-21, lalu berganti lagi pada malam takbiran.
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/gambar/suasana-hp.webp">
+  <img src="docs/gambar/suasana.webp" width="100%" alt="Beranda ungu dengan hiasan lentera, sepuluh lentera malam terakhir dengan daftar amalan, malam takbiran, dan Beranda hijau Lebaran dengan hiasan ketupat.">
+</picture>
+
 ## Langitnya mengikuti waktu
 
 Warna dan isi Beranda berganti saat sahur, siang, sore, dan malam.
@@ -66,7 +80,7 @@ Warna dan isi Beranda berganti saat sahur, siang, sore, dan malam.
 | Waktu salat, imsak, dan buka | 101 kota di 38 provinsi |
 | Jadwal imsakiyah | Sebulan penuh, bisa dicetak |
 | Pengingat sahur dan buka | Semua hari masuk ke kalender HP sekaligus |
-| Doa dan niat | 9 bacaan dengan latin, arti, dan sumber |
+| Doa dan niat | 10 bacaan dengan latin, arti, dan sumber |
 | Al-Qur'an | 30 juz, 604 halaman, tanpa terjemahan |
 | Khatam otomatis | Halaman yang selesai dibaca langsung tercatat |
 | Fikih ibadah dan wanita | 25 topik dengan dalil |
@@ -81,7 +95,10 @@ Warna dan isi Beranda berganti saat sahur, siang, sore, dan malam.
 | Beberapa nama di satu HP | Ada, sampai 12 nama |
 | Puasa pengganti | Dihitung dari hari yang tidak puasa |
 | Kuis keluarga | 150 soal dalam lima tema, 1 sampai 6 pemain |
-| Game | Tangkap Takjil, Cocokkan Kartu, Susun Ketupat |
+| Game bersama | Tebak Kata, Cerdas Cermat, Bingo Kebaikan |
+| Game sendiri | Tangkap Takjil, Cocokkan Kartu, Susun Ketupat |
+| Sepuluh malam terakhir | Sepuluh lentera dan amalan tiap malam, untuk setiap nama |
+| Hiasan musim | Otomatis pada malam terakhir dan Lebaran, bisa dimatikan |
 | Tontonan | 15 tautan resmi, dengan Mode Anak |
 | Jadwal acara TV Ramadan 2027 | Belum, menunggu diumumkan stasiun TV |
 | Agenda dan pengingat | Kalender HP atau Google Calendar |

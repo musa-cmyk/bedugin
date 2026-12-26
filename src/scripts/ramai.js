@@ -2,6 +2,7 @@
 import { kocok, peringkat, TINGKAT } from '../lib/kuis.mjs';
 import { bingoBaru, cermatBaru, garisBingo, jawab, menyerah, POIN, sahkanBingo, SISI, soalBerikut, tandaiBingo, tekan, tumpukanKata } from '../lib/ramai.mjs';
 import { $, el, ikon, kabari, pastikan } from './bantu.js';
+import { meriah } from './meriah.js';
 import { simpanan } from './simpanan.js';
 
 const DATA = JSON.parse($('data-hiburan').textContent), DETIK_JAWAB = 10;
@@ -118,7 +119,7 @@ export function bingo(layar) {
   function buka(id) {
     const d = daftar.find((x) => x.id === id), sudah = b.sudah.includes(id);
     panel.replaceChildren(el('div', { class: 'kepala-dialog' }, el('h2', { id: 'judul-bingo', teks: d.label }), el('button', { type: 'button', class: 'tombol-ikon', 'data-tutup': true, 'aria-label': 'Tutup' }, ikon('x'))), el('p', { teks: d.ket }),
-      el('div', { class: 'tumpuk' }, tombol(sudah ? 'lebar' : 'utama lebar', sudah ? 'rotate-ccw' : 'check', sudah ? 'Belum jadi dilakukan' : 'Sudah dilakukan', () => { const lama = garisBingo(b).jumlah; b = tandaiBingo(b, id); simpan(); panel.close(); gambar(); papan.querySelector(`[data-id="${id}"]`)?.focus(); const kini = garisBingo(b).jumlah; if (kini > lama) { getar([80, 40, 80]); kabari(kini === 2 * SISI + 2 ? 'Semua kotak penuh. Hebat, kalian menyelesaikannya!' : 'Bingo! Satu garis lagi penuh.', true); } })));
+      el('div', { class: 'tumpuk' }, tombol(sudah ? 'lebar' : 'utama lebar', sudah ? 'rotate-ccw' : 'check', sudah ? 'Belum jadi dilakukan' : 'Sudah dilakukan', () => { const lama = garisBingo(b).jumlah; b = tandaiBingo(b, id); simpan(); panel.close(); gambar(); papan.querySelector(`[data-id="${id}"]`)?.focus(); const kini = garisBingo(b).jumlah; if (kini > lama) { meriah(); getar([80, 40, 80]); kabari(kini === 2 * SISI + 2 ? 'Semua kotak penuh. Hebat, kalian menyelesaikannya!' : 'Bingo! Satu garis lagi penuh.', true); } })));
     panel.showModal();
   }
   function gambar() {

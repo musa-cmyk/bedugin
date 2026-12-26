@@ -14,6 +14,9 @@ for (const r of document.querySelectorAll('[name="acuan"]')) { r.checked = r.val
 const gambarTema = () => { for (const b of document.querySelectorAll('[data-pilih-tema]')) b.setAttribute('aria-pressed', String(b.dataset.pilihTema === (simpanan.baca('tema', '') || ''))); };
 $('pilih-tema').addEventListener('click', (e) => { const b = e.target.closest('[data-pilih-tema]'); if (!b) return; simpanan.tulis('tema', b.dataset.pilihTema || null); dispatchEvent(new Event('tema')); gambarTema(); });
 gambarTema();
+const gambarHias = () => { for (const b of document.querySelectorAll('[data-pilih-hias]')) b.setAttribute('aria-pressed', String(b.dataset.pilihHias === simpanan.baca('hias', ''))); };
+$('pilih-hias').addEventListener('click', (e) => { const b = e.target.closest('[data-pilih-hias]'); if (!b) return; simpanan.tulis('hias', b.dataset.pilihHias || null); dispatchEvent(new Event('tema')); gambarHias(); });
+gambarHias();
 
 $('simpan-cadangan').addEventListener('click', () => unduh(`bedugin-${tanggalDi(pengaturan().kota.zona, new Date())}.json`, keCadangan(bacaPlanner()), 'application/json'));
 $('pulihkan').addEventListener('click', () => $('berkas').click());

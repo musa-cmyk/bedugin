@@ -1,5 +1,6 @@
 ---
 import doa from '../../data/doa.json';
+import puncak from '../../data/puncak.json';
 import Cetakan from '../components/Cetakan.astro';
 import Ikon from '../components/Ikon.astro';
 import PanelIngat from '../components/PanelIngat.astro';
@@ -28,14 +29,19 @@ const pintas = [['quran/#lanjut', 'Al-Qur\'an', 'book-open'], ['ibadah/#jadwal',
         <li><a href={`${b}planner/`}><Ikon nama="users" /><span><strong>Tulis nama serumah</strong>Setiap orang punya planner sendiri, termasuk si kecil.</span></a></li>
         <li><a href={`${b}planner/#agenda`}><Ikon nama="calendar-plus" /><span><strong>Catat agenda</strong>Bukber, santunan, atau mudik, lengkap dengan pengingat.</span></a></li>
       </ul></section>
+    <section data-bagian="puncak" class="puncak" hidden><div class="kepala-bagian"><h2>Sepuluh malam terakhir</h2><a class="tautan-ikon" href={`${b}fikih/#iktikaf`}><Ikon nama="graduation-cap" ukuran={18} />Iktikaf</a></div>
+      <blockquote><p id="semangat"></p><footer id="semangat-sumber"></footer></blockquote>
+      <ol id="malam-malam" class="malam-malam"></ol>
+      <h3 id="j-malam" aria-live="polite"></h3><div id="amalan" class="cek-cek"></div><p id="ket-malam" class="kecil"></p></section>
+    <section data-bagian="raya" class="puncak" hidden><h2 id="j-raya">Selamat Idulfitri</h2><ul class="sunah-raya">{puncak.raya.map(([t, s]) => <li><Ikon nama="sparkles" ukuran={22} /><span>{t} <small>{s}</small></span></li>)}</ul><Doa d={doa.find((d) => d.id === 'takbir')} /></section>
     <section data-bagian="lebaran" hidden><h2>Ramadanmu tahun ini</h2><p id="rangkum" class="rangkum"></p><a class="tombol" href={`${b}planner/`}><Ikon nama="calendar-check" ukuran={18} />Lihat planner</a></section>
     <section data-bagian="planner" hidden><div class="kepala-bagian"><h2>Hari ini, <span id="nama-orang"></span></h2><a class="tautan-ikon" href={`${b}planner/`}><Ikon nama="arrow-right" ukuran={18} />Buka planner</a></div><div id="ringkas-hari" class="cek-cek"></div></section>
-    <section data-bagian="doa" hidden><div class="kepala-bagian"><h2>Doa untuk saat ini</h2><a class="tautan-ikon" href={`${b}ibadah/#doa`}><Ikon nama="book-open-text" ukuran={18} />Semua doa</a></div>{doa.map((d) => <div data-doa={d.id} hidden><Doa d={d} /></div>)}</section>
+    <section data-bagian="doa" hidden><div class="kepala-bagian"><h2>Doa untuk saat ini</h2><a class="tautan-ikon" href={`${b}ibadah/#doa`}><Ikon nama="book-open-text" ukuran={18} />Semua doa</a></div>{doa.filter((d) => d.id !== 'takbir').map((d) => <div data-doa={d.id} hidden><Doa d={d} /></div>)}</section>
     <section data-bagian="pintas" hidden><h2>Buka cepat</h2><ul class="pintas">{pintas.map(([alamat, nama, ikon]) => <li><a href={b + alamat}><Ikon nama={ikon} ukuran={24} />{nama}</a></li>)}</ul></section>
     <section data-bagian="agenda" hidden><div class="kepala-bagian"><h2>Agenda berikutnya</h2><a class="tautan-ikon" href={`${b}planner/#agenda`}><Ikon nama="calendar-plus" ukuran={18} />Tambah</a></div><ul id="daftar-agenda" class="agenda"></ul></section>
     <section data-bagian="salat" hidden><h2>Waktu salat hari ini</h2><ol id="jadwal" class="jadwal"></ol><p class="kecil redup">Ikuti azan atau jadwal resmi di daerahmu.</p></section>
   </div>
   <PanelIngat />
-  <Cetakan ikon={['check', 'bell-plus', 'trash-2', 'calendar', 'map-pin']} />
+  <Cetakan ikon={['check', 'bell-plus', 'trash-2', 'calendar', 'map-pin', 'star', 'moon']} />
   <script>import '../scripts/beranda.js';</script>
 </Dasar>

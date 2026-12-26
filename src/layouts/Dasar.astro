@@ -49,6 +49,7 @@ const alamat = new URL(Astro.url.pathname, situs.asal);
           <a class="tombol-ikon" href={`${b}pengaturan/`} aria-label="Pengaturan" title="Pengaturan" aria-current={menu === 'pengaturan' ? 'page' : undefined}><Ikon nama="settings" /></a>
         </div>
       </header>
+      <div class="hias" aria-hidden="true"></div>
       <slot name="kepala" />
     </div>
     <main id="isi"><slot /></main>

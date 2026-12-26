@@ -2,6 +2,24 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-26-malam-terakhir",
+      "type": "info",
+      "title": "Baru: sepuluh malam terakhir dan hiasan Lebaran",
+      "body": "Mulai malam ke-21, Beranda menampilkan sepuluh lentera untuk mencatat ibadah tiap malam. Warna aplikasi ikut berganti, lalu berubah lagi saat Lebaran. Mau melihatnya sekarang? Buka Pengaturan, lalu Hiasan musim.",
+      "url": "https://musa-cmyk.github.io/bedugin/pengaturan/",
+      "date": "2026-12-26",
+      "pinned": false
+    },
+    {
+      "id": "2026-12-26-game-bersama",
+      "type": "info",
+      "title": "Tiga game untuk main bersama",
+      "body": "Tebak Kata, Cerdas Cermat, dan Bingo Kebaikan bisa dimainkan dengan satu HP bersama keluarga atau teman.",
+      "url": "https://musa-cmyk.github.io/bedugin/hiburan/#main",
+      "date": "2026-12-26",
+      "pinned": false
+    },
+    {
       "id": "2026-12-26-quran-dan-fikih",
       "type": "info",
       "title": "Baru: Al-Qur'an, khatam otomatis, dan fikih",

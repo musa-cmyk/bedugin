@@ -8,7 +8,9 @@ hal = asal / "_susun.html"
 hal.write_text((sini / "susun.html").read_text().replace("IN/", asal.as_uri() + "/").replace("FONT/", (akar / "node_modules/@fontsource-variable").as_uri() + "/").replace("IKON", (akar / "public/ikon/ikon.svg").as_uri()))
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=os.environ.get("CHROME")); g = b.new_page(viewport={"width": 1700, "height": 1000}); g.goto(hal.as_uri()); g.evaluate("document.fonts.ready"); g.wait_for_timeout(600)
-    for n in ("banner", "tombol-buka", "langkah", "langkah-hp", "langit", "langit-hp", "ibadah", "ibadah-hp", "alat", "alat-hp", "hiburan", "hiburan-hp", "laptop-planner", "laptop-quran", "laptop-gelap"):
+    kosong = g.evaluate("[...document.images].filter(i => !i.naturalWidth).map(i => i.src.split('/').pop())")
+    if kosong: raise SystemExit(f"Potret belum lengkap: {', '.join(kosong)}")
+    for n in ("banner", "tombol-buka", "langkah", "langkah-hp", "langit", "langit-hp", "ibadah", "ibadah-hp", "alat", "alat-hp", "hiburan", "hiburan-hp", "bersama", "bersama-hp", "suasana", "suasana-hp", "laptop-planner", "laptop-quran", "laptop-gelap"):
         im = Image.open(io.BytesIO(g.locator(f"#{n}").screenshot(omit_background=True))); berkas = sini / f"{n}.webp"
         for mutu in (90, 84, 78, 70):
             im.save(berkas, quality=mutu, method=6)

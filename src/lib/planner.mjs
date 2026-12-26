@@ -2,6 +2,8 @@ import { saatDi, tambahHari, tanggalRamadan, tanggalSah, zonaSah } from './tangg
 
 /** Data planner. Semua fungsi mengembalikan objek baru dan tidak mengubah masukannya. */
 export const SALAT = ['subuh', 'zuhur', 'asar', 'magrib', 'isya'];
+/** Amalan sepuluh malam terakhir, dicatat pada tanggal puasa sesudah malam itu. */
+export const AMALAN_MALAM = ['malam', 'tilawah', 'doa', 'istigfar', 'sedekah', 'keluarga', 'bangun'];
 export const INGAT = [5, 15, 30, 60];
 const PUASA = { anak: ['penuh', 'setengah', 'tidak', 'haid'], dewasa: ['penuh', 'tidak', 'haid'] };
 const DITOLAK = { ok: false, pesan: 'Berkas ini bukan cadangan Bedugin atau sudah rusak. Datamu tidak diubah.' };
@@ -44,6 +46,7 @@ function rapikanCatatan(c, jenis) {
   for (const k of ['tarawih', 'sedekah']) if (c[k] === true) h[k] = true;
   if (Number.isInteger(c.tilawah) && c.tilawah > 0) h.tilawah = Math.min(c.tilawah, 604);
   if (Array.isArray(c.target)) { const t = c.target.filter((x) => /^t\d{1,6}$/.test(x)); if (t.length) h.target = t; }
+  if (Array.isArray(c.malam)) { const m = AMALAN_MALAM.filter((x) => c.malam.includes(x)); if (m.length) h.malam = m; }
   if (teks(c.kebaikan, 140)) h.kebaikan = teks(c.kebaikan, 140);
   return h;
 }
@@ -64,7 +67,8 @@ export function ringkasan(p, id, acuan) {
   return { puasa: hitung((c) => c.puasa === 'penuh'), setengah: hitung((c) => c.puasa === 'setengah'), haid, perluDiganti: haid + (orangKe(p, id)?.jenis === 'dewasa' ? hitung((c) => c.puasa === 'tidak') : 0), tarawih: hitung((c) => c.tarawih), tilawah: isi.reduce((n, c) => n + (c.tilawah ?? 0), 0) };
 }
 export function teksRingkasan(p, id, acuan) {
-  const r = ringkasan(p, id, acuan), akhir = `${r.haid ? ` · haid ${r.haid} hari` : ''}${r.perluDiganti ? ` · perlu diganti ${r.perluDiganti} hari` : ''}`;
+  const hidup = tanggalRamadan(acuan).slice(20).map((t) => p.catatan[id]?.[t]).filter((c) => c?.tarawih || c?.malam?.length).length;
+  const r = ringkasan(p, id, acuan), akhir = `${hidup ? ` · ${hidup} malam terakhir diisi ibadah` : ''}${r.haid ? ` · haid ${r.haid} hari` : ''}${r.perluDiganti ? ` · perlu diganti ${r.perluDiganti} hari` : ''}`;
   if (orangKe(p, id)?.jenis === 'anak') return `Puasa penuh ${r.puasa} hari · setengah hari ${r.setengah} kali${r.tilawah ? ` · tilawah ${r.tilawah} halaman` : ''}${akhir}`;
   return `Puasa ${r.puasa} hari · tarawih ${r.tarawih} malam · tilawah ${r.tilawah} halaman${akhir}`;
 }

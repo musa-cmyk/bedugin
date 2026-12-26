@@ -1,0 +1,26 @@
+{
+  "semangat": [
+    ["Nabi lebih bersungguh-sungguh beribadah pada sepuluh malam terakhir daripada malam lainnya.", "HR Muslim 1175"],
+    ["Ketika sepuluh malam terakhir tiba, Nabi menghidupkan malamnya dan membangunkan keluarganya.", "HR Bukhari 2024"],
+    ["Lailatulqadar lebih baik daripada seribu bulan.", "QS Al-Qadr: 3"],
+    ["Siapa salat pada malam Lailatulqadar karena iman dan mengharap pahala, dosanya yang lalu diampuni.", "HR Bukhari 1901"],
+    ["Carilah Lailatulqadar pada malam ganjil di sepuluh malam terakhir.", "HR Bukhari 2017"],
+    ["Amal yang paling dicintai Allah adalah yang terus dikerjakan, walaupun sedikit.", "HR Bukhari 6464"],
+    ["Malam itu penuh kesejahteraan sampai terbit fajar.", "QS Al-Qadr: 5"]
+  ],
+  "amalan": [
+    { "id": "tarawih", "nama": "Tarawih", "suci": true },
+    { "id": "malam", "nama": "Salat malam", "suci": true, "dewasa": true },
+    { "id": "tilawah", "nama": "Baca Al-Qur'an", "suci": true },
+    { "id": "doa", "nama": "Doa Lailatulqadar" },
+    { "id": "istigfar", "nama": "Zikir dan istigfar" },
+    { "id": "sedekah", "nama": "Sedekah malam ini" },
+    { "id": "keluarga", "nama": "Bangunkan keluarga", "dewasa": true },
+    { "id": "bangun", "nama": "Bangun sahur sendiri", "anak": true }
+  ],
+  "raya": [
+    ["Perbanyak takbir sejak malam Idulfitri.", "QS Al-Baqarah: 185"],
+    ["Makan beberapa butir kurma sebelum berangkat salat Id, jumlahnya ganjil.", "HR Bukhari 953"],
+    ["Pulang salat Id lewat jalan yang berbeda dari jalan berangkat.", "HR Bukhari 986"]
+  ]
+}
