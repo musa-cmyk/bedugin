@@ -94,7 +94,9 @@ async function muat() {
   try {
     const balasan = await fetch($('mushaf').dataset.teks);
     if (!balasan.ok) throw new Error();
-    mushaf = await balasan.json(); ke(atur.hal, false);
+    const teks = await balasan.json();
+    await Promise.race([document.fonts.load("1em 'Amiri Quran'", 'ب').catch(() => {}), new Promise((r) => { setTimeout(r, 4000); })]);
+    mushaf = teks; ke(atur.hal, false);
   } catch { $('halaman').replaceChildren(el('p', { teks: 'Al-Qur\'an belum bisa dimuat. Periksa internetmu. Setelah terbuka sekali, halaman ini bisa dibaca tanpa internet.' }), el('button', { type: 'button', class: 'tombol', onclick: muat, teks: 'Coba lagi' })); }
 }
 muat();
