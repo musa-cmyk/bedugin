@@ -67,8 +67,7 @@ Warna dan isi Beranda berganti saat sahur, siang, sore, dan malam.
 | Planner anak | Stiker puasa penuh atau setengah hari, salat, dan satu kebaikan |
 | Beberapa nama di satu HP | Ada, sampai 12 nama |
 | Puasa pengganti | Dihitung dari hari yang tidak puasa |
-| Kuis keluarga | 90 soal, 1 sampai 6 pemain |
-| Kuis tema agama | Belum, menunggu soalnya diperiksa guru agama |
+| Kuis keluarga | 150 soal dalam lima tema, 1 sampai 6 pemain |
 | Game | Tangkap Takjil, Cocokkan Kartu, Susun Ketupat |
 | Tontonan | 15 tautan resmi, dengan Mode Anak |
 | Jadwal acara TV Ramadan 2027 | Belum, menunggu diumumkan stasiun TV |
@@ -129,9 +128,14 @@ Usia diisi `anak`, `semua`, `remaja`, atau `dewasa`. Kalau ada baris yang salah,
 </details>
 
 <details>
-<summary><b>Menayangkan kuis tema agama</b></summary>
+<summary><b>Memperbaiki soal kuis</b></summary>
 
-Kirim [halaman pemeriksaan](https://musa-cmyk.github.io/bedugin/tinjau/) kepada guru agama. Perbaiki soalnya di [`data/kuis.txt`](data/kuis.txt), lalu ganti kata `belum` menjadi `sudah` pada baris judul temanya.
+1. Buka [halaman soal](https://musa-cmyk.github.io/bedugin/tinjau/), cari soalnya, lalu tekan **Perbaiki**. Saat bermain kuis, tombol **Soal ini keliru** membuka soal yang sama.
+2. Ubah isinya, tekan **Kirim perbaikan**, lalu tekan **Create** di GitHub.
+
+Kiriman dari akun pemilik repo diuji, dipasang, dan diterbitkan otomatis. Kiriman orang lain masuk ke tab Issues; beri label `setuju` untuk memasangnya, atau tutup untuk menolak. Riwayat perubahannya ada di [`data/kuis.txt`](data/kuis.txt).
+
+Untuk menyembunyikan satu tema agama, ganti `sudah` menjadi `belum` pada baris judul temanya di berkas itu.
 
 </details>
 

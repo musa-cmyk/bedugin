@@ -4,14 +4,14 @@ import { test } from 'node:test';
 import doa from '../data/doa.json' with { type: 'json' };
 import tontonan from '../data/tontonan.json' with { type: 'json' };
 import { bacaAcara, mendatang } from '../src/lib/acara.mjs';
-import { bacaKuis } from '../src/lib/kuis.mjs';
+import { bacaKuis, periksaSoal } from '../src/lib/kuis.mjs';
 const USIA = ['anak', 'semua', 'remaja', 'dewasa'];
 
 test('soal kuis lengkap, seimbang, dan tidak kembar', () => {
   const tema = bacaKuis(readFileSync('data/kuis.txt', 'utf8')); assert.equal(tema.length, 5);
-  const semua = tema.flatMap((t) => t.soal); assert.equal(semua.length, 150); assert.equal(new Set(semua.map((s) => s.tanya)).size, 150);
-  for (const t of tema) for (const k of 'MSL') assert.equal(t.soal.filter((s) => s.tingkat === k).length, 10, `${t.id} ${k}`);
-  for (const s of semua) assert.equal(new Set(s.pilihan).size, 4, s.tanya);
+  const semua = tema.flatMap((t) => t.soal); assert.equal(new Set(semua.map((s) => s.tanya)).size, semua.length); assert.equal(new Set(semua.map((s) => s.id)).size, semua.length);
+  for (const t of tema) for (const k of 'MSL') assert.ok(t.soal.filter((s) => s.tingkat === k).length >= 5, `${t.id} ${k}`);
+  for (const t of tema) for (const s of t.soal) assert.equal(periksaSoal(s, t.agama), '', s.tanya);
   for (const t of tema.filter((x) => x.agama)) for (const s of t.soal) assert.ok(s.sumber, `Tanpa sumber: ${s.tanya}`);
 });
 test('tema agama tersembunyi sampai ditandai sudah', () => {

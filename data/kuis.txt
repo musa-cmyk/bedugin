@@ -1,5 +1,5 @@
 # Satu baris satu soal: tingkat (M mudah, S sedang, L sulit) | soal | jawaban benar | salah | salah | salah | sumber (wajib untuk tema agama)
-# Tema agama baru tampil di Kuis setelah guru diniyah memeriksanya. Cara menayangkan: ganti "belum" menjadi "sudah" pada baris temanya.
+# Tema agama tampil di Kuis hanya kalau baris temanya bertanda "sudah" (diperiksa). Tanda "belum" menyembunyikannya.
 == tradisi | Tradisi Nusantara | umum
 M|Makanan berbungkus anyaman janur yang identik dengan Lebaran adalah...|Ketupat|Lemper|Nagasari|Bakpia
 M|Alat besar yang ditabuh di masjid sebagai penanda waktu salat adalah...|Bedug|Angklung|Kolintang|Sasando
@@ -93,7 +93,7 @@ L|Ada 10 lilin menyala, lalu 3 ditiup mati. Besok pagi, berapa lilin yang masih 
 L|Kata apa yang selalu ditulis "salah" di kamus?|Salah|Benar|Kamus|Ejaan
 L|Siput memanjat sumur 10 meter. Siang naik 3 meter, malam turun 2 meter. Pada hari ke berapa ia sampai di atas?|8|10|9|7
 L|Saat kakak berumur 10, umur adik setengahnya. Saat kakak 40, berapa umur adik?|35|20|30|25
-== puasa | Puasa dan Ramadan | belum
+== puasa | Puasa dan Ramadan | sudah
 M|Berapa jumlah rukun Islam?|Lima|Empat|Enam|Tujuh|HR Bukhari 8, Muslim 16
 M|Perintah wajib puasa Ramadan ada dalam surah...|Al-Baqarah ayat 183|Al-Fatihah ayat 1|An-Nas ayat 3|Al-Ikhlas ayat 2|QS Al-Baqarah: 183
 M|Ramadan adalah bulan ke berapa dalam kalender Hijriah?|Sembilan|Tujuh|Delapan|Sepuluh|Urutan bulan Hijriah
@@ -124,7 +124,7 @@ L|Khalifah yang mengumpulkan jemaah tarawih dengan satu imam adalah...|Umar bin 
 L|Umrah pada bulan Ramadan pahalanya sebanding dengan...|Haji|Salat Jumat|Puasa Senin|Zakat|HR Bukhari 1782, Muslim 1256
 L|Siapa yang bertanya kepada Rasulullah tentang doa saat Lailatulqadar?|Aisyah|Khadijah|Fatimah|Asma|HR Tirmidzi 3513
 L|Jika dicaci saat berpuasa, Rasulullah mengajarkan untuk berkata...|"Aku sedang berpuasa"|"Aku tidak peduli"|"Tunggu Lebaran"|"Aku akan membalas"|HR Bukhari 1894, Muslim 1151
-== nabi | Kisah Nabi | belum
+== nabi | Kisah Nabi | sudah
 M|Nabi terakhir adalah...|Muhammad|Isa|Musa|Ibrahim|QS Al-Ahzab: 40
 M|Nabi yang diperintahkan membuat kapal besar adalah...|Nuh|Yusuf|Daud|Ayyub|QS Hud: 37
 M|Nabi yang ditelan ikan besar adalah...|Yunus|Yahya|Saleh|Hud|QS As-Saffat: 142

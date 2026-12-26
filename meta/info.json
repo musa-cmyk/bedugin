@@ -2,6 +2,15 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "2026-12-26-kuis-agama",
+      "type": "info",
+      "title": "Kuis bertambah dua tema",
+      "body": "Puasa dan Ramadan serta Kisah Nabi sudah bisa dimainkan. Kalau ada soal yang keliru, tekan Soal ini keliru setelah menjawab.",
+      "url": "https://musa-cmyk.github.io/bedugin/hiburan/#kuis",
+      "date": "2026-12-26",
+      "pinned": false
+    },
+    {
       "id": "2026-12-26-ibadah-dan-hiburan",
       "type": "info",
       "title": "Baru: alat ibadah dan hiburan",

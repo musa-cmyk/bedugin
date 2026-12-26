@@ -11,7 +11,7 @@ import { alamat, gambar } from '../lib/gambar-main.mjs';
 import { bacaKuis } from '../lib/kuis.mjs';
 const tema = bacaKuis(readFileSync('data/kuis.txt', 'utf8')), tayang = tema.filter((t) => t.tayang), ditahan = tema.filter((t) => !t.tayang);
 const acara = bacaAcara(readFileSync('data/acara.txt', 'utf8'));
-const data = JSON.stringify({ tema: tayang, acara }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ tema: tayang.map((t) => ({ ...t, soal: t.soal.map(({ baris, ...s }) => s) })), acara }).replace(/</g, '\\u003c');
 const JENIS = [['anak', 'Kanal anak', 'smile'], ['film', 'Film', 'clapperboard'], ['tv', 'Siaran TV', 'tv']];
 const game = [['takjil', 'Tangkap Takjil', 'Tangkap makanan yang jatuh, hindari cabai.', 'kolak'], ['kartu', 'Cocokkan Kartu', 'Cari pasangan gambar Ramadan.', 'lentera'], ['ketupat', 'Susun Ketupat', 'Geser potongan sampai gambarnya utuh.', 'ketupat']];
 ---
@@ -41,6 +41,6 @@ const game = [['takjil', 'Tangkap Takjil', 'Tangkap makanan yang jatuh, hindari 
   </div>
   <PanelIngat />
   <script is:inline type="application/json" id="data-hiburan" set:html={data}></script>
-  <Cetakan ikon={['check', 'x', 'bell-plus', 'trash-2', 'arrow-right', 'arrow-left', 'rotate-ccw', 'trophy', 'play', 'pause', 'external-link']} />
+  <Cetakan ikon={['check', 'x', 'bell-plus', 'trash-2', 'arrow-right', 'arrow-left', 'rotate-ccw', 'trophy', 'play', 'pause', 'external-link', 'pencil']} />
   <script>import '../scripts/hiburan.js';</script>
 </Dasar>

@@ -1,16 +1,31 @@
 ---
-/** Halaman untuk guru agama yang memeriksa soal dan doa. Tidak ada di menu dan tidak diindeks mesin pencari. */
+/** Halaman untuk memeriksa dan memperbaiki soal. Tidak ada di menu dan tidak diindeks mesin pencari. */
 import { readFileSync } from 'node:fs';
 import doa from '../../data/doa.json';
 import Doa from '../components/Doa.astro';
+import Ikon from '../components/Ikon.astro';
 import Dasar from '../layouts/Dasar.astro';
 import { bacaKuis, TINGKAT } from '../lib/kuis.mjs';
-const tema = bacaKuis(readFileSync('data/kuis.txt', 'utf8')).filter((t) => t.agama);
+const tema = bacaKuis(readFileSync('data/kuis.txt', 'utf8'));
+const data = JSON.stringify(tema.map((t) => ({ nama: t.nama, agama: t.agama, soal: t.soal }))).replace(/</g, '\\u003c');
 ---
-<Dasar judul="Bahan pemeriksaan" sembunyi deskripsi="Soal dan doa untuk diperiksa guru agama.">
-  <article class="wadah sempit tinjau"><h1>Bahan pemeriksaan</h1>
-    <p class="pengantar">Untuk guru agama. Mohon periksa kebenaran soal, kunci jawaban, sumber, dan bacaan doa. Catat nomor yang perlu diperbaiki.</p>
-    {tema.map((t) => <section><h2>{t.nama}</h2><p class="redup">{t.tayang ? 'Sudah diperiksa dan tampil di Kuis.' : 'Belum diperiksa. Belum tampil di Kuis.'}</p><ol>{t.soal.map((s) => <li><strong>{s.tanya}</strong><span>Kunci: {s.pilihan[0]}</span><span class="redup">Pilihan lain: {s.pilihan.slice(1).join(', ')}</span><span class="redup">{TINGKAT[s.tingkat]} · {s.sumber}</span></li>)}</ol></section>)}
-    <section><h2>Doa dan niat</h2><p class="redup">Sudah tampil di halaman Ibadah, disalin dari sumber yang tertulis.</p><div class="daftar-doa">{doa.map((d) => <Doa d={d} />)}</div></section>
+<Dasar judul="Periksa dan perbaiki soal" sembunyi deskripsi="Semua soal kuis Bedugin beserta kunci jawaban dan sumbernya.">
+  <article class="wadah sempit tinjau"><h1>Periksa dan perbaiki soal</h1>
+    <p class="pengantar">Ada yang keliru? Tekan <strong>Perbaiki</strong> di bawah soalnya.</p>
+    <input type="search" id="cari-soal" placeholder="Cari soal, jawaban, atau sumber" aria-label="Cari soal" autocomplete="off" /><p id="jumlah-soal" class="kecil redup" role="status"></p>
+    {tema.map((t) => <section data-bagian-soal><h2>{t.nama}</h2>{!t.tayang && <p class="redup">Belum tampil di Kuis.</p>}<ol>{t.soal.map((s) => <li id={s.id}><strong>{s.tanya}</strong><span>Kunci: {s.pilihan[0]}</span><span class="redup">Pilihan lain: {s.pilihan.slice(1).join(', ')}</span><span class="redup">{TINGKAT[s.tingkat]}{s.sumber && ` · ${s.sumber}`}</span><button type="button" class="tombol" data-perbaiki={s.id}><Ikon nama="pencil" ukuran={18} />Perbaiki</button></li>)}</ol></section>)}
+    <section data-bagian-soal><h2>Doa dan niat</h2><p class="redup">Tampil di halaman Ibadah, disalin dari sumber yang tertulis.</p><div class="daftar-doa">{doa.map((d) => <Doa d={d} />)}</div></section>
   </article>
+  <dialog id="panel-soal" aria-labelledby="judul-soal"><form id="form-soal">
+    <div class="kepala-dialog"><h2 id="judul-soal">Perbaiki soal</h2><button class="tombol-ikon" type="button" data-tutup aria-label="Tutup"><Ikon nama="x" /></button></div>
+    <label class="isi">Soal<textarea name="tanya" rows="3" maxlength="300" required></textarea></label>
+    <label class="isi">Jawaban benar<input name="benar" maxlength="120" required autocomplete="off" /></label>
+    <fieldset><legend>Jawaban salah</legend><div class="tumpuk-rapat">{[1, 2, 3].map((n) => <input name="salah" maxlength="120" required autocomplete="off" aria-label={`Jawaban salah ${n}`} />)}</div></fieldset>
+    <label class="isi">Tingkat<select name="tingkat">{Object.entries(TINGKAT).map(([k, n]) => <option value={k}>{n}</option>)}</select></label>
+    <label class="isi">Sumber<input name="sumber" maxlength="120" autocomplete="off" /></label>
+    <p id="galat-soal" class="galat" role="alert" hidden></p>
+    <div class="tumpuk"><button class="tombol utama lebar"><Ikon nama="send" ukuran={18} />Kirim perbaikan</button><button type="button" class="tombol lebar" id="salin-soal"><Ikon nama="copy" ukuran={18} />Salin teksnya saja</button></div>
+    <p class="kecil redup">Tombol kirim membuka GitHub dengan isi yang sudah terisi. Masuk ke akunmu, lalu tekan <strong>Create</strong>. Kiriman pemilik Bedugin langsung dipasang, kiriman lain menunggu persetujuannya. Tidak punya akun GitHub? Salin teksnya dan kirim ke pengelola.</p></form></dialog>
+  <script is:inline type="application/json" id="data-soal" set:html={data}></script>
+  <script>import '../scripts/tinjau.js';</script>
 </Dasar>

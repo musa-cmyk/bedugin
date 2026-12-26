@@ -30,11 +30,12 @@ export function pasangKuis(tema) {
       if (benar) p.skor += 10;
       jawaban.forEach((b, j) => { b.disabled = true; if (j === s.benar) { b.classList.add('benar'); b.prepend(ikon('check')); } else if (j === i) { b.classList.add('salah'); b.prepend(ikon('x')); } });
       umpan.textContent = `${benar ? 'Benar, tambah 10 poin.' : `Jawabannya: ${s.pilihan[s.benar]}.`}${s.sumber ? ` Sumber: ${s.sumber}.` : ''}`;
-      layar.querySelector('.papan').replaceWith(papan(s.pemain)); lanjut.hidden = false; lanjut.focus();
+      layar.querySelector('.papan').replaceWith(papan(s.pemain)); lanjut.hidden = false; keliru.hidden = false; lanjut.focus();
     } }, el('span', { teks: t })));
+    const keliru = el('a', { class: 'tombol polos', hidden: true, target: '_blank', rel: 'noopener', href: `${document.body.dataset.dasar}tinjau/#${s.id}` }, ikon('pencil'), 'Soal ini keliru');
     const tanya = el('h3', { class: 'tanya', tabindex: '-1', teks: s.tanya });
     layar.replaceChildren(papan(s.pemain), el('p', { class: 'redup', teks: `Giliran ${p.nama} · soal ${Math.floor(ke / pemain.length) + 1} dari ${ronde.length / pemain.length} · ${TINGKAT[s.tingkat]}` }), tanya, el('div', { class: 'pilihan-jawaban' }, jawaban), umpan,
-      el('div', { class: 'tombol-tombol' }, lanjut, el('button', { type: 'button', class: 'tombol polos', onclick: async () => { if (await pastikan('Berhenti main?', 'Nilai permainan ini tidak disimpan.', 'Berhenti')) selesaiKuis(); } }, ikon('x'), 'Berhenti')));
+      el('div', { class: 'tombol-tombol' }, lanjut, el('button', { type: 'button', class: 'tombol polos', onclick: async () => { if (await pastikan('Berhenti main?', 'Nilai permainan ini tidak disimpan.', 'Berhenti')) selesaiKuis(); } }, ikon('x'), 'Berhenti'), keliru));
     tanya.focus({ preventScroll: true }); $('j-kuis').scrollIntoView({ block: 'start' });
   }
   function akhir() {
