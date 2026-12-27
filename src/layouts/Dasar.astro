@@ -54,7 +54,7 @@ const alamat = new URL(Astro.url.pathname, situs.asal);
     </div>
     <main id="isi"><slot /></main>
     <footer class="bawah"><div class="wadah">
-      <p>by <a href={`${b}tentang/#pembuat`}>{situs.pembuat}</a> · {situs.brand}</p>
+      <p>by <a href={`${b}tentang/#pembuat`}>{situs.pembuat}</a> · <a href={situs.web} target="_blank" rel="noopener">{situs.brand}</a></p>
       <ul>
         <li><a href={`${b}tentang/`}><Ikon nama="info" ukuran={16} />Tentang</a></li>
         <li><a href={`${b}tentang/#dukung`}><Ikon nama="coffee" ukuran={16} />Dukung</a></li>

@@ -23,7 +23,7 @@ const lain = [['Trakteer', d.trakteer], ['GitHub Sponsors', d.github]].filter(([
       <h2>Tentang tanggal Ramadan</h2>
       <p>Pilih acuan Pemerintah atau Muhammadiyah di Pengaturan. Tanggal versi Pemerintah masih perkiraan sampai sidang isbat diumumkan.</p>
     </div>
-    <section id="pembuat" class="pembuat"><h2>Pembuat</h2><p><strong>{situs.pembuat}</strong><span>{situs.brand}</span></p><p>{situs.atribusi}. Web app ini dirancang dan dikelola oleh seorang guru sekolah dasar.</p><a class="tautan-ikon" href={situs.github}><Ikon nama="code" ukuran={16} />{situs.github.replace('https://', '')}</a></section>
+    <section id="pembuat" class="pembuat"><h2>Pembuat</h2><p><strong>{situs.pembuat}</strong><span><a href={situs.web} target="_blank" rel="noopener">{situs.brand}</a></span></p><p>Dibuat oleh {situs.pembuat} · <a href={situs.web} target="_blank" rel="noopener">{situs.brand}</a>. Web app ini dirancang dan dikelola oleh seorang guru sekolah dasar.</p><a class="tautan-ikon" href={situs.github}><Ikon nama="code" ukuran={16} />{situs.github.replace('https://', '')}</a></section>
     <section id="dukung" class="dukung">
       <div><h2>Dukung pengembang</h2><p>{d.message}</p>
         <a class="tombol utama" href={d.saweria || situs.saweria} target="_blank" rel="noopener"><Ikon nama="coffee" ukuran={18} />Dukung lewat Saweria</a>
